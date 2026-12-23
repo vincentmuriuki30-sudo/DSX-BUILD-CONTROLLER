@@ -1,6 +1,9 @@
 name: DSX Private Source Android Builder
 
 on:
+  push:
+    paths:
+      - ".github/workflows/build-private-dsx.yml"
   workflow_dispatch:
     inputs:
       project:
@@ -62,7 +65,7 @@ jobs:
           key: dsx-redcrest-source-${{ steps.source_meta.outputs.sha }}
 
       - name: Set up Java 17
-        if: inputs.project == 'sharyvo' || inputs.project == 'stickman-redcrest' || inputs.project == 'image-mender' || github.event_name == 'schedule'
+        if: inputs.project == 'sharyvo' || inputs.project == 'stickman-redcrest' || inputs.project == 'image-mender' || github.event_name == 'schedule' || github.event_name == 'push'
         uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165
         with:
           distribution: temurin
@@ -117,7 +120,7 @@ jobs:
             > "$GITHUB_WORKSPACE/output/ImageMender-debug.apk.sha256"
 
       - name: Set up Godot 4.3
-        if: inputs.project == 'stickman-redcrest' || (github.event_name == 'schedule' && steps.source_cache.outputs.cache-hit != 'true')
+        if: inputs.project == 'stickman-redcrest' || github.event_name == 'push' || (github.event_name == 'schedule' && steps.source_cache.outputs.cache-hit != 'true')
         uses: chickensoft-games/setup-godot@669df51f7f4c210f0b1d58fde5dd0a1b0f031c63
         with:
           version: 4.3.0

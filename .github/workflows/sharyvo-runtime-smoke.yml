@@ -42,11 +42,34 @@ jobs:
         with:
           packages: emulator platform-tools platforms;android-35 build-tools;35.0.0 system-images;android-35;google_apis;x86_64
 
-      - name: Build Sharyvo
+      - name: Resolve Kotlin Gradle plugins and build Sharyvo
         working-directory: private-source/apps/nearby-share
+        shell: bash
         run: |
           set -euo pipefail
-          gradle --no-daemon assembleDebug
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("settings.gradle.kts")
+          s = p.read_text()
+          old = 'pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }'
+          new = """pluginManagement {
+              resolutionStrategy {
+                  eachPlugin {
+                      when (requested.id.id) {
+                          "org.jetbrains.kotlin.android" ->
+                              useModule("org.jetbrains.kotlin:kotlin-gradle-plugin:${requested.version}")
+                          "org.jetbrains.kotlin.plugin.compose" ->
+                              useModule("org.jetbrains.kotlin:compose-compiler-gradle-plugin:${requested.version}")
+                      }
+                  }
+              }
+              repositories { google(); mavenCentral(); gradlePluginPortal() }
+          }"""
+          if old not in s:
+              raise SystemExit("Expected pluginManagement declaration was not found; refusing an unsafe edit.")
+          p.write_text(s.replace(old, new, 1))
+          PY
+          gradle --no-daemon --refresh-dependencies assembleDebug
           test -s app/build/outputs/apk/debug/app-debug.apk
 
       - name: Boot Android 15 emulator and launch app

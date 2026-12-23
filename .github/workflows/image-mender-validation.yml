@@ -1,6 +1,6 @@
 name: ImageMender Central Source Validation
 # Run on the public controller so private-repository runner limits cannot block compile validation.
-# Keep this check current with the LevelPlay 9.8 rewarded-ad namespace.
+# Validate debug-only LevelPlay 9.8 banner, interstitial, and rewarded integrations.
 
 on:
   push:
@@ -75,6 +75,11 @@ jobs:
           test "$(grep -c 'DsxUpdateGate()' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt)" -eq 1
           grep -q 'debugImplementation("com.unity3d.ads-mediation:mediation-sdk:' app/build.gradle.kts
           grep -q 'debugImplementation("com.unity3d.ads-mediation:unityads-adapter:' app/build.gradle.kts
+          grep -q 'LevelPlayBannerAdView' app/src/debug/java/com/imagemender/dsxdevelopers/LevelPlayAds.kt
+          grep -q 'LevelPlayInterstitialAd' app/src/debug/java/com/imagemender/dsxdevelopers/LevelPlayAds.kt
+          grep -q 'LevelPlayRewardedAd' app/src/debug/java/com/imagemender/dsxdevelopers/LevelPlayAds.kt
+          grep -q 'LevelPlayBannerSlot()' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
+          grep -q 'Open LevelPlay test suite' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
 
       - name: Inspect resolved LevelPlay SDK artifact
         working-directory: private-source/apps/image-mender

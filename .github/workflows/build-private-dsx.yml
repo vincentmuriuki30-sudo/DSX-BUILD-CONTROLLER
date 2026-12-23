@@ -136,6 +136,7 @@ jobs:
           set -euo pipefail
           cd private-source/games/Stickman-Warriors
           godot --headless --editor --path . --quit
+          timeout 20s godot --headless --path . --quit-after 3
           mkdir -p "$GITHUB_WORKSPACE/output"
           godot --headless --path . --export-debug "Android" \
             "$GITHUB_WORKSPACE/output/Stickman-Redcrest-debug.apk"

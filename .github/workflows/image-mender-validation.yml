@@ -106,6 +106,8 @@ jobs:
             if unzip -p "$aar" classes.jar > "$tmp/classes.jar" 2>/dev/null && jar tf "$tmp/classes.jar" | grep -q 'LevelPlayNativeAdListener.class'; then
               echo "AAR: $aar" >> "$RUNNER_TEMP/native-ad-api.txt"
               javap -classpath "$tmp/classes.jar" -public com.ironsource.mediationsdk.ads.nativead.LevelPlayNativeAdListener >> "$RUNNER_TEMP/native-ad-api.txt"
+              javap -classpath "$tmp/classes.jar" -public com.ironsource.mediationsdk.ads.nativead.interfaces.NativeAdLoadListener >> "$RUNNER_TEMP/native-ad-api.txt"
+              javap -classpath "$tmp/classes.jar" -public com.ironsource.mediationsdk.ads.nativead.interfaces.NativeAdInteractionListener >> "$RUNNER_TEMP/native-ad-api.txt"
               javap -classpath "$tmp/classes.jar" -public com.ironsource.mediationsdk.ads.nativead.LevelPlayNativeAd >> "$RUNNER_TEMP/native-ad-api.txt"
               found=true
             fi

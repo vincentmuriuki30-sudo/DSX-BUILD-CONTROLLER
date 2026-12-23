@@ -1,0 +1,162 @@
+name: DSX Private Source Android Builder
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: Project to build from the private DSX-DEV-STUDIO repository
+        required: true
+        type: choice
+        options:
+          - sharyvo
+          - stickman-redcrest
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: dsx-build-${{ github.workflow }}-${{ github.ref }}-${{ inputs.project }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build ${{ inputs.project }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out public controller only
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+
+      - name: Check out private DSX source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
+          ref: main
+          token: ${{ secrets.DSX_SOURCE_READ_TOKEN }}
+          path: private-source
+          persist-credentials: false
+          clean: true
+
+      - name: Set up Java 17
+        if: inputs.project == 'sharyvo' || inputs.project == 'stickman-redcrest'
+        uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle 8.9
+        if: inputs.project == 'sharyvo'
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build Sharyvo debug APK
+        if: inputs.project == 'sharyvo'
+        working-directory: private-source/apps/nearby-share
+        run: |
+          set -euo pipefail
+          gradle --no-daemon assembleDebug
+          test -s app/build/outputs/apk/debug/app-debug.apk
+          mkdir -p "$GITHUB_WORKSPACE/output"
+          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/output/Sharyvo-debug.apk"
+
+      - name: Set up Godot 4.3
+        if: inputs.project == 'stickman-redcrest'
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.3.0
+          use-dotnet: false
+
+      - name: Set up Android SDK
+        if: inputs.project == 'stickman-redcrest'
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
+      - name: Restore private development signing key
+        if: inputs.project == 'stickman-redcrest'
+        shell: bash
+        run: |
+          set -euo pipefail
+          key_file="private-source/games/Stickman-Warriors/debug.keystore.b64"
+          test -s "$key_file"
+          base64 -d "$key_file" > "$RUNNER_TEMP/dsx-debug.keystore"
+          keytool -list -keystore "$RUNNER_TEMP/dsx-debug.keystore" \
+            -storepass android -alias androiddebugkey >/dev/null
+          {
+            echo "GODOT_ANDROID_KEYSTORE_DEBUG_PATH=$RUNNER_TEMP/dsx-debug.keystore"
+            echo "GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey"
+            echo "GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android"
+          } >> "$GITHUB_ENV"
+
+      - name: Install Android SDK packages for Godot
+        if: inputs.project == 'stickman-redcrest'
+        shell: bash
+        run: |
+          set -euo pipefail
+          yes | sdkmanager --licenses >/dev/null
+          sdkmanager --install "build-tools;34.0.0" "platforms;android-34" \
+            "cmake;3.10.2.4988404" "ndk;23.2.8568313"
+          echo "$ANDROID_HOME/build-tools/34.0.0" >> "$GITHUB_PATH"
+
+      - name: Install Godot 4.3 Android export templates
+        if: inputs.project == 'stickman-redcrest'
+        shell: bash
+        run: |
+          set -euo pipefail
+          target="$HOME/.local/share/godot/export_templates/4.3.stable"
+          mkdir -p "$target" /tmp/godot-templates
+          curl -fsSL "https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_export_templates.tpz" \
+            -o /tmp/godot-templates.tpz
+          unzip -q /tmp/godot-templates.tpz -d /tmp/godot-templates
+          cp -a /tmp/godot-templates/templates/. "$target/"
+          echo "4.3.stable" > "$target/version.txt"
+
+      - name: Configure Godot Android SDK paths
+        if: inputs.project == 'stickman-redcrest'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.config/godot"
+          cat > "$HOME/.config/godot/editor_settings-4.tres" <<EOF
+          [gd_resource type="EditorSettings" format=3]
+
+          [resource]
+          export/android/android_sdk_path = "$ANDROID_HOME"
+          export/android/java_sdk_path = "$JAVA_HOME"
+          EOF
+
+      - name: Import and export Stickman Redcrest APK
+        if: inputs.project == 'stickman-redcrest'
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd private-source/games/Stickman-Warriors
+          godot --headless --editor --path . --quit
+          mkdir -p "$GITHUB_WORKSPACE/output"
+          godot --headless --path . --export-debug "Android" \
+            "$GITHUB_WORKSPACE/output/Stickman-Redcrest-debug.apk"
+          test -s "$GITHUB_WORKSPACE/output/Stickman-Redcrest-debug.apk"
+          unzip -t "$GITHUB_WORKSPACE/output/Stickman-Redcrest-debug.apk" >/dev/null
+          apksigner verify "$GITHUB_WORKSPACE/output/Stickman-Redcrest-debug.apk"
+          aapt dump badging "$GITHUB_WORKSPACE/output/Stickman-Redcrest-debug.apk" \
+            | grep -F "package: name='com.dsxdevelopers.stickmanredcrest'"
+
+      - name: Remove private source and signing material before artifact upload
+        if: always()
+        shell: bash
+        run: |
+          rm -rf private-source
+          rm -f "$RUNNER_TEMP/dsx-debug.keystore"
+
+      - name: Upload APK only
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: DSX-${{ inputs.project }}-APK
+          path: output/*.apk
+          if-no-files-found: error
+          retention-days: 14

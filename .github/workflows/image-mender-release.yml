@@ -50,7 +50,13 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407
         with:
-          packages: platform-tools "platforms;android-35" "build-tools;35.0.0"
+          packages: platform-tools
+
+      - name: Install Android 35 build packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
 
       - name: Restore permanent ImageMender signing key
         shell: bash

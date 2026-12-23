@@ -1,5 +1,6 @@
 name: ImageMender Central Source Validation
 # Run on the public controller so private-repository runner limits cannot block compile validation.
+# Keep this check current with the LevelPlay 9.8 rewarded-ad namespace.
 
 on:
   push:

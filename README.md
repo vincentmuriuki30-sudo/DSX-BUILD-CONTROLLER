@@ -1,6 +1,6 @@
 # DSX Build Controller
 
-This repository contains only public build instructions. Application source remains in
+This repository contains public build workflows only. Application source remains in
 `vincentmuriuki30-sudo/DSX-DEV-STUDIO` (private).
 
 ## One-time private-source permission
@@ -9,32 +9,42 @@ Create a **fine-grained personal access token** in GitHub with:
 - Resource owner: `vincentmuriuki30-sudo`
 - Repository access: **Only select repositories** → `DSX-DEV-STUDIO`
 - Repository permissions: **Contents: Read-only**
-- No other permissions
 
 Add it to this public controller repository as an Actions secret:
 - Secret name: `DSX_SOURCE_READ_TOKEN`
-- Secret value: the token just created
+- Secret value: the token
 
 Do not put the token in a file, workflow, issue, or chat. Do not enable workflows for pull requests.
-The workflow in this repository is manual-only (`workflow_dispatch`), and checks out the private
-source using `persist-credentials: false`. It uploads only the resulting APK, then removes the
-private checkout and temporary signing key before artifact upload.
+Private source is checked out with `persist-credentials: false`, removed from the runner after use,
+and never included in uploaded artifacts.
 
-## Run a build
+## Run a project build
 
 Open **Actions** → **DSX Private Source Android Builder** → **Run workflow**.
-Choose `sharyvo` or `stickman-redcrest`.
 
-The build artifact is downloadable from that workflow run. Since this controller repository is
-public, treat uploaded APK artifacts and run logs as public. Never upload source archives,
-keystores, tokens, or intermediate build directories.
+Available project choices:
+- `sharyvo`
+- `image-mender`
+- `stickman-redcrest`
 
-## Important security notes
+ImageMender's controller build produces a **debug validation APK** from the central private source.
+A separate ImageMender validation workflow also compiles the production release variant without
+signing and builds the debug LevelPlay test variant.
 
-- Keep `DSX-DEV-STUDIO` private.
-- Do not add app source code or secrets to this repository.
+## ImageMender production signing
+
+The signed production release continues to use the existing permanent release key and existing
+Actions secrets in the original private `ImageMender` repository. Those signing secrets are not
+duplicated in this public controller. The original release workflow verifies the APK signature,
+package ID, minimum SDK, and absence of Google Mobile Ads initialization before publishing.
+
+## Security notes
+
+- Keep `DSX-DEV-STUDIO` and `ImageMender` private.
+- Do not add app source code, keystores, tokens, or other secrets to this repository.
 - Only repository administrators/people with write access should be allowed to trigger builds.
-- Review workflow changes before running them: anyone who can modify this public workflow may
-  attempt to misuse the private-source token.
-- The Stickman workflow currently uses the existing private development/debug keystore from the
-  source repository. It is not a production release-signing key.
+- Since this controller repository is public, treat uploaded APK artifacts and run logs as public.
+- Review workflow changes before running them: anyone who can modify a public workflow may attempt
+  to misuse the private-source token.
+- The Stickman workflow uses the existing private development/debug keystore, not a production
+  release-signing key.

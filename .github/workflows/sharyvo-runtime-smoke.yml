@@ -1,0 +1,82 @@
+name: Sharyvo Runtime Smoke Test
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sharyvo-runtime-smoke.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  runtime-smoke:
+    name: Build and launch Sharyvo on Android 15 emulator
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out public controller only
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+
+      - name: Check out private DSX source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
+          ref: main
+          token: ${{ secrets.DSX_SOURCE_READ_TOKEN }}
+          path: private-source
+          persist-credentials: false
+          clean: true
+
+      - name: Set up Java 17
+        uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK and emulator
+        uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407
+        with:
+          packages: emulator platform-tools "platforms;android-35" "build-tools;35.0.0" "system-images;android-35;google_apis;x86_64"
+
+      - name: Build Sharyvo
+        working-directory: private-source/apps/nearby-share
+        run: |
+          set -euo pipefail
+          gradle --no-daemon assembleDebug
+          test -s app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Boot Android 15 emulator and launch app
+        working-directory: private-source/apps/nearby-share
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo no | avdmanager create avd -n dsx-sharyvo-smoke -k "system-images;android-35;google_apis;x86_64" --device pixel_2
+          emulator -avd dsx-sharyvo-smoke -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel off > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/emulator.pid"
+          adb wait-for-device
+          for i in $(seq 1 180); do
+            booted="$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')"
+            if [ "$booted" = "1" ]; then break; fi
+            sleep 2
+          done
+          test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1"
+          adb install app/build/outputs/apk/debug/app-debug.apk
+          adb logcat -c
+          adb shell monkey -p com.dsxdevelopers.sharyvo 1
+          sleep 12
+          if ! adb shell pidof com.dsxdevelopers.sharyvo >/dev/null; then
+            echo "::error::Sharyvo process exited during startup."
+            adb logcat -d -b crash -v threadtime || true
+            adb logcat -d -v threadtime | grep -E 'FATAL EXCEPTION|AndroidRuntime|Fatal signal|com.dsxdevelopers.sharyvo' | tail -n 250 || true
+            exit 1
+          fi
+          echo "Sharyvo remained running for 12 seconds after launch."
+          adb shell am force-stop com.dsxdevelopers.sharyvo
+
+      - name: Remove private source
+        if: always()
+        run: rm -rf private-source

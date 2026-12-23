@@ -1,6 +1,6 @@
 name: ImageMender Central Source Validation
 # Run on the public controller so private-repository runner limits cannot block compile validation.
-# Validate debug-only LevelPlay 9.8 banner, interstitial, rewarded, and native integrations.
+# Validate debug-only LevelPlay 9.8 banner, interstitial, and rewarded integrations.
 
 on:
   push:
@@ -78,10 +78,10 @@ jobs:
           grep -q 'LevelPlayBannerAdView' app/src/debug/java/com/imagemender/dsxdevelopers/LevelPlayAds.kt
           grep -q 'LevelPlayInterstitialAd' app/src/debug/java/com/imagemender/dsxdevelopers/LevelPlayAds.kt
           grep -q 'LevelPlayRewardedAd' app/src/debug/java/com/imagemender/dsxdevelopers/LevelPlayAds.kt
-          grep -q 'LevelPlayNativeAd' app/src/debug/java/com/imagemender/dsxdevelopers/LevelPlayAds.kt
-          grep -q 'LevelPlayNativeAdSlot' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
           grep -q 'LevelPlayBannerSlot()' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
           grep -q 'Open LevelPlay test suite' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
+          grep -q 'Test rewarded ad' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
+          grep -q 'com.google.android.gms.permission.AD_ID' app/src/debug/AndroidManifest.xml
 
       - name: Inspect resolved LevelPlay SDK artifact
         working-directory: private-source/apps/image-mender
@@ -93,27 +93,6 @@ jobs:
           test -n "$aar"
           unzip -p "$aar" classes.jar > "$RUNNER_TEMP/levelplay-classes.jar"
           jar tf "$RUNNER_TEMP/levelplay-classes.jar" | grep -E 'LevelPlay(RewardedAd|RewardedAdListener|Reward|InitRequest|\.class)' > "$RUNNER_TEMP/levelplay-class-list.txt" || true
-
-      - name: Inspect native ad listener API
-        working-directory: private-source/apps/image-mender
-        shell: bash
-        run: |
-          set -euo pipefail
-          : > "$RUNNER_TEMP/native-ad-api.txt"
-          found=false
-          while IFS= read -r aar; do
-            tmp="$(mktemp -d)"
-            if unzip -p "$aar" classes.jar > "$tmp/classes.jar" 2>/dev/null && jar tf "$tmp/classes.jar" | grep -q 'LevelPlayNativeAdListener.class'; then
-              echo "AAR: $aar" >> "$RUNNER_TEMP/native-ad-api.txt"
-              javap -classpath "$tmp/classes.jar" -public com.ironsource.mediationsdk.ads.nativead.LevelPlayNativeAdListener >> "$RUNNER_TEMP/native-ad-api.txt"
-              javap -classpath "$tmp/classes.jar" -public com.ironsource.mediationsdk.ads.nativead.interfaces.NativeAdLoadListener >> "$RUNNER_TEMP/native-ad-api.txt"
-              javap -classpath "$tmp/classes.jar" -public com.ironsource.mediationsdk.ads.nativead.interfaces.NativeAdInteractionListener >> "$RUNNER_TEMP/native-ad-api.txt"
-              javap -classpath "$tmp/classes.jar" -public com.ironsource.mediationsdk.ads.nativead.LevelPlayNativeAd >> "$RUNNER_TEMP/native-ad-api.txt"
-              found=true
-            fi
-            rm -rf "$tmp"
-          done < <(find "$HOME/.gradle/caches/modules-2/files-2.1" -name '*.aar' -print)
-          echo "native_api_found=$found" >> "$RUNNER_TEMP/native-ad-api.txt"
 
       - name: Compile production release Kotlin without signing
         id: release_compile
@@ -155,7 +134,6 @@ jobs:
             ${{ runner.temp }}/debug-build.log
             ${{ runner.temp }}/levelplay-dependencies.txt
             ${{ runner.temp }}/levelplay-class-list.txt
-            ${{ runner.temp }}/native-ad-api.txt
           if-no-files-found: warn
           retention-days: 7
 

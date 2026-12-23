@@ -88,10 +88,19 @@ jobs:
           exit 0
 
       - name: Build debug APK with LevelPlay test integration
+        id: debug_build
+        continue-on-error: true
         working-directory: private-source/apps/image-mender
-        run: gradle --no-daemon :app:assembleDebug
+        shell: bash
+        run: |
+          set +e
+          timeout 8m gradle --no-daemon --stacktrace :app:assembleDebug 2>&1 | tee "$RUNNER_TEMP/debug-build.log"
+          result=${PIPESTATUS[0]}
+          echo "exit_code=$result" >> "$GITHUB_OUTPUT"
+          exit 0
 
       - name: Verify debug APK package and signature
+        if: steps.debug_build.outputs.exit_code == '0'
         working-directory: private-source/apps/image-mender
         shell: bash
         run: |
@@ -104,14 +113,25 @@ jobs:
           cp "$APK" "$GITHUB_WORKSPACE/output/ImageMender-debug-validation.apk"
           sha256sum "$GITHUB_WORKSPACE/output/ImageMender-debug-validation.apk" > "$GITHUB_WORKSPACE/output/ImageMender-debug-validation.apk.sha256"
 
-      - name: Upload release compile diagnostics
+      - name: Upload build diagnostics
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: ImageMender-release-compile-diagnostics
-          path: ${{ runner.temp }}/release-compile.log
+          name: ImageMender-build-diagnostics
+          path: |
+            ${{ runner.temp }}/release-compile.log
+            ${{ runner.temp }}/debug-build.log
           if-no-files-found: warn
           retention-days: 7
+
+      - name: Confirm debug build succeeded
+        if: always()
+        shell: bash
+        run: |
+          if [ "${{ steps.debug_build.outputs.exit_code }}" != "0" ]; then
+            echo "::error::Debug LevelPlay build failed. See the uploaded diagnostics artifact."
+            exit 1
+          fi
 
       - name: Confirm release compile succeeded
         if: always()

@@ -80,12 +80,7 @@ jobs:
         continue-on-error: true
         working-directory: private-source/apps/image-mender
         shell: bash
-        run: |
-          set +e
-          gradle --no-daemon --stacktrace :app:compileReleaseKotlin 2>&1 | tee "$RUNNER_TEMP/release-compile.log"
-          result=${PIPESTATUS[0]}
-          echo "exit_code=$result" >> "$GITHUB_OUTPUT"
-          exit 0
+        run: gradle --no-daemon --stacktrace :app:compileReleaseKotlin 2>&1 | tee "$RUNNER_TEMP/release-compile.log"
 
       - name: Build debug APK with LevelPlay test integration
         id: debug_build
@@ -95,12 +90,9 @@ jobs:
         run: |
           set +e
           timeout 8m gradle --no-daemon --stacktrace :app:assembleDebug 2>&1 | tee "$RUNNER_TEMP/debug-build.log"
-          result=${PIPESTATUS[0]}
-          echo "exit_code=$result" >> "$GITHUB_OUTPUT"
-          exit 0
 
       - name: Verify debug APK package and signature
-        if: steps.debug_build.outputs.exit_code == '0'
+        if: steps.debug_build.outcome == 'success'
         working-directory: private-source/apps/image-mender
         shell: bash
         run: |
@@ -128,7 +120,7 @@ jobs:
         if: always()
         shell: bash
         run: |
-          if [ "${{ steps.debug_build.outputs.exit_code }}" != "0" ]; then
+          if [ "${{ steps.debug_build.outcome }}" != "success" ]; then
             echo "::error::Debug LevelPlay build failed. See the uploaded diagnostics artifact."
             exit 1
           fi
@@ -137,7 +129,7 @@ jobs:
         if: always()
         shell: bash
         run: |
-          if [ "${{ steps.release_compile.outputs.exit_code }}" != "0" ]; then
+          if [ "${{ steps.release_compile.outcome }}" != "success" ]; then
             echo "::error::Release Kotlin compilation failed. See the uploaded diagnostics artifact."
             exit 1
           fi

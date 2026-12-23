@@ -194,11 +194,25 @@ jobs:
         run: |
           set -euo pipefail
           cd private-source/games/Stickman-Warriors
-          godot --headless --editor --path . --quit
-          timeout 20s godot --headless --path . --quit-after 3
+          # Godot can return exit code 0 even when a GDScript fails to load.
+          # Capture every stage and fail the build on script/parse errors.
+          godot --headless --editor --path . --quit 2>&1 | tee "$RUNNER_TEMP/godot-import.log"
+          if grep -E "SCRIPT ERROR:|Parse Error:|Failed to load script" "$RUNNER_TEMP/godot-import.log"; then
+            echo "::error::Godot project import contains script errors."
+            exit 1
+          fi
+          timeout 20s godot --headless --path . --quit-after 3 2>&1 | tee "$RUNNER_TEMP/godot-startup.log"
+          if grep -E "SCRIPT ERROR:|Parse Error:|Failed to load script" "$RUNNER_TEMP/godot-startup.log"; then
+            echo "::error::Godot startup contains script errors."
+            exit 1
+          fi
           mkdir -p "$GITHUB_WORKSPACE/output"
           godot --headless --path . --export-debug "Android" \
-            "$GITHUB_WORKSPACE/output/Stickman-Redcrest-debug.apk"
+            "$GITHUB_WORKSPACE/output/Stickman-Redcrest-debug.apk" 2>&1 | tee "$RUNNER_TEMP/godot-export.log"
+          if grep -E "SCRIPT ERROR:|Parse Error:|Failed to load script" "$RUNNER_TEMP/godot-export.log"; then
+            echo "::error::Godot export contains script errors."
+            exit 1
+          fi
           test -s "$GITHUB_WORKSPACE/output/Stickman-Redcrest-debug.apk"
           unzip -t "$GITHUB_WORKSPACE/output/Stickman-Redcrest-debug.apk" >/dev/null
           apksigner verify "$GITHUB_WORKSPACE/output/Stickman-Redcrest-debug.apk"

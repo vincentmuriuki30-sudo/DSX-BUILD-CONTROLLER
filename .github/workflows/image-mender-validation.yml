@@ -76,8 +76,16 @@ jobs:
           grep -q 'debugImplementation("com.unity3d.ads-mediation:unityads-adapter:' app/build.gradle.kts
 
       - name: Compile production release Kotlin without signing
+        id: release_compile
+        continue-on-error: true
         working-directory: private-source/apps/image-mender
-        run: gradle --no-daemon :app:compileReleaseKotlin
+        shell: bash
+        run: |
+          set +e
+          gradle --no-daemon --stacktrace :app:compileReleaseKotlin 2>&1 | tee "$RUNNER_TEMP/release-compile.log"
+          result=${PIPESTATUS[0]}
+          echo "exit_code=$result" >> "$GITHUB_OUTPUT"
+          exit 0
 
       - name: Build debug APK with LevelPlay test integration
         working-directory: private-source/apps/image-mender
@@ -95,6 +103,24 @@ jobs:
           mkdir -p "$GITHUB_WORKSPACE/output"
           cp "$APK" "$GITHUB_WORKSPACE/output/ImageMender-debug-validation.apk"
           sha256sum "$GITHUB_WORKSPACE/output/ImageMender-debug-validation.apk" > "$GITHUB_WORKSPACE/output/ImageMender-debug-validation.apk.sha256"
+
+      - name: Upload release compile diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ImageMender-release-compile-diagnostics
+          path: ${{ runner.temp }}/release-compile.log
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Confirm release compile succeeded
+        if: always()
+        shell: bash
+        run: |
+          if [ "${{ steps.release_compile.outputs.exit_code }}" != "0" ]; then
+            echo "::error::Release Kotlin compilation failed. See the uploaded diagnostics artifact."
+            exit 1
+          fi
 
       - name: Remove private source
         if: always()

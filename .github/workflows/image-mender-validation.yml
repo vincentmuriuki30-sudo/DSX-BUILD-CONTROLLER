@@ -75,6 +75,17 @@ jobs:
           grep -q 'debugImplementation("com.unity3d.ads-mediation:mediation-sdk:' app/build.gradle.kts
           grep -q 'debugImplementation("com.unity3d.ads-mediation:unityads-adapter:' app/build.gradle.kts
 
+      - name: Inspect resolved LevelPlay SDK artifact
+        working-directory: private-source/apps/image-mender
+        shell: bash
+        run: |
+          set -euo pipefail
+          gradle --no-daemon :app:dependencies --configuration debugCompileClasspath > "$RUNNER_TEMP/levelplay-dependencies.txt"
+          aar="$(find "$HOME/.gradle/caches/modules-2/files-2.1/com.unity3d.ads-mediation/mediation-sdk/9.8.0" -name '*.aar' -print -quit)"
+          test -n "$aar"
+          unzip -p "$aar" classes.jar > "$RUNNER_TEMP/levelplay-classes.jar"
+          jar tf "$RUNNER_TEMP/levelplay-classes.jar" | grep -E 'LevelPlay(RewardedAd|RewardedAdListener|Reward|InitRequest|\.class)' > "$RUNNER_TEMP/levelplay-class-list.txt" || true
+
       - name: Compile production release Kotlin without signing
         id: release_compile
         continue-on-error: true
@@ -113,6 +124,8 @@ jobs:
           path: |
             ${{ runner.temp }}/release-compile.log
             ${{ runner.temp }}/debug-build.log
+            ${{ runner.temp }}/levelplay-dependencies.txt
+            ${{ runner.temp }}/levelplay-class-list.txt
           if-no-files-found: warn
           retention-days: 7
 

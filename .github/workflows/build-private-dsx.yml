@@ -11,18 +11,20 @@ on:
           - sharyvo
           - stickman-redcrest
           - image-mender
+  schedule:
+    - cron: "*/10 * * * *"
 
 permissions:
   contents: read
   actions: read
 
 concurrency:
-  group: dsx-build-${{ github.workflow }}-${{ github.ref }}-${{ inputs.project }}
+  group: dsx-build-${{ github.workflow }}-${{ github.ref }}-${{ inputs.project || 'stickman-redcrest' }}
   cancel-in-progress: false
 
 jobs:
   build:
-    name: Build ${{ inputs.project }}
+    name: Build ${{ inputs.project || 'stickman-redcrest' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -41,8 +43,26 @@ jobs:
           persist-credentials: false
           clean: true
 
+      - name: Identify private source revision for scheduled Redcrest builds
+        if: github.event_name == 'schedule'
+        id: source_meta
+        shell: bash
+        run: |
+          set -euo pipefail
+          source_sha="$(git -C private-source rev-parse HEAD)"
+          echo "sha=$source_sha" >> "$GITHUB_OUTPUT"
+          echo "$source_sha" > "$RUNNER_TEMP/dsx-redcrest-source-sha.txt"
+
+      - name: Skip Redcrest build when source revision is unchanged
+        if: github.event_name == 'schedule'
+        id: source_cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/dsx-redcrest-source-sha.txt
+          key: dsx-redcrest-source-${{ steps.source_meta.outputs.sha }}
+
       - name: Set up Java 17
-        if: inputs.project == 'sharyvo' || inputs.project == 'stickman-redcrest' || inputs.project == 'image-mender'
+        if: inputs.project == 'sharyvo' || inputs.project == 'stickman-redcrest' || inputs.project == 'image-mender' || github.event_name == 'schedule'
         uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165
         with:
           distribution: temurin
@@ -97,20 +117,20 @@ jobs:
             > "$GITHUB_WORKSPACE/output/ImageMender-debug.apk.sha256"
 
       - name: Set up Godot 4.3
-        if: inputs.project == 'stickman-redcrest'
+        if: inputs.project == 'stickman-redcrest' || (github.event_name == 'schedule' && steps.source_cache.outputs.cache-hit != 'true')
         uses: chickensoft-games/setup-godot@669df51f7f4c210f0b1d58fde5dd0a1b0f031c63
         with:
           version: 4.3.0
           use-dotnet: false
 
       - name: Set up Android SDK
-        if: inputs.project == 'stickman-redcrest'
+        if: inputs.project == 'stickman-redcrest' || (github.event_name == 'schedule' && steps.source_cache.outputs.cache-hit != 'true')
         uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407
         with:
           packages: platform-tools
 
       - name: Restore private development signing key
-        if: inputs.project == 'stickman-redcrest'
+        if: inputs.project == 'stickman-redcrest' || (github.event_name == 'schedule' && steps.source_cache.outputs.cache-hit != 'true')
         shell: bash
         run: |
           set -euo pipefail
@@ -126,7 +146,7 @@ jobs:
           } >> "$GITHUB_ENV"
 
       - name: Install Android SDK packages for Godot
-        if: inputs.project == 'stickman-redcrest'
+        if: inputs.project == 'stickman-redcrest' || (github.event_name == 'schedule' && steps.source_cache.outputs.cache-hit != 'true')
         shell: bash
         run: |
           set -euo pipefail
@@ -138,7 +158,7 @@ jobs:
           echo "$ANDROID_HOME/build-tools/34.0.0" >> "$GITHUB_PATH"
 
       - name: Install Godot 4.3 Android export templates
-        if: inputs.project == 'stickman-redcrest'
+        if: inputs.project == 'stickman-redcrest' || (github.event_name == 'schedule' && steps.source_cache.outputs.cache-hit != 'true')
         shell: bash
         run: |
           set -euo pipefail
@@ -151,7 +171,7 @@ jobs:
           echo "4.3.stable" > "$target/version.txt"
 
       - name: Configure Godot Android SDK paths
-        if: inputs.project == 'stickman-redcrest'
+        if: inputs.project == 'stickman-redcrest' || (github.event_name == 'schedule' && steps.source_cache.outputs.cache-hit != 'true')
         shell: bash
         run: |
           set -euo pipefail
@@ -165,7 +185,7 @@ jobs:
           EOF
 
       - name: Import and export Stickman Redcrest APK
-        if: inputs.project == 'stickman-redcrest'
+        if: inputs.project == 'stickman-redcrest' || (github.event_name == 'schedule' && steps.source_cache.outputs.cache-hit != 'true')
         shell: bash
         run: |
           set -euo pipefail
@@ -202,11 +222,18 @@ jobs:
           rm -rf private-source
           rm -f "$RUNNER_TEMP/dsx-debug.keystore" "$RUNNER_TEMP/imagemender-release.jks"
 
+      - name: Save successful Redcrest source revision
+        if: success() && github.event_name == 'schedule' && steps.source_cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/dsx-redcrest-source-sha.txt
+          key: dsx-redcrest-source-${{ steps.source_meta.outputs.sha }}
+
       - name: Upload APK only
-        if: success()
+        if: success() && (github.event_name != 'schedule' || steps.source_cache.outputs.cache-hit != 'true')
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: DSX-${{ inputs.project }}-debug-validation-APK
+          name: DSX-${{ inputs.project || 'stickman-redcrest' }}-debug-validation-APK
           path: output/*.apk
           if-no-files-found: error
           retention-days: 90

@@ -14,7 +14,7 @@ jobs:
   runtime-smoke:
     name: Build and launch Sharyvo on Android 15 emulator
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 35
     steps:
       - name: Check out public controller only
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -52,30 +52,74 @@ jobs:
       - name: Boot Android 15 emulator and launch app
         working-directory: private-source/apps/nearby-share
         shell: bash
+        timeout-minutes: 15
         run: |
           set -euo pipefail
           echo no | avdmanager create avd -n dsx-sharyvo-smoke -k "system-images;android-35;google_apis;x86_64" --device pixel_2
-          emulator -avd dsx-sharyvo-smoke -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel off > "$RUNNER_TEMP/emulator.log" 2>&1 &
-          echo $! > "$RUNNER_TEMP/emulator.pid"
-          adb wait-for-device
-          for i in $(seq 1 180); do
-            booted="$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')"
-            if [ "$booted" = "1" ]; then break; fi
+          if [ -e /dev/kvm ]; then
+            echo "KVM acceleration available."
+            ACCEL=auto
+          else
+            echo "::warning::KVM unavailable; using software acceleration."
+            ACCEL=off
+          fi
+          emulator -avd dsx-sharyvo-smoke -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -accel "$ACCEL" > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          EMULATOR_PID=$!
+          echo "$EMULATOR_PID" > "$RUNNER_TEMP/emulator.pid"
+          ready=0
+          for i in $(seq 1 90); do
+            if ! kill -0 "$EMULATOR_PID" 2>/dev/null; then
+              echo "::error::Android emulator process exited before connecting."
+              cat "$RUNNER_TEMP/emulator.log" || true
+              exit 1
+            fi
+            if adb devices | grep -q 'emulator-5554[[:space:]]*device'; then
+              ready=1
+              break
+            fi
             sleep 2
           done
-          test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1"
-          adb install app/build/outputs/apk/debug/app-debug.apk
-          adb logcat -c
-          adb shell monkey -p com.dsxdevelopers.sharyvo 1
-          sleep 12
-          if ! adb shell pidof com.dsxdevelopers.sharyvo >/dev/null; then
-            echo "::error::Sharyvo process exited during startup."
-            adb logcat -d -b crash -v threadtime || true
-            adb logcat -d -v threadtime | grep -E 'FATAL EXCEPTION|AndroidRuntime|Fatal signal|com.dsxdevelopers.sharyvo' | tail -n 250 || true
+          if [ "$ready" -ne 1 ]; then
+            echo "::error::Emulator did not connect to ADB within 3 minutes."
+            cat "$RUNNER_TEMP/emulator.log" || true
             exit 1
           fi
-          echo "Sharyvo remained running for 12 seconds after launch."
-          adb shell am force-stop com.dsxdevelopers.sharyvo
+          booted=0
+          for i in $(seq 1 180); do
+            value="$(adb -s emulator-5554 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)"
+            if [ "$value" = "1" ]; then booted=1; break; fi
+            sleep 2
+          done
+          if [ "$booted" -ne 1 ]; then
+            echo "::error::Android emulator connected but did not finish booting within 6 minutes."
+            adb -s emulator-5554 logcat -d -t 300 || true
+            cat "$RUNNER_TEMP/emulator.log" || true
+            exit 1
+          fi
+          adb -s emulator-5554 shell settings put global window_animation_scale 0
+          adb -s emulator-5554 shell settings put global transition_animation_scale 0
+          adb -s emulator-5554 shell settings put global animator_duration_scale 0
+          adb -s emulator-5554 install -r app/build/outputs/apk/debug/app-debug.apk
+          adb -s emulator-5554 logcat -c
+          adb -s emulator-5554 shell monkey -p com.dsxdevelopers.sharyvo 1
+          sleep 20
+          if ! adb -s emulator-5554 shell pidof com.dsxdevelopers.sharyvo >/dev/null; then
+            echo "::error::Sharyvo process exited during startup."
+            adb -s emulator-5554 logcat -d -b crash -v threadtime || true
+            adb -s emulator-5554 logcat -d -v threadtime | grep -E 'FATAL EXCEPTION|AndroidRuntime|Fatal signal|com.dsxdevelopers.sharyvo' | tail -n 250 || true
+            exit 1
+          fi
+          echo "Sharyvo remained running for 20 seconds after launch."
+          adb -s emulator-5554 shell am force-stop com.dsxdevelopers.sharyvo
+
+      - name: Upload tested Sharyvo APK
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Sharyvo-runtime-tested-APK
+          path: private-source/apps/nearby-share/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
 
       - name: Remove private source
         if: always()

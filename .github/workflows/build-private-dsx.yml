@@ -1,5 +1,5 @@
 name: DSX Private Source Android Builder
-# Redcrest hotfix verification trigger
+# Redcrest campaign integration build trigger
 
 on:
   push:

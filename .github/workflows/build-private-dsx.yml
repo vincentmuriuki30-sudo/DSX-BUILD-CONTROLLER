@@ -49,7 +49,7 @@ jobs:
 
       - name: Set up Gradle 8.9
         if: inputs.project == 'sharyvo'
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@48b5f213c81028ace310571dc5ec0fbbca0b2947
         with:
           gradle-version: '8.9'
 
@@ -65,14 +65,14 @@ jobs:
 
       - name: Set up Godot 4.3
         if: inputs.project == 'stickman-redcrest'
-        uses: chickensoft-games/setup-godot@v2
+        uses: chickensoft-games/setup-godot@669df51f7f4c210f0b1d58fde5dd0a1b0f031c63
         with:
           version: 4.3.0
           use-dotnet: false
 
       - name: Set up Android SDK
         if: inputs.project == 'stickman-redcrest'
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407
         with:
           packages: platform-tools
 

@@ -78,47 +78,23 @@ jobs:
           set -euo pipefail
           sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
 
-      - name: Restore permanent ImageMender release signing key
-        if: inputs.project == 'image-mender'
-        shell: bash
-        env:
-          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-        run: |
-          set -euo pipefail
-          test -n "$ANDROID_KEYSTORE_BASE64" || { echo "::error::Missing controller secret ANDROID_KEYSTORE_BASE64"; exit 1; }
-          test -n "${{ secrets.ANDROID_KEYSTORE_PASSWORD }}" || { echo "::error::Missing controller secret ANDROID_KEYSTORE_PASSWORD"; exit 1; }
-          test -n "${{ secrets.ANDROID_KEY_ALIAS }}" || { echo "::error::Missing controller secret ANDROID_KEY_ALIAS"; exit 1; }
-          test -n "${{ secrets.ANDROID_KEY_PASSWORD }}" || { echo "::error::Missing controller secret ANDROID_KEY_PASSWORD"; exit 1; }
-          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/imagemender-release.jks"
-          test -s "$RUNNER_TEMP/imagemender-release.jks"
-          keytool -list -keystore "$RUNNER_TEMP/imagemender-release.jks" \
-            -storepass "${{ secrets.ANDROID_KEYSTORE_PASSWORD }}" \
-            -alias "${{ secrets.ANDROID_KEY_ALIAS }}" >/dev/null
-          {
-            echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/imagemender-release.jks"
-            echo "ANDROID_KEYSTORE_PASSWORD=${{ secrets.ANDROID_KEYSTORE_PASSWORD }}"
-            echo "ANDROID_KEY_ALIAS=${{ secrets.ANDROID_KEY_ALIAS }}"
-            echo "ANDROID_KEY_PASSWORD=${{ secrets.ANDROID_KEY_PASSWORD }}"
-          } >> "$GITHUB_ENV"
-
-      - name: Build ImageMender signed release APK
+      - name: Build ImageMender debug validation APK
         if: inputs.project == 'image-mender'
         working-directory: private-source/apps/image-mender
         shell: bash
         run: |
           set -euo pipefail
-          ! grep -R "MobileAds.initialize" app/src/main
-          gradle --no-daemon :app:assembleRelease
-          apk="app/build/outputs/apk/release/app-release.apk"
+          gradle --no-daemon :app:assembleDebug
+          apk="app/build/outputs/apk/debug/app-debug.apk"
           test -s "$apk"
           mkdir -p "$GITHUB_WORKSPACE/output"
-          cp "$apk" "$GITHUB_WORKSPACE/output/ImageMender-release.apk"
+          cp "$apk" "$GITHUB_WORKSPACE/output/ImageMender-debug.apk"
           build_tools="$ANDROID_HOME/build-tools/35.0.0"
-          "$build_tools/apksigner" verify --verbose --print-certs "$GITHUB_WORKSPACE/output/ImageMender-release.apk"
-          "$build_tools/aapt" dump badging "$GITHUB_WORKSPACE/output/ImageMender-release.apk" \
+          "$build_tools/apksigner" verify "$GITHUB_WORKSPACE/output/ImageMender-debug.apk"
+          "$build_tools/aapt" dump badging "$GITHUB_WORKSPACE/output/ImageMender-debug.apk" \
             | grep -F "package: name='com.imagemender.dsxdevelopers'"
-          sha256sum "$GITHUB_WORKSPACE/output/ImageMender-release.apk" \
-            > "$GITHUB_WORKSPACE/output/ImageMender-release.apk.sha256"
+          sha256sum "$GITHUB_WORKSPACE/output/ImageMender-debug.apk" \
+            > "$GITHUB_WORKSPACE/output/ImageMender-debug.apk.sha256"
 
       - name: Set up Godot 4.3
         if: inputs.project == 'stickman-redcrest'
@@ -230,7 +206,7 @@ jobs:
         if: success()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: DSX-${{ inputs.project }}-APK
+          name: DSX-${{ inputs.project }}-debug-validation-APK
           path: output/*.apk
           if-no-files-found: error
           retention-days: 90

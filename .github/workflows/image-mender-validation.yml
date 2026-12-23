@@ -1,0 +1,110 @@
+name: ImageMender Central Source Validation
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - ".github/workflows/image-mender-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: image-mender-central-validation
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Compile ImageMender release and debug variants
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out controller
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+
+      - name: Check out current private DSX-DEV-STUDIO source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
+          ref: main
+          token: ${{ secrets.DSX_SOURCE_READ_TOKEN }}
+          path: private-source
+          persist-credentials: false
+          clean: true
+
+      - name: Set up Java 17
+        uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@48b5f213c81028ace310571dc5ec0fbbca0b2947
+        with:
+          gradle-version: "8.9"
+
+      - name: Set up Android SDK 35
+        uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407
+        with:
+          packages: platform-tools
+
+      - name: Install Android platform and build tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Check release is free of legacy AdMob and duplicate updater
+        working-directory: private-source/apps/image-mender
+        shell: bash
+        run: |
+          set -euo pipefail
+          if grep -R -n -E "MobileAds|com\\.google\\.android\\.libraries\\.ads\\.mobile\\.sdk" app/src/main app/src/release app/build.gradle.kts; then
+            echo "::error::Legacy Google Mobile Ads code or dependency remains in ImageMender."
+            exit 1
+          fi
+          if grep -R -n "ImageMenderUpdateChecker" app/src/main; then
+            echo "::error::Legacy duplicate updater remains in ImageMender."
+            exit 1
+          fi
+          test "$(grep -c 'DsxUpdateGate()' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt)" -eq 1
+          grep -q 'debugImplementation("com.unity3d.ads-mediation:mediation-sdk:' app/build.gradle.kts
+          grep -q 'debugImplementation("com.unity3d.ads-mediation:unityads-adapter:' app/build.gradle.kts
+
+      - name: Compile production release Kotlin without signing
+        working-directory: private-source/apps/image-mender
+        run: gradle --no-daemon :app:compileReleaseKotlin
+
+      - name: Build debug APK with LevelPlay test integration
+        working-directory: private-source/apps/image-mender
+        run: gradle --no-daemon :app:assembleDebug
+
+      - name: Verify debug APK package and signature
+        working-directory: private-source/apps/image-mender
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK" | grep -F "package: name='com.imagemender.dsxdevelopers'"
+          mkdir -p "$GITHUB_WORKSPACE/output"
+          cp "$APK" "$GITHUB_WORKSPACE/output/ImageMender-debug-validation.apk"
+          sha256sum "$GITHUB_WORKSPACE/output/ImageMender-debug-validation.apk" > "$GITHUB_WORKSPACE/output/ImageMender-debug-validation.apk.sha256"
+
+      - name: Remove private source
+        if: always()
+        shell: bash
+        run: rm -rf private-source
+
+      - name: Upload verified debug validation APK
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ImageMender-central-debug-validation
+          path: output/*
+          if-no-files-found: error
+          retention-days: 30

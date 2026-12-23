@@ -1,4 +1,5 @@
 name: ImageMender Central Source Validation
+# Run on the public controller so private-repository runner limits cannot block compile validation.
 
 on:
   push:

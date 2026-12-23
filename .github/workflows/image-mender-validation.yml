@@ -94,6 +94,25 @@ jobs:
           unzip -p "$aar" classes.jar > "$RUNNER_TEMP/levelplay-classes.jar"
           jar tf "$RUNNER_TEMP/levelplay-classes.jar" | grep -E 'LevelPlay(RewardedAd|RewardedAdListener|Reward|InitRequest|\.class)' > "$RUNNER_TEMP/levelplay-class-list.txt" || true
 
+      - name: Inspect native ad listener API
+        working-directory: private-source/apps/image-mender
+        shell: bash
+        run: |
+          set -euo pipefail
+          : > "$RUNNER_TEMP/native-ad-api.txt"
+          found=false
+          while IFS= read -r aar; do
+            tmp="$(mktemp -d)"
+            if unzip -p "$aar" classes.jar > "$tmp/classes.jar" 2>/dev/null && jar tf "$tmp/classes.jar" | grep -q 'LevelPlayNativeAdListener.class'; then
+              echo "AAR: $aar" >> "$RUNNER_TEMP/native-ad-api.txt"
+              javap -classpath "$tmp/classes.jar" -public com.ironsource.mediationsdk.ads.nativead.LevelPlayNativeAdListener >> "$RUNNER_TEMP/native-ad-api.txt"
+              javap -classpath "$tmp/classes.jar" -public com.ironsource.mediationsdk.ads.nativead.LevelPlayNativeAd >> "$RUNNER_TEMP/native-ad-api.txt"
+              found=true
+            fi
+            rm -rf "$tmp"
+          done < <(find "$HOME/.gradle/caches/modules-2/files-2.1" -name '*.aar' -print)
+          echo "native_api_found=$found" >> "$RUNNER_TEMP/native-ad-api.txt"
+
       - name: Compile production release Kotlin without signing
         id: release_compile
         continue-on-error: true
@@ -134,6 +153,7 @@ jobs:
             ${{ runner.temp }}/debug-build.log
             ${{ runner.temp }}/levelplay-dependencies.txt
             ${{ runner.temp }}/levelplay-class-list.txt
+            ${{ runner.temp }}/native-ad-api.txt
           if-no-files-found: warn
           retention-days: 7
 

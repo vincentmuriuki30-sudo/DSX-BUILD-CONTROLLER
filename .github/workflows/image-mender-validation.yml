@@ -78,6 +78,8 @@ jobs:
           grep -q 'LevelPlayBannerAdView' app/src/debug/java/com/imagemender/dsxdevelopers/LevelPlayAds.kt
           grep -q 'LevelPlayInterstitialAd' app/src/debug/java/com/imagemender/dsxdevelopers/LevelPlayAds.kt
           grep -q 'LevelPlayRewardedAd' app/src/debug/java/com/imagemender/dsxdevelopers/LevelPlayAds.kt
+          grep -q 'LevelPlayNativeAd' app/src/debug/java/com/imagemender/dsxdevelopers/LevelPlayAds.kt
+          grep -q 'LevelPlayNativeAdSlot' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
           grep -q 'LevelPlayBannerSlot()' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
           grep -q 'Open LevelPlay test suite' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
 

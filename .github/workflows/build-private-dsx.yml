@@ -241,3 +241,5 @@ jobs:
           path: output/*.apk
           if-no-files-found: error
           retention-days: 90
+
+# Redcrest splash resource hotfix verification

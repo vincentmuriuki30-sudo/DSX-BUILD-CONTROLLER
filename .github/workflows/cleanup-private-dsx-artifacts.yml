@@ -1,0 +1,66 @@
+name: Clean old DSX debug artifacts
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_delete:
+        description: "Type DELETE_OLD_DEBUG_ARTIFACTS to remove obsolete private-repo debug APKs."
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  cleanup:
+    name: Remove obsolete artifacts from private DSX-DEV-STUDIO
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Delete obsolete debug APK artifacts through GitHub API
+        uses: actions/github-script@v7
+        env:
+          CONFIRM_DELETE: ${{ inputs.confirm_delete }}
+        with:
+          github-token: ${{ secrets.DSX_SOURCE_READ_TOKEN }}
+          script: |
+            const owner = "vincentmuriuki30-sudo";
+            const repo = "DSX-DEV-STUDIO";
+            const artifacts = await github.paginate(
+              github.rest.actions.listArtifactsForRepo,
+              { owner, repo, per_page: 100 }
+            );
+
+            const sharyvo = artifacts
+              .filter(a => a.name === "Sharyvo-debug-apk" && !a.expired)
+              .sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+            const oldLibGDX = artifacts
+              .filter(a => a.name === "stickman-warriors-debug-apk" && !a.expired);
+            const candidates = [...sharyvo.slice(1), ...oldLibGDX];
+            const keep = sharyvo[0] ?? null;
+            const bytes = candidates.reduce((sum, a) => sum + a.size_in_bytes, 0);
+
+            core.summary.addHeading("Private DSX-DEV-STUDIO artifact cleanup");
+            core.summary.addRaw(`Inspected: ${artifacts.length} artifacts\n`);
+            core.summary.addRaw(`Sharyvo debug artifacts: ${sharyvo.length}; newest retained: ${keep ? keep.id : "none"}\n`);
+            core.summary.addRaw(`Obsolete LibGDX Stickman debug artifacts: ${oldLibGDX.length}\n`);
+            core.summary.addRaw(`Protected: Stickman-Redcrest-APK and all other artifact names\n`);
+            core.summary.addRaw(`Selected: ${candidates.length} artifacts (${(bytes / 1024 / 1024).toFixed(1)} MiB)\n`);
+
+            if (process.env.CONFIRM_DELETE !== "DELETE_OLD_DEBUG_ARTIFACTS") {
+              core.setFailed("Confirmation text did not match. Nothing was deleted.");
+              return;
+            }
+
+            let deleted = 0;
+            for (const artifact of candidates) {
+              await github.rest.actions.deleteArtifact({
+                owner,
+                repo,
+                artifact_id: artifact.id
+              });
+              deleted++;
+              core.info(`Deleted ${artifact.name} (${artifact.id})`);
+            }
+            core.summary.addRaw(`Deleted: ${deleted} artifacts\n`);
+            await core.summary.write();

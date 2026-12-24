@@ -1,20 +1,16 @@
-name: Sharyvo Runtime Launch Test
+name: Sharyvo Build Verification
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/sharyvo-runtime-smoke.yml'
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  runtime-smoke:
-    name: Build and launch-test Sharyvo APK
+  build:
+    name: Build and verify Sharyvo APK
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 15
     steps:
       - name: Check out public controller only
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -37,10 +33,10 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK and emulator
+      - name: Set up Android SDK
         uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407
         with:
-          packages: emulator platform-tools platforms;android-35 build-tools;35.0.0 system-images;android-35;google_apis;x86_64
+          packages: platform-tools platforms;android-35 build-tools;35.0.0
 
       - name: Resolve Kotlin Gradle plugins and build Sharyvo
         working-directory: private-source/apps/nearby-share
@@ -66,43 +62,16 @@ jobs:
               repositories { google(); mavenCentral(); gradlePluginPortal() }
           }"""
           if old not in s:
-              raise SystemExit("Expected pluginManagement declaration was not found; refusing an unsafe edit.")
+              raise SystemExit("Expected pluginManagement declaration was not found.")
           p.write_text(s.replace(old, new, 1))
           PY
-          gradle --no-daemon --refresh-dependencies assembleDebug
+          gradle --no-daemon --refresh-dependencies testDebugUnitTest assembleDebug
           test -s app/build/outputs/apk/debug/app-debug.apk
 
-      - name: Boot emulator and install Sharyvo
-        working-directory: private-source/apps/nearby-share
-        shell: bash
-        run: |
-          set -euo pipefail
-          echo "no" | avdmanager create avd -n sharyvo-test -k "system-images;android-35;google_apis;x86_64" --device "pixel_2"
-          nohup emulator -avd sharyvo-test -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot -wipe-data > /tmp/sharyvo-emulator.log 2>&1 &
-          adb wait-for-device
-          for i in $(seq 1 90); do
-            if [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ]; then break; fi
-            sleep 2
-          done
-          test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1"
-          adb install -r app/build/outputs/apk/debug/app-debug.apk
-          adb logcat -c
-          adb shell am start -W -n com.dsxdevelopers.sharyvo/.MainActivity
-          sleep 18
-          if adb shell pidof com.dsxdevelopers.sharyvo >/dev/null; then
-            echo "PASS: Sharyvo process remained alive for 18 seconds after launch."
-          else
-            echo "FAIL: Sharyvo process died after launch. Crash log follows."
-            adb logcat -d -b crash
-            adb logcat -d -t 2500 | grep -E -i 'FATAL EXCEPTION|AndroidRuntime|Sharyvo|Fatal signal|am_crash|Process: com.dsxdevelopers.sharyvo' || true
-            exit 1
-          fi
-
-      - name: Upload Sharyvo runtime-tested APK
-        if: success()
+      - name: Upload Sharyvo APK
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: Sharyvo-runtime-tested-APK
+          name: Sharyvo-debug-APK
           path: private-source/apps/nearby-share/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14

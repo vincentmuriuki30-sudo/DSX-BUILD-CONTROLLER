@@ -75,7 +75,7 @@ jobs:
           grep -q 'createRecreatedPdf' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
           grep -q 'renderPdfFirstPage' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
           grep -q 'Retrying in 15 seconds' app/src/debug/java/com/imagemender/dsxdevelopers/LevelPlayAds.kt
-          grep -q 'setPlacementName("BP_Banner_Android")' app/src/debug/java/com/imagemender/dsxdevelopers/LevelPlayAds.kt
+          ! grep -q 'setPlacementName("BP_Banner_Android")' app/src/debug/java/com/imagemender/dsxdevelopers/LevelPlayAds.kt
           grep -q 'askPdfExport' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
           grep -q 'createPrintDocumentAdapter' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
           grep -q 'PrintManager' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt

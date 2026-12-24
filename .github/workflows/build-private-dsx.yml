@@ -252,3 +252,5 @@ jobs:
 # Redcrest district, weapon-drop and special-combat validation
 
 # Redcrest validation trigger: anatomy, arrow traps, X-ray impact physics d69e1fad.
+
+# Redcrest physics batch: articulated ragdoll, platform collisions, dodge i-frames and camera-space impact FX 0572a1a.

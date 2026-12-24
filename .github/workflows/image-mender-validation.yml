@@ -1,5 +1,5 @@
 name: ImageMender Central Source Validation
-# Debug-only validation of ImageMender settings, PDF creation library and LevelPlay integration; 2026-12-24 UI fixes.
+# Debug-only validation of ImageMender settings, PDF creation library and LevelPlay integration; 2026-12-24 full-screen preview and multi-page PDF viewer.
 on:
   push:
     branches: ["main"]

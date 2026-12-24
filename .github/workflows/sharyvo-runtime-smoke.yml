@@ -1,6 +1,10 @@
 name: Sharyvo Build Verification
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sharyvo-runtime-smoke.yml'
   workflow_dispatch:
 
 permissions:

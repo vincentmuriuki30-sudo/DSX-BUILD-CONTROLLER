@@ -256,3 +256,5 @@ jobs:
 # Redcrest physics batch: articulated ragdoll, platform collisions, dodge i-frames and camera-space impact FX 0572a1a.
 
 # Redcrest rebuild after ragdoll type fix 2026-12-24
+
+# Rebuild Redcrest after full-body X-ray and landing impact correction

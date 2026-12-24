@@ -1,6 +1,6 @@
 name: ImageMender Central Source Validation
 # Run on the public controller so private-repository runner limits cannot block compile validation.
-# Validate debug-only LevelPlay 9.8 banner, interstitial, and rewarded integrations.
+# Validate debug-only LevelPlay 9.8 banner, interstitial, rewarded, and native integrations.
 
 on:
   push:
@@ -78,9 +78,13 @@ jobs:
           grep -q 'LevelPlayBannerAdView' app/src/debug/java/com/imagemender/dsxdevelopers/LevelPlayAds.kt
           grep -q 'LevelPlayInterstitialAd' app/src/debug/java/com/imagemender/dsxdevelopers/LevelPlayAds.kt
           grep -q 'LevelPlayRewardedAd' app/src/debug/java/com/imagemender/dsxdevelopers/LevelPlayAds.kt
+          grep -q 'LevelPlayNativeAd' app/src/debug/java/com/imagemender/dsxdevelopers/LevelPlayAds.kt
+          grep -q 'NativeAdLayout' app/src/debug/java/com/imagemender/dsxdevelopers/LevelPlayAds.kt
+          grep -q 'ImageMender_Native' app/src/debug/java/com/imagemender/dsxdevelopers/LevelPlayAds.kt
           grep -q 'LevelPlayBannerSlot()' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
           grep -q 'Open LevelPlay test suite' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
           grep -q 'Test rewarded ad' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
+          grep -q 'LevelPlayNativeAdSlot' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
           grep -q 'com.google.android.gms.permission.AD_ID' app/src/debug/AndroidManifest.xml
 
       - name: Inspect resolved LevelPlay SDK artifact

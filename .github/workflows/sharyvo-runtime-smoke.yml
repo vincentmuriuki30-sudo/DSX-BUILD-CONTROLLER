@@ -81,6 +81,38 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+      - name: Package complete Sharyvo source for review
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p source-export
+          cp -a private-source/apps/nearby-share source-export/Sharyvo
+          python3 - <<'PY'
+          from pathlib import Path
+          root = Path("source-export/Sharyvo")
+          out = ["SHARYVO SOURCE CODE EXPORT", "Repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO", "Project path: apps/nearby-share", "Branch: main", "", "Each section below is the complete content of the file named in its header.", "Binary assets are included in the ZIP but cannot be represented as source text.", ""]
+          allowed = {".kt", ".kts", ".xml", ".gradle", ".properties", ".md", ".pro", ".txt"}
+          for p in sorted(root.rglob("*")):
+              if p.is_file() and p.suffix.lower() in allowed:
+                  try:
+                      data = p.read_text(encoding="utf-8")
+                  except UnicodeDecodeError:
+                      continue
+                  out += ["\\n" + "=" * 88, "FILE: " + str(p.relative_to(root)), "=" * 88, data, ""]
+          Path("source-export/SHARYVO_SOURCE_CODE.txt").write_text("\\n".join(out), encoding="utf-8")
+          PY
+          cd source-export
+          zip -qr Sharyvo-source-files.zip Sharyvo
+      - name: Upload source code for Gemini review
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Sharyvo-source-for-review
+          path: |
+            source-export/SHARYVO_SOURCE_CODE.txt
+            source-export/Sharyvo-source-files.zip
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Remove private source
         if: always()
         run: rm -rf private-source

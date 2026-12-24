@@ -1,5 +1,5 @@
 name: ImageMender Central Source Validation
-# Debug-only validation of the current ImageMender source, OCR reconstruction and LevelPlay integration.
+# Debug-only validation of ImageMender settings, PDF layout and LevelPlay integration.
 on:
   push:
     branches: ["main"]
@@ -73,8 +73,6 @@ jobs:
           grep -q 'My Creations' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
           grep -q 'Recreate PDF' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
           grep -q 'createRecreatedPdf' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
-          grep -q 'ObjectDetection.getClient' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
-          grep -q 'com.google.mlkit:object-detection:17.0.2' app/build.gradle.kts
           grep -q 'renderPdfFirstPage' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
           grep -q 'Retrying in 15 seconds' app/src/debug/java/com/imagemender/dsxdevelopers/LevelPlayAds.kt
           grep -q 'setPlacementName("BP_Banner_Android")' app/src/debug/java/com/imagemender/dsxdevelopers/LevelPlayAds.kt

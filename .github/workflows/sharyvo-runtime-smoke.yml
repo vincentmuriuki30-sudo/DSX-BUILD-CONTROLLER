@@ -1,4 +1,4 @@
-name: Sharyvo Crash-Diagnostic Build
+name: Sharyvo Startup-Diagnostic Build
 
 on:
   push:

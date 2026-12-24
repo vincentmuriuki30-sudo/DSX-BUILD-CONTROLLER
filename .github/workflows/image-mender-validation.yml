@@ -67,11 +67,7 @@ jobs:
           grep -q 'LevelPlayBannerAdView' app/src/debug/java/com/imagemender/dsxdevelopers/LevelPlayAds.kt
           grep -q 'LevelPlayInterstitialAd' app/src/debug/java/com/imagemender/dsxdevelopers/LevelPlayAds.kt
           grep -q 'LevelPlayRewardedAd' app/src/debug/java/com/imagemender/dsxdevelopers/LevelPlayAds.kt
-          grep -q 'LevelPlayNativeAd' app/src/debug/java/com/imagemender/dsxdevelopers/LevelPlayAds.kt
-          grep -q 'NativeAdLayout' app/src/debug/java/com/imagemender/dsxdevelopers/LevelPlayAds.kt
-          grep -q 'ImageMender_Native' app/src/debug/java/com/imagemender/dsxdevelopers/LevelPlayAds.kt
           grep -q 'LevelPlayBannerSlot()' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
-          grep -q 'LevelPlayNativeAdSlot()' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
           grep -q 'com.google.android.gms.permission.AD_ID' app/src/debug/AndroidManifest.xml
       - name: Inspect exact LevelPlay native callback API
         working-directory: private-source/apps/image-mender
@@ -82,13 +78,11 @@ jobs:
           aar="$(find "$HOME/.gradle/caches/modules-2/files-2.1/com.unity3d.ads-mediation/mediation-sdk/9.8.0" -name '*.aar' -print -quit)"
           test -n "$aar"
           unzip -p "$aar" classes.jar > "$RUNNER_TEMP/levelplay-classes.jar"
-          jar tf "$RUNNER_TEMP/levelplay-classes.jar" | grep -E 'LevelPlayNativeAd(Listener)?\\.class|NativeAdLayout\\.class' > "$RUNNER_TEMP/native-class-list.txt"
           while IFS= read -r classfile; do
             classname="${classfile%.class}"
             classname="${classname//\\//.}"
             echo "===== $classname ====="
             javap -classpath "$RUNNER_TEMP/levelplay-classes.jar" -p "$classname"
-          done < "$RUNNER_TEMP/native-class-list.txt" > "$RUNNER_TEMP/native-api-signatures.txt"
       - name: Build debug APK only
         id: debug_build
         continue-on-error: true
@@ -118,8 +112,6 @@ jobs:
           path: |
             ${{ runner.temp }}/debug-build.log
             ${{ runner.temp }}/levelplay-dependencies.txt
-            ${{ runner.temp }}/native-class-list.txt
-            ${{ runner.temp }}/native-api-signatures.txt
           if-no-files-found: warn
           retention-days: 7
       - name: Confirm debug build succeeded

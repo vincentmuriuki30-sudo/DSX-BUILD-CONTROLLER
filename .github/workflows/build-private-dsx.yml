@@ -262,3 +262,5 @@ jobs:
 # Redcrest grab-throw combat batch rebuild
 
 # Redcrest rebuild after movement acceleration, gait animation and separate punch/kick controls 9eb2765.
+
+# Redcrest retry after GDScript gait expression correction ffbb799.

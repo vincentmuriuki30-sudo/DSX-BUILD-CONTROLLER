@@ -1,0 +1,71 @@
+name: Sharyvo Source Export for Gemini
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sharyvo-source-export.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out private DSX source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
+          ref: main
+          token: ${{ secrets.DSX_SOURCE_READ_TOKEN }}
+          path: private-source
+          persist-credentials: false
+      - name: Create complete source export
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p export
+          cp -a private-source/apps/nearby-share export/Sharyvo
+          python3 - <<'PY'
+          from pathlib import Path
+          root = Path("export/Sharyvo")
+          out = [
+              "SHARYVO SOURCE CODE EXPORT",
+              "Repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO",
+              "Project path: apps/nearby-share",
+              "Branch: main",
+              "Package: com.dsxdevelopers.sharyvo",
+              "",
+              "Current reported phone symptom: app opens to a plain green screen, then crashes/closes before the designed splash screen appears.",
+              "Please audit startup path, Activity lifecycle, Compose startup, theme/window setup, splash resources, manifest, and all initialization code. Do not remove features to hide the crash. Identify the exact root cause and provide a minimal safe fix with tests.",
+              "",
+              "Each section below is the full text of the file named in its header. Binary assets are included in the ZIP.",
+              ""
+          ]
+          allowed = {".kt", ".kts", ".xml", ".gradle", ".properties", ".md", ".pro", ".txt"}
+          for p in sorted(root.rglob("*")):
+              if p.is_file() and p.suffix.lower() in allowed:
+                  try:
+                      data = p.read_text(encoding="utf-8")
+                  except UnicodeDecodeError:
+                      continue
+                  out += ["\n" + "=" * 88, "FILE: " + str(p.relative_to(root)), "=" * 88, data, ""]
+          Path("export/SHARYVO_SOURCE_CODE_FOR_GEMINI.txt").write_text("\n".join(out), encoding="utf-8")
+          PY
+          cd export
+          zip -qr SHARYVO_COMPLETE_SOURCE.zip Sharyvo
+      - name: Upload Gemini-ready source
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Sharyvo-Gemini-Source
+          path: |
+            export/SHARYVO_SOURCE_CODE_FOR_GEMINI.txt
+            export/SHARYVO_COMPLETE_SOURCE.zip
+          if-no-files-found: error
+          retention-days: 14
+      - name: Remove private source
+        if: always()
+        run: rm -rf private-source

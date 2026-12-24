@@ -242,4 +242,4 @@ jobs:
           if-no-files-found: error
           retention-days: 90
 
-# Redcrest source batch build trigger — districts, scrolling camera, fighter visual upgrade
+# Redcrest camera parser fix — rebuild after typed target correction

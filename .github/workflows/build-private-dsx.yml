@@ -243,3 +243,5 @@ jobs:
           retention-days: 90
 
 # Redcrest camera parser fix — rebuild after typed target correction
+
+# Redcrest traversal and combat systems batch — validate Android export

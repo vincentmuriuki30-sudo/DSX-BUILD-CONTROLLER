@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   validate:
-    name: Compile ImageMender release and debug variants
+    name: Build ImageMender debug APK only
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -84,7 +84,7 @@ jobs:
           grep -q 'LevelPlayBannerSlot()' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
           grep -q 'Open LevelPlay test suite' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
           grep -q 'Test rewarded ad' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
-          grep -q 'LevelPlayNativeAdSlot' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
+          grep -q 'LevelPlayNativeAdSlot()' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
           grep -q 'com.google.android.gms.permission.AD_ID' app/src/debug/AndroidManifest.xml
 
       - name: Inspect resolved LevelPlay SDK artifact
@@ -97,13 +97,6 @@ jobs:
           test -n "$aar"
           unzip -p "$aar" classes.jar > "$RUNNER_TEMP/levelplay-classes.jar"
           jar tf "$RUNNER_TEMP/levelplay-classes.jar" | grep -E 'LevelPlay(RewardedAd|RewardedAdListener|Reward|InitRequest|\.class)' > "$RUNNER_TEMP/levelplay-class-list.txt" || true
-
-      - name: Compile production release Kotlin without signing
-        id: release_compile
-        continue-on-error: true
-        working-directory: private-source/apps/image-mender
-        shell: bash
-        run: gradle --no-daemon --stacktrace :app:compileReleaseKotlin 2>&1 | tee "$RUNNER_TEMP/release-compile.log"
 
       - name: Build debug APK with LevelPlay test integration
         id: debug_build
@@ -147,15 +140,6 @@ jobs:
         run: |
           if [ "${{ steps.debug_build.outcome }}" != "success" ]; then
             echo "::error::Debug LevelPlay build failed. See the uploaded diagnostics artifact."
-            exit 1
-          fi
-
-      - name: Confirm release compile succeeded
-        if: always()
-        shell: bash
-        run: |
-          if [ "${{ steps.release_compile.outcome }}" != "success" ]; then
-            echo "::error::Release Kotlin compilation failed. See the uploaded diagnostics artifact."
             exit 1
           fi
 

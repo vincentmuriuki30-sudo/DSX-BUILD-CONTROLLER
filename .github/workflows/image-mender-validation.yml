@@ -73,6 +73,8 @@ jobs:
           grep -q 'My Creations' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
           grep -q 'renderPdfFirstPage' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
           grep -q 'Retrying in 15 seconds' app/src/debug/java/com/imagemender/dsxdevelopers/LevelPlayAds.kt
+          ! grep -q 'setPlacementName' app/src/debug/java/com/imagemender/dsxdevelopers/LevelPlayAds.kt
+          grep -q 'askPdfExport' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
           ! grep -R -n -E 'LevelPlayNativeAd|NativeAdLayout' app/src/debug app/src/main
           grep -q 'com.google.android.gms.permission.AD_ID' app/src/debug/AndroidManifest.xml
       - name: Build debug APK only

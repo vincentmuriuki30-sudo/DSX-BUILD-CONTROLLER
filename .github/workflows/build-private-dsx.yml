@@ -270,3 +270,4 @@ jobs:
 # Redcrest tactical archery rebuild trigger 2026-12-24
 # Redcrest arrow-cover collision validation 2026-12-24
 # Redcrest cover type inference fix validation 2026-12-24
+# Redcrest cover-position and peek visibility validation 2026-12-24

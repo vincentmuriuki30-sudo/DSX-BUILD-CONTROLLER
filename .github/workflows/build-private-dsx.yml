@@ -242,4 +242,4 @@ jobs:
           if-no-files-found: error
           retention-days: 90
 
-# Redcrest splash resource hotfix verification
+# Redcrest source batch build trigger — districts, scrolling camera, fighter visual upgrade

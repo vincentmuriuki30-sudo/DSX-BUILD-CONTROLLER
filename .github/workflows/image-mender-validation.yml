@@ -1,6 +1,7 @@
 name: ImageMender Central Source Validation
 # Run on the public controller so private-repository runner limits cannot block compile validation.
 # Validate debug-only LevelPlay 9.8 banner, interstitial, rewarded, and native integrations.
+# Source callback signature corrected in DSX-DEV-STUDIO; rerun debug compile.
 
 on:
   push:

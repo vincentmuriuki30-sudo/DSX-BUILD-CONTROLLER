@@ -1,4 +1,4 @@
-name: Sharyvo Runtime Smoke Test
+name: Sharyvo Crash-Diagnostic Build
 
 on:
   push:
@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   runtime-smoke:
-    name: Build and launch Sharyvo on Android 15 emulator
+    name: Build Sharyvo crash-diagnostic APK
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
@@ -83,11 +83,11 @@ jobs:
           ls -lh "$APK"
           sha256sum "$APK"
 
-      - name: Upload tested Sharyvo APK
+      - name: Upload Sharyvo diagnostic APK
         if: success()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: Sharyvo-runtime-tested-APK
+          name: Sharyvo-crash-diagnostic-APK
           path: private-source/apps/nearby-share/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14

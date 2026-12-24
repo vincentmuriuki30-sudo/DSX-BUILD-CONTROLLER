@@ -134,3 +134,4 @@ jobs:
           path: output/*
           if-no-files-found: error
           retention-days: 30
+# Re-run validation for the corrected optional LevelPlay banner placement configuration.

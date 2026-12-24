@@ -71,6 +71,8 @@ jobs:
           grep -q 'Save with watermark' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
           grep -q 'Watch ad • save without watermark' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
           grep -q 'My Creations' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
+          grep -q 'Recreate PDF' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
+          grep -q 'createRecreatedPdf' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
           grep -q 'renderPdfFirstPage' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
           grep -q 'Retrying in 15 seconds' app/src/debug/java/com/imagemender/dsxdevelopers/LevelPlayAds.kt
           grep -q 'setPlacementName("BP_Banner_Android")' app/src/debug/java/com/imagemender/dsxdevelopers/LevelPlayAds.kt

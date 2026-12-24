@@ -264,3 +264,5 @@ jobs:
 # Redcrest rebuild after movement acceleration, gait animation and separate punch/kick controls 9eb2765.
 
 # Redcrest retry after GDScript gait expression correction ffbb799.
+
+# Redcrest visual anatomy and reactive stagger pass ba3deb8.

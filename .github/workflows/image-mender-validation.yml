@@ -1,5 +1,5 @@
 name: ImageMender Central Source Validation
-# Debug-only validation of the current ImageMender source and LevelPlay integration.
+# Debug-only validation of the current ImageMender source, OCR reconstruction and LevelPlay integration.
 on:
   push:
     branches: ["main"]

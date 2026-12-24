@@ -1,5 +1,6 @@
 name: DSX Private Source Android Builder
 # Redcrest campaign integration build trigger
+# Validate Redcrest combat telegraphs, parries and boss phase
 
 on:
   push:

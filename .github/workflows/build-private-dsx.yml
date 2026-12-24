@@ -254,3 +254,5 @@ jobs:
 # Redcrest validation trigger: anatomy, arrow traps, X-ray impact physics d69e1fad.
 
 # Redcrest physics batch: articulated ragdoll, platform collisions, dodge i-frames and camera-space impact FX 0572a1a.
+
+# Redcrest rebuild after ragdoll type fix 2026-12-24

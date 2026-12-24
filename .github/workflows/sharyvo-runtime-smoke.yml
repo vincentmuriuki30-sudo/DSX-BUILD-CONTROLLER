@@ -83,3 +83,5 @@ jobs:
       - name: Remove private source
         if: always()
         run: rm -rf private-source
+
+# Rebuild against the restored last-known-good Sharyvo startup implementation.

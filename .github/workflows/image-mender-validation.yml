@@ -68,6 +68,12 @@ jobs:
           grep -q 'LevelPlayInterstitialAd' app/src/debug/java/com/imagemender/dsxdevelopers/LevelPlayAds.kt
           grep -q 'LevelPlayRewardedAd' app/src/debug/java/com/imagemender/dsxdevelopers/LevelPlayAds.kt
           grep -q 'LevelPlayBannerSlot()' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
+          grep -q 'Save with watermark' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
+          grep -q 'Watch ad • save without watermark' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
+          grep -q 'My Creations' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
+          grep -q 'renderPdfFirstPage' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
+          grep -q 'Retrying in 15 seconds' app/src/debug/java/com/imagemender/dsxdevelopers/LevelPlayAds.kt
+          ! grep -R -n -E 'LevelPlayNativeAd|NativeAdLayout' app/src/debug app/src/main
           grep -q 'com.google.android.gms.permission.AD_ID' app/src/debug/AndroidManifest.xml
       - name: Build debug APK only
         id: debug_build

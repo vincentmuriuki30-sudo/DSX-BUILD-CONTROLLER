@@ -76,6 +76,8 @@ jobs:
           ! grep -q 'setPlacementName' app/src/debug/java/com/imagemender/dsxdevelopers/LevelPlayAds.kt
           grep -q 'askPdfExport' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
           grep -q 'createPrintDocumentAdapter' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
+          grep -q 'PrintManager' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
+          ! grep -q 'LayoutResultCallback' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
           grep -q 'e730enm2qyyg7yxm8' app/src/debug/java/com/imagemender/dsxdevelopers/LevelPlayAds.kt
           ! grep -R -n -E 'LevelPlayNativeAd|NativeAdLayout' app/src/debug app/src/main
           grep -q 'com.google.android.gms.permission.AD_ID' app/src/debug/AndroidManifest.xml

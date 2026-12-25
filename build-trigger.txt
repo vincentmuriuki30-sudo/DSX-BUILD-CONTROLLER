@@ -3,3 +3,5 @@ Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
 Source branch: main
 Build project: sharyvo
 Use DSX Private Source Android Builder. Keep source private. Build and validate Android APK.
+
+Rebuild Sharyvo after launch splash, system bars, Connect navigation, media tabs and persistent selection repairs.

@@ -1,4 +1,5 @@
-Sharyvo complete-app correction build trigger
+Sharyvo full-app correction build trigger
 Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
 Source branch: main
-Purpose: build latest private Sharyvo source through DSX Private Source Android Builder controller. Preserve private source; do not publish.
+Build project: sharyvo
+Run through DSX Private Source Android Builder only. Keep source private. Build and validate Android APK.

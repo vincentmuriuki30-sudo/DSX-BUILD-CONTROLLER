@@ -1,1 +1,1 @@
-REDCREST touch-drag-release archery, arena culling, launch and menu readability fixes
+REDCREST latest cover interception and final touch control polish

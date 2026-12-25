@@ -26,7 +26,7 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
-          ref: b9542bc9732edbccef5060d5832480709ff5b0d0
+          ref: ea31be48b9718ebe114dfad46c6092aa0c381a2b
           token: ${{ secrets.DSX_SOURCE_READ_TOKEN }}
           path: private-source
           persist-credentials: false
@@ -70,7 +70,7 @@ jobs:
               raise SystemExit("Expected pluginManagement declaration was not found.")
           p.write_text(s.replace(old, new, 1))
           PY
-          gradle --no-daemon --refresh-dependencies testDebugUnitTest assembleDebug
+          gradle --no-daemon testDebugUnitTest assembleDebug
           test -s app/build/outputs/apk/debug/app-debug.apk
 
       - name: Upload Sharyvo APK
@@ -117,4 +117,4 @@ jobs:
         if: always()
         run: rm -rf private-source
 
-# Build Sharyvo's navigation, selectable app grid, theme, and media preview update at source commit b9542bc9732edbccef5060d5832480709ff5b0d0.
+# Build Sharyvo's navigation, selectable app grid, theme, and media preview update at source commit ea31be48b9718ebe114dfad46c6092aa0c381a2b.

@@ -7,6 +7,7 @@ on:
     paths:
       - ".github/workflows/build-private-dsx.yml"
       - "build-trigger.txt"
+      - "build-trigger-redcrest.txt"
   workflow_dispatch:
     inputs:
       project:
@@ -25,7 +26,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: dsx-build-${{ github.workflow }}-${{ github.ref }}-${{ inputs.project || (github.event_name == 'push' && 'sharyvo') || 'stickman-redcrest' }}
+  group: dsx-build-${{ github.workflow }}-${{ github.ref }}-${{ inputs.project || (github.event_name == 'push' && contains(github.event.head_commit.message, '[redcrest-build]') && 'stickman-redcrest') || (github.event_name == 'push' && 'sharyvo') || 'stickman-redcrest' }}
   cancel-in-progress: false
 
 jobs:
@@ -68,7 +69,7 @@ jobs:
           key: dsx-redcrest-source-${{ steps.source_meta.outputs.sha }}
 
       - name: Set up Java 17
-        if: inputs.project == 'sharyvo' || github.event_name == 'push' || inputs.project == 'stickman-redcrest' || inputs.project == 'image-mender' || github.event_name == 'schedule' || github.event_name == 'push'
+        if: inputs.project == 'sharyvo' || (github.event_name == 'push' && !contains(github.event.head_commit.message, '[redcrest-build]')) || inputs.project == 'stickman-redcrest' || inputs.project == 'image-mender' || github.event_name == 'schedule' || github.event_name == 'push'
         uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165
         with:
           distribution: temurin

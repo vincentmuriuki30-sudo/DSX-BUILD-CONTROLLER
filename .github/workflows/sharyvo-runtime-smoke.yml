@@ -26,7 +26,7 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
-          ref: d709bb89f9b9ceb68ee89b09737915a61c7cb3a0
+          ref: 600597d592fbb805fb4bfccb3bf5bab4ab54e6fa
           token: ${{ secrets.DSX_SOURCE_READ_TOKEN }}
           path: private-source
           persist-credentials: false
@@ -117,4 +117,4 @@ jobs:
         if: always()
         run: rm -rf private-source
 
-# Build Sharyvo's navigation, selectable app grid, theme, and media preview update at source commit d709bb89f9b9ceb68ee89b09737915a61c7cb3a0.
+# Build Sharyvo's navigation, selectable app grid, theme, and media preview update at source commit 600597d592fbb805fb4bfccb3bf5bab4ab54e6fa.

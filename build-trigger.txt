@@ -1,1 +1,4 @@
-Sharyvo rebuild trigger for restored source 071c0ed
+Sharyvo complete-app correction build trigger
+Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
+Source branch: main
+Purpose: build latest private Sharyvo source through DSX Private Source Android Builder controller. Preserve private source; do not publish.

@@ -136,3 +136,4 @@ jobs:
           retention-days: 30
 # Re-run validation for the corrected optional LevelPlay banner placement configuration.
 # Re-run after correcting the stale banner-placement validation check.
+# 2026-12-25: validate no-crop PDF fitting and attach-aware LevelPlay banner loading.

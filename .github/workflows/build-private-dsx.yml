@@ -190,6 +190,18 @@ jobs:
           export/android/java_sdk_path = "$JAVA_HOME"
           EOF
 
+      - name: Fetch licensed Redcrest character models
+        if: inputs.project == 'stickman-redcrest' || github.event_name == 'schedule'
+        shell: bash
+        run: |
+          set -euo pipefail
+          models="private-source/games/Stickman-Warriors/art/models"
+          mkdir -p "$models"
+          curl -fL --retry 3 "https://gobkit.com/freebies/human003/Archer.glb" -o "$models/hero_archer.glb"
+          curl -fL --retry 3 "https://gobkit.com/freebies/human003/Footman.glb" -o "$models/enemy_footman.glb"
+          test "$(stat -c%s "$models/hero_archer.glb")" -gt 10000
+          test "$(stat -c%s "$models/enemy_footman.glb")" -gt 10000
+          file "$models/"*.glb
       - name: Import and export Stickman Redcrest APK
         if: inputs.project == 'stickman-redcrest' || github.event_name == 'push' || (github.event_name == 'schedule' && steps.source_cache.outputs.cache-hit != 'true')
         shell: bash

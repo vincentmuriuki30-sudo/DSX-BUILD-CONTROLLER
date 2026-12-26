@@ -150,3 +150,8 @@ Scope:
 - Restore existing Sharyvo splash artwork/branding assets in splash_background.xml (sharyvo_splash_art, sharyvo_brand, app icon and wordmark).
 - Keep status/navigation bars visible; no edge-to-edge/fullscreen system flags.
 No ads or unrelated changes.
+
+
+Sharyvo urgent launch ANR repair
+Source commit: 454aaf235b3e12af9860f3075a3b46b6b3642eab
+Root-cause hardening: move installed-app enumeration and MediaStore APK indexing off the Android main thread so first Compose frame can render without blocking. Preserve app filtering and APK list behaviour. Build exact latest private source via controller; source stays private. No ads or unrelated UI changes.

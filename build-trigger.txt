@@ -15,3 +15,7 @@ Scope: fix Settings scroll-state compile dependency; give Profile its own workin
 Sharyvo screen visibility and full-width header repair
 Source commit: 3f8dd0ab9d139270229d0e30594c03bc0dcfbef7
 Critical fix: Settings and Preview were accidentally enclosed inside the condition that hid them, making both routes unreachable/blank. Split the header visibility condition from page rendering so Settings and Preview render correctly. Removed horizontal inset from the header while keeping page-body side padding. Keep private source and DSX controller build only.
+
+Sharyvo final UI/history pass
+Source commit: 40e57e5fec89cecb015aafa55d7f9524a6ef66ed
+Includes date/time stamps on newly recorded sent/received transfer history entries and file-type details in the received-file list. Run the complete Sharyvo Android build through the private-source controller.

@@ -131,3 +131,8 @@ Scope:
 - Advertise display name and optional phone model in NSD metadata; update advertising when profile preferences change.
 - Remove duplicate Sharing Profile controls from Settings; keep profile in its own menu page.
 Keep repository private. Do not add any advertising SDKs or ad placements.
+
+
+Sharyvo scanner callback compile fix
+Latest source commit: 495ddf411fb900c3b05d4247469a22bfd69aad8a
+Fix: inline the scanner torch-off and close operation in the QR result callback to avoid a local-function forward-reference compile error. Rebuild all media search, sorting, timeline, preview, profile, and scanner changes. No ads.

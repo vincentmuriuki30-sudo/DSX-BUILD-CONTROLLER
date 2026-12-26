@@ -78,3 +78,8 @@ Scope: final back-stack handling for Preview, Privacy, About and Notifications; 
 Sharyvo Files browser Contacts integration
 Source commit: c33e2b1acdc885863403e229dd682b40b39368ac
 Scope: expose Contacts from inside the Files browser while preserving the six top-level category tabs. Build exact latest private source and verify APK.
+
+
+Sharyvo Files and navigation refinement
+Source commit: 65775e1a975f8084dce2becd970363885e8c88bd
+Scope: remove Contacts entirely; replace Files sub-tabs with Documents picker and downloaded ZIP archives; add phone storage usage meter; unboxed underlined swipeable Photos/Videos/Apps/Music/Files tabs; centered nested headings; Send/Receive tabs; Browse files picker; delete action beside Clear; display receiver names and compact profile avatars in nearby discovery; remove custom intro delay; Android Wi-Fi quick panel prompt. Build and verify exact latest private source. Keep source private and do not export source artifacts.

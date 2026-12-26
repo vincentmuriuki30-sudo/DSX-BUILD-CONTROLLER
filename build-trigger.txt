@@ -83,3 +83,8 @@ Scope: expose Contacts from inside the Files browser while preserving the six to
 Sharyvo Files and navigation refinement
 Source commit: 65775e1a975f8084dce2becd970363885e8c88bd
 Scope: remove Contacts entirely; replace Files sub-tabs with Documents picker and downloaded ZIP archives; add phone storage usage meter; unboxed underlined swipeable Photos/Videos/Apps/Music/Files tabs; centered nested headings; Send/Receive tabs; Browse files picker; delete action beside Clear; display receiver names and compact profile avatars in nearby discovery; remove custom intro delay; Android Wi-Fi quick panel prompt. Build and verify exact latest private source. Keep source private and do not export source artifacts.
+
+
+Sharyvo final receiver identity pass
+Source commit: cdbdae8a12160676dc4eba00d258600aa2ddcf92
+Scope: advertise receiver display name and a compact profile thumbnail in local network discovery, and display it in the nearby-device list. Build exact latest private source; source must remain private.

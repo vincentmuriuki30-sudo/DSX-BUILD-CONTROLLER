@@ -161,3 +161,5 @@ jobs:
 # 2026-12-26: final compact Home layout and reliable quick-action routing included.
 
 # 2026-12-26: retry after importing Compose Dialog; include saved-theme first-frame fix and final drawer polish.
+
+# 2026-12-26: final splash blue/green palette harmonized with the same saved Light/Dark theme.

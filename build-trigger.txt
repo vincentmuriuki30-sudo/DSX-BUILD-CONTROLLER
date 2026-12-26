@@ -110,3 +110,9 @@ Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
 Source branch: main
 Latest source commits: ae6ea9711a13a2ebcf93c6fea6248c055df4f70c (MainActivity), ef12390d9808e2b741556a91ec2d70272ac4914d (CameraX dependencies).
 Scope: replace the Apps "Add selected apps" button with the unified bottom Cancel / Send / Delete action bar; keep selections across categories; preserve selected media and app items; return document picker results to Files instead of Connect and show picked document names with individual deselection; add compact portrait in-page QR scanner card with working torch toggle and QR decoding. Keep source private and build only through DSX private-source controller. Do not add ads.
+
+
+Sharyvo inline scanner state-order compile repair
+Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
+Latest MainActivity source commit: f0e8c5f0fa19072dca461d3b4222fa618e96971c
+Scope: move the inline scanner state before effects that read it. Rebuild latest private Sharyvo source and validate CameraX embedded QR scanner and selection/file-picker updates. Keep source private; no ads.

@@ -160,3 +160,16 @@ Root-cause hardening: move installed-app enumeration and MediaStore APK indexing
 Sharyvo Gemini-reference splash resource cleanup
 Source commit: 8261335eef6d232fabc29b0cde76712b397f57c8
 Apply the previously supplied Gemini startup-crash guidance: remove the extra sharyvo_brand layer-list reference and keep the known sharyvo_splash_art, launcher icon and branding drawable. The current source no longer contains SharyvoIntroScreen or SharyvoAmbientBackdrop references; confirm no stale Kotlin references. Also retain the launch ANR fix moving app enumeration and APK MediaStore scan to Dispatchers.IO (source commit 454aaf235b3e12af9860f3075a3b46b6b3642eab). Keep source private. No ads.
+
+ 
+Sharyvo branded splash and media playback repair
+Source revision: 6436ecfd0cf9ab10883b40e02d463b99d9c1b762 plus launch theme/resource commits 9447612f759e3906eea76299af7b19b680a32545, aee9c06ff6d5388cf8923491c13eae068a8ccbb5, c6e9b0a094a356b2462b3ba67b4d9a4e12a2a687.
+Scope:
+- Replace Android 12+ centered app-icon splash with a transparent system placeholder followed by the in-app full Sharyvo artwork and wordmark; remove duplicate centered app icon from legacy splash.
+- Keep system status/navigation bars visible.
+- Repair MediaStore queries using media-kind-specific duration/date columns and MIME fallbacks; avoid unsupported columns suppressing audio listings.
+- Keep audio playback independent from image/video preview; tapping the music artwork opens full player, while the right play control starts playback directly without opening preview.
+- Keep deleted music/images removed from the visible list without blanking the whole media category.
+- Add a thin white divider above the Sharyvo title in the header.
+- Preserve private source, no ads, no unrelated project changes.
+Build exact latest Sharyvo source via DSX private-source controller and run verification.

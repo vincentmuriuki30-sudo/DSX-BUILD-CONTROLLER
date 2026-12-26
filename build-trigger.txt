@@ -28,3 +28,8 @@ Final included change: file manager sorts received files largest-first and displ
 Sharyvo Fresh Green UI correction
 Source commit: e16a3ffe65eaa21a21d1c64dd891accf25d0698b
 Scope: enforce the single Fresh Green light theme, remove the dark-mode toggle and use consistent emerald status/navigation bars. Build the latest private main-branch source through the DSX private source Android builder.
+
+
+Sharyvo Fresh Green 3D artwork implementation
+Source commit: 13b3cb2f4688427d3ce94ca512402cb7cbb2d5a8
+Scope: replace the flat splash placeholder with native Compose-drawn glossy dual-phone transfer artwork, animated mint/emerald light trails, a matching light Fresh Green home hero, and glossy category icon tiles. This is app UI code, not a separate generated image. Build and verify the latest private main-branch source.

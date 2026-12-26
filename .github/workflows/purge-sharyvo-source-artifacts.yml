@@ -1,0 +1,36 @@
+name: Remove Sharyvo source-export artifacts
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/purge-sharyvo-source-artifacts.yml"
+  workflow_run:
+    workflows: ["Sharyvo Build Verification"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+jobs:
+  purge:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Delete source-export artifacts from the public controller
+        env:
+          GH_TOKEN: \${{ github.token }}
+          REPOSITORY: \${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          ids="$(gh api --paginate "repos/\${REPOSITORY}/actions/artifacts" --jq '.artifacts[] | select(.name == "Sharyvo-source-for-review" or .name == "Sharyvo-Gemini-Source") | .id')"
+          if [ -z "$ids" ]; then
+            echo "No Sharyvo source-export artifacts remain."
+            exit 0
+          fi
+          while IFS= read -r id; do
+            [ -n "$id" ] || continue
+            gh api --method DELETE "repos/\${REPOSITORY}/actions/artifacts/\${id}"
+            echo "Deleted public source artifact \${id}"
+          done <<< "$ids"

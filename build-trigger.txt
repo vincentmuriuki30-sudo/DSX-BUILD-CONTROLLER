@@ -88,3 +88,8 @@ Scope: remove Contacts entirely; replace Files sub-tabs with Documents picker an
 Sharyvo final receiver identity pass
 Source commit: cdbdae8a12160676dc4eba00d258600aa2ddcf92
 Scope: advertise receiver display name and a compact profile thumbnail in local network discovery, and display it in the nearby-device list. Build exact latest private source; source must remain private.
+
+
+Sharyvo discovery avatar memory-safety adjustment
+Source commit: dbb7ae34f4ba61278824e8cfb2633bf52c828d60
+Scope: encode the optional discovery avatar from a bounded sampled profile image before publishing the small NSD thumbnail. Build this exact latest private source and verify the APK.

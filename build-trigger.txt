@@ -11,3 +11,7 @@ Rebuild after Sharyvo settings/profile contrast, scrollable settings content, an
 Sharyvo complete-pass repair build
 Source commit: 11c86a51be72424cba6e17d565845dfc88b3ce55
 Scope: fix Settings scroll-state compile dependency; give Profile its own working screen and route; make Home category content vertically scrollable and fit smaller displays. Keep source private and build only through DSX controller.
+
+Sharyvo screen visibility and full-width header repair
+Source commit: 3f8dd0ab9d139270229d0e30594c03bc0dcfbef7
+Critical fix: Settings and Preview were accidentally enclosed inside the condition that hid them, making both routes unreachable/blank. Split the header visibility condition from page rendering so Settings and Preview render correctly. Removed horizontal inset from the header while keeping page-body side padding. Keep private source and DSX controller build only.

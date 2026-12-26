@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   validate:
-    name: Build ImageMender debug APK only
+    name: Build ImageMender debug and live-ads release validation
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -48,7 +48,7 @@ jobs:
         run: |
           set -euo pipefail
           sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
-      - name: Check release and debug source configuration
+      - name: Check debug and live release source configuration
         working-directory: private-source/apps/image-mender
         shell: bash
         run: |
@@ -64,6 +64,14 @@ jobs:
           test "$(grep -c 'DsxUpdateGate()' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt)" -eq 1
           grep -q 'debugImplementation("com.unity3d.ads-mediation:mediation-sdk:' app/build.gradle.kts
           grep -q 'debugImplementation("com.unity3d.ads-mediation:unityads-adapter:' app/build.gradle.kts
+          grep -q 'buildConfigField("boolean", "ENABLE_ADS", "true")' app/build.gradle.kts
+          grep -q 'releaseImplementation("com.unity3d.ads-mediation:mediation-sdk:9.8.0")' app/build.gradle.kts
+          grep -q 'releaseImplementation("com.unity3d.ads-mediation:unityads-adapter:5.17.0")' app/build.gradle.kts
+          grep -q 'APP_KEY = "2ad993c7d"' app/src/release/java/com/imagemender/dsxdevelopers/LevelPlayAds.kt
+          grep -q 'LevelPlayInterstitialAd' app/src/release/java/com/imagemender/dsxdevelopers/LevelPlayAds.kt
+          grep -q 'LevelPlayRewardedAd' app/src/release/java/com/imagemender/dsxdevelopers/LevelPlayAds.kt
+          ! grep -q 'launchTestSuite' app/src/release/java/com/imagemender/dsxdevelopers/LevelPlayAds.kt
+          grep -q 'com.google.android.gms.permission.AD_ID' app/src/main/AndroidManifest.xml
           grep -q 'LevelPlayBannerAdView' app/src/debug/java/com/imagemender/dsxdevelopers/LevelPlayAds.kt
           grep -q 'LevelPlayInterstitialAd' app/src/debug/java/com/imagemender/dsxdevelopers/LevelPlayAds.kt
           grep -q 'LevelPlayRewardedAd' app/src/debug/java/com/imagemender/dsxdevelopers/LevelPlayAds.kt
@@ -104,6 +112,37 @@ jobs:
           mkdir -p "$GITHUB_WORKSPACE/output"
           cp "$APK" "$GITHUB_WORKSPACE/output/ImageMender-debug-validation.apk"
           sha256sum "$GITHUB_WORKSPACE/output/ImageMender-debug-validation.apk" > "$GITHUB_WORKSPACE/output/ImageMender-debug-validation.apk.sha256"
+      - name: Create temporary CI-only release signing key
+        working-directory: private-source/apps/image-mender
+        shell: bash
+        run: |
+          set -euo pipefail
+          key="$RUNNER_TEMP/imagemender-validation-only.jks"
+          keytool -genkeypair -noprompt -keystore "$key" -storepass validation-only -keypass validation-only -alias validation -keyalg RSA -keysize 2048 -validity 2 -dname "CN=ImageMender CI Validation, O=DSX Developers, C=KE"
+          {
+            echo "ANDROID_KEYSTORE_PATH=$key"
+            echo "ANDROID_KEYSTORE_PASSWORD=validation-only"
+            echo "ANDROID_KEY_ALIAS=validation"
+            echo "ANDROID_KEY_PASSWORD=validation-only"
+          } >> "$GITHUB_ENV"
+      - name: Build release variant with temporary validation key
+        id: release_build
+        continue-on-error: true
+        working-directory: private-source/apps/image-mender
+        shell: bash
+        run: |
+          set +e
+          timeout 8m gradle --no-daemon --stacktrace :app:assembleRelease 2>&1 | tee "$RUNNER_TEMP/release-build.log"
+      - name: Verify release variant package and signature
+        if: steps.release_build.outcome == 'success'
+        working-directory: private-source/apps/image-mender
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="app/build/outputs/apk/release/app-release.apk"
+          test -s "$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK" | grep -F "package: name='com.imagemender.dsxdevelopers'"
       - name: Upload diagnostics
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -111,10 +150,11 @@ jobs:
           name: ImageMender-build-diagnostics
           path: |
             ${{ runner.temp }}/debug-build.log
+            ${{ runner.temp }}/release-build.log
             ${{ runner.temp }}/levelplay-dependencies.txt
           if-no-files-found: warn
           retention-days: 7
-      - name: Confirm debug build succeeded
+      - name: Confirm debug and release builds succeeded
         if: always()
         shell: bash
         run: |
@@ -122,10 +162,16 @@ jobs:
             echo "::error::Debug build failed; inspect diagnostics."
             exit 1
           fi
+          if [ "${{ steps.release_build.outcome }}" != "success" ]; then
+            echo "::error::Live-ads release variant build failed; inspect diagnostics."
+            exit 1
+          fi
       - name: Remove private source
         if: always()
         shell: bash
-        run: rm -rf private-source
+        run: |
+          rm -rf private-source
+          rm -f "$RUNNER_TEMP/imagemender-validation-only.jks"
       - name: Upload verified debug APK
         if: success()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -179,3 +225,5 @@ jobs:
 # 2026-12-27: rerun after balancing MainActivity braces and applying final export defaults and wordmark spacing.
 
 # 2026-12-27: build the fully restored MainActivity with all PDF and image routes intact after removing only VIP/settings UI.
+
+# 2026-12-27: compile the production LevelPlay release variant with a throwaway CI signing key; permanent signing remains in the original ImageMender repository.

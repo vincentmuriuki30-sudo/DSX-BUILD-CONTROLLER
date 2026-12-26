@@ -69,8 +69,21 @@ jobs:
               exit 1
             fi
           done
-          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/imagemender-production.jks"
-          keytool -list -keystore "$RUNNER_TEMP/imagemender-production.jks" -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS" >/dev/null
+          echo "Checking encoded keystore format..."
+          if ! printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/imagemender-production.jks"; then
+            echo "::error::ANDROID_KEYSTORE_BASE64 is not valid Base64. Replace it with the complete one-line Base64 keystore contents."
+            exit 1
+          fi
+          if [ ! -s "$RUNNER_TEMP/imagemender-production.jks" ]; then
+            echo "::error::Decoded keystore is empty. ANDROID_KEYSTORE_BASE64 is incomplete."
+            exit 1
+          fi
+          echo "Checking keystore password and alias..."
+          if ! keytool -list -keystore "$RUNNER_TEMP/imagemender-production.jks" -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS" >/dev/null; then
+            echo "::error::Keystore opened unsuccessfully. Check ANDROID_KEYSTORE_PASSWORD and ANDROID_KEY_ALIAS against the generated JKS file."
+            exit 1
+          fi
+          echo "Keystore file, password, and alias validated."
           {
             echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/imagemender-production.jks"
             echo "ANDROID_KEYSTORE_PASSWORD=$ANDROID_KEYSTORE_PASSWORD"

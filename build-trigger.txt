@@ -98,3 +98,8 @@ Scope: encode the optional discovery avatar from a bounded sampled profile image
 Sharyvo NSD avatar TXT encoding compile fix
 Source commit: b95b31af2df8f041c3073c4a7a8de693ce02ada7
 Scope: encode/decode the optional small profile thumbnail as a Base64 DNS-SD text attribute, respecting Android NsdServiceInfo's String attribute API and TXT size limits. Build exact latest private source.
+
+
+Sharyvo native Wi-Fi panel auto-resume repair
+Source commit: 8d7aec91e67335a2970a509d408b8ab3481ec975
+Scope: open Android's native Wi-Fi panel directly when Send or Receive requires Wi-Fi; retain the pending action and automatically resume it once Wi-Fi is enabled. Keep private source and build through DSX controller.

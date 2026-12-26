@@ -54,7 +54,7 @@ jobs:
       - name: Install Android 35 build tools
         run: sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
 
-      - name: Restore the existing production signing key
+      - name: Restore the new Image Mender signing key
         shell: bash
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -112,7 +112,7 @@ jobs:
         with:
           tag_name: imagemender-v1.0.6
           name: Image Mender 1.0.6
-          body: "Production-signed Image Mender Android release. Package: com.imagemender.dsxdevelopers. Version code: 6."
+          body: "Production-signed Image Mender Android release. Package: com.imagemender.dsxdevelopers. Version code: 7."
           draft: false
           prerelease: false
           make_latest: false

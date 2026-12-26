@@ -43,3 +43,8 @@ Additional resources: Fresh Green Android launch background, mint launcher trans
 Sharyvo drawing-scope compile fix
 Source commit: 1fd936c587d95b886105f1d7da05f5c7d0f4a821
 Add Compose DrawScope extension imports required by the native Fresh Green 3D artwork and set initial system bars to the final emerald color. Build this exact private source snapshot.
+
+
+Sharyvo Compose drawing compile repair
+Source commit: a3c76f63c955c92dcbd6e20cf128cf5e7c38a047
+The 3D Canvas art uses Compose DrawScope transforms and glossy tile shadows; imports are now explicit. Rebuild and validate the exact latest private source revision.

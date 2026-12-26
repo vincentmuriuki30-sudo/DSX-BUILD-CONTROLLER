@@ -53,3 +53,8 @@ The 3D Canvas art uses Compose DrawScope transforms and glossy tile shadows; imp
 Sharyvo consolidated UI and behaviour pass
 Source commit: aaefc45e3a593ab3c594447a59da964aa19a4f45
 Scope: six category navigation, Downloads-only PDF/archive/document browser with Big files/Documents/Downloads filters, portrait media cards with added dates, persistent app selection, in-app Privacy and About pages, transfer notification preferences and completion/failure alerts. Keep private source and build through DSX controller.
+
+
+Sharyvo Kotlin formatter and notification permission repair
+Source commit: 7b2a76bbbfbf31bb41d31c4b2f332945eba281cd
+Build the exact latest private DSX-DEV-STUDIO main snapshot. Verify Kotlin compilation and APK output. Keep private source private.

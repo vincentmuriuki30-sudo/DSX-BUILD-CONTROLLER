@@ -23,3 +23,8 @@ Includes date/time stamps on newly recorded sent/received transfer history entri
 Sharyvo final source snapshot
 Source commit: 6fc119aef533b7e3536fde74e517d8cbfff4e964
 Final included change: file manager sorts received files largest-first and displays MIME type beside size. Build this exact private main-branch source using DSX controller.
+
+
+Sharyvo Fresh Green UI correction
+Source commit: e16a3ffe65eaa21a21d1c64dd891accf25d0698b
+Scope: enforce the single Fresh Green light theme, remove the dark-mode toggle and use consistent emerald status/navigation bars. Build the latest private main-branch source through the DSX private source Android builder.

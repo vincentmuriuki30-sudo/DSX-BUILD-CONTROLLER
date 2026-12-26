@@ -157,3 +157,5 @@ jobs:
 # 2026-12-26 integrate premium 3D WebP artwork in adaptive launcher icon and splash screen.
 
 # 2026-12-26: rebuild navigation drawer, theme, settings, and banner placeholder fixes.
+
+# 2026-12-26: final compact Home layout and reliable quick-action routing included.

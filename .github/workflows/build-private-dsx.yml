@@ -235,7 +235,7 @@ jobs:
           aapt dump badging "$GITHUB_WORKSPACE/output/Collapse-Command-visual-foundation.apk" | grep -F "package: name='com.dsxdevelopers.collapsecommand'"
 
       - name: Import and export Stickman Redcrest APK
-        if: ((inputs.project == 'stickman-redcrest' || inputs.project == 'collapse-command') || (github.event_name == 'schedule' && steps.source_cache.outputs.cache-hit != 'true') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[redcrest-build]')))
+        if: (inputs.project == 'stickman-redcrest' || (github.event_name == 'schedule' && steps.source_cache.outputs.cache-hit != 'true') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[redcrest-build]')))
         shell: bash
         run: |
           set -euo pipefail

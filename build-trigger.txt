@@ -58,3 +58,8 @@ Scope: six category navigation, Downloads-only PDF/archive/document browser with
 Sharyvo Kotlin formatter and notification permission repair
 Source commit: 7b2a76bbbfbf31bb41d31c4b2f332945eba281cd
 Build the exact latest private DSX-DEV-STUDIO main snapshot. Verify Kotlin compilation and APK output. Keep private source private.
+
+
+Sharyvo background-transfer and splash branding build
+Source commit: 40bd178987d0d0f4aebc9769227a0a12b98e1b5f
+Scope: add Android splash wordmark, foreground data-sync service for active send/receive sessions, notification permissions and the consolidated Fresh Green UI/file browsing changes. Build and verify exact private source revision; keep source private.

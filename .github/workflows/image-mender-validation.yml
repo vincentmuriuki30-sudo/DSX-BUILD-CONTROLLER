@@ -165,3 +165,5 @@ jobs:
 # 2026-12-26: final splash blue/green palette harmonized with the same saved Light/Dark theme.
 
 # 2026-12-26: rebuild light-only ImageMender shell, safe system bars, PDF shortcuts, and warm green section styling.
+
+# 2026-12-26: rebuild after final permanent-light palette, fixed splash gradient, warm PDF cards and safe drawer insets.

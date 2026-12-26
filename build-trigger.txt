@@ -38,3 +38,8 @@ Scope: replace the flat splash placeholder with native Compose-drawn glossy dual
 Sharyvo Fresh Green launch and launcher art polish
 Source revision: a149f9c232962ffe6c1d3e168726e22d2f32af8b
 Additional resources: Fresh Green Android launch background, mint launcher transfer arrow and matching emerald system bars. Build this latest private source revision with the DSX private-source Android builder.
+
+
+Sharyvo drawing-scope compile fix
+Source commit: 1fd936c587d95b886105f1d7da05f5c7d0f4a821
+Add Compose DrawScope extension imports required by the native Fresh Green 3D artwork and set initial system bars to the final emerald color. Build this exact private source snapshot.

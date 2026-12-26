@@ -67,7 +67,7 @@ jobs:
           grep -q 'LevelPlayBannerAdView' app/src/debug/java/com/imagemender/dsxdevelopers/LevelPlayAds.kt
           grep -q 'LevelPlayInterstitialAd' app/src/debug/java/com/imagemender/dsxdevelopers/LevelPlayAds.kt
           grep -q 'LevelPlayRewardedAd' app/src/debug/java/com/imagemender/dsxdevelopers/LevelPlayAds.kt
-          grep -q 'LevelPlayBannerSlot()' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
+          ! grep -q 'LevelPlayBannerSlot()' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
           grep -q 'Save with watermark' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
           grep -q 'Watch ad • save without watermark' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
           grep -q 'My Creations' app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
@@ -171,3 +171,5 @@ jobs:
 # 2026-12-26: revalidate after fixing Home branch closure and the permanent-light UI compile path.
 
 # 2026-12-26: final build after replacing remaining blue tool accents with sage/green.
+
+# 2026-12-26: validate full-width safe-area previews, back-stack, forest header, PDF defaults and no banner slot.

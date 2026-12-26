@@ -73,3 +73,8 @@ Scope: Android 15 system-bar opt-out, remove duplicate media Send control, async
 Sharyvo nested navigation and connection guide
 Source commit: 381fc6d3fd9554e6d836191f99469e43e6e9b291
 Scope: final back-stack handling for Preview, Privacy, About and Notifications; dedicated Connection explainer covering Wi-Fi, hotspot, active receiver discovery and temporary QR pairing code. Build exact latest private source and verify APK.
+
+
+Sharyvo Files browser Contacts integration
+Source commit: c33e2b1acdc885863403e229dd682b40b39368ac
+Scope: expose Contacts from inside the Files browser while preserving the six top-level category tabs. Build exact latest private source and verify APK.

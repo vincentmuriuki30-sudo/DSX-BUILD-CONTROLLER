@@ -5,3 +5,5 @@ Build project: sharyvo
 Use DSX Private Source Android Builder. Keep source private. Build and validate Android APK.
 
 Rebuild Sharyvo after launch splash, system bars, Connect navigation, media tabs and persistent selection repairs.
+
+Rebuild after Sharyvo settings/profile contrast, scrollable settings content, and responsive home-width fixes. Source commit: 048eef95d7269e44ddb5adce979ecfb2ddd9748b.

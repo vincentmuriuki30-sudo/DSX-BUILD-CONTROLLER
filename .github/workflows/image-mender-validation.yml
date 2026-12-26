@@ -159,3 +159,5 @@ jobs:
 # 2026-12-26: rebuild navigation drawer, theme, settings, and banner placeholder fixes.
 
 # 2026-12-26: final compact Home layout and reliable quick-action routing included.
+
+# 2026-12-26: retry after importing Compose Dialog; include saved-theme first-frame fix and final drawer polish.

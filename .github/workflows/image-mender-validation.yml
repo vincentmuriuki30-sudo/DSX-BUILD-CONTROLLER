@@ -155,3 +155,5 @@ jobs:
 # 2026-12-25 final-source verification: include latest light/dark Home contrast and selected-tab polish.
 
 # 2026-12-26 integrate premium 3D WebP artwork in adaptive launcher icon and splash screen.
+
+# 2026-12-26: rebuild navigation drawer, theme, settings, and banner placeholder fixes.

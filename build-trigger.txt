@@ -103,3 +103,10 @@ Scope: encode/decode the optional small profile thumbnail as a Base64 DNS-SD tex
 Sharyvo native Wi-Fi panel auto-resume repair
 Source commit: 8d7aec91e67335a2970a509d408b8ab3481ec975
 Scope: open Android's native Wi-Fi panel directly when Send or Receive requires Wi-Fi; retain the pending action and automatically resume it once Wi-Fi is enabled. Keep private source and build through DSX controller.
+
+
+Sharyvo selection and embedded scanner UX update
+Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
+Source branch: main
+Latest source commits: ae6ea9711a13a2ebcf93c6fea6248c055df4f70c (MainActivity), ef12390d9808e2b741556a91ec2d70272ac4914d (CameraX dependencies).
+Scope: replace the Apps "Add selected apps" button with the unified bottom Cancel / Send / Delete action bar; keep selections across categories; preserve selected media and app items; return document picker results to Files instead of Connect and show picked document names with individual deselection; add compact portrait in-page QR scanner card with working torch toggle and QR decoding. Keep source private and build only through DSX private-source controller. Do not add ads.

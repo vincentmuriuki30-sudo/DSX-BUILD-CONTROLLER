@@ -175,3 +175,5 @@ jobs:
 # 2026-12-26: validate full-width safe-area previews, back-stack, forest header, PDF defaults and no banner slot.
 
 # 2026-12-27: validate removal of VIP/settings, source-quality-preserving export defaults, and branded launch/splash progress.
+
+# 2026-12-27: rerun after balancing MainActivity braces and applying final export defaults and wordmark spacing.

@@ -173,3 +173,5 @@ jobs:
 # 2026-12-26: final build after replacing remaining blue tool accents with sage/green.
 
 # 2026-12-26: validate full-width safe-area previews, back-stack, forest header, PDF defaults and no banner slot.
+
+# 2026-12-27: validate removal of VIP/settings, source-quality-preserving export defaults, and branded launch/splash progress.

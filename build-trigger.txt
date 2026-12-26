@@ -48,3 +48,8 @@ Add Compose DrawScope extension imports required by the native Fresh Green 3D ar
 Sharyvo Compose drawing compile repair
 Source commit: a3c76f63c955c92dcbd6e20cf128cf5e7c38a047
 The 3D Canvas art uses Compose DrawScope transforms and glossy tile shadows; imports are now explicit. Rebuild and validate the exact latest private source revision.
+
+
+Sharyvo consolidated UI and behaviour pass
+Source commit: aaefc45e3a593ab3c594447a59da964aa19a4f45
+Scope: six category navigation, Downloads-only PDF/archive/document browser with Big files/Documents/Downloads filters, portrait media cards with added dates, persistent app selection, in-app Privacy and About pages, transfer notification preferences and completion/failure alerts. Keep private source and build through DSX controller.

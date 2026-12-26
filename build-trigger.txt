@@ -93,3 +93,8 @@ Scope: advertise receiver display name and a compact profile thumbnail in local 
 Sharyvo discovery avatar memory-safety adjustment
 Source commit: dbb7ae34f4ba61278824e8cfb2633bf52c828d60
 Scope: encode the optional discovery avatar from a bounded sampled profile image before publishing the small NSD thumbnail. Build this exact latest private source and verify the APK.
+
+
+Sharyvo NSD avatar TXT encoding compile fix
+Source commit: b95b31af2df8f041c3073c4a7a8de693ce02ada7
+Scope: encode/decode the optional small profile thumbnail as a Base64 DNS-SD text attribute, respecting Android NsdServiceInfo's String attribute API and TXT size limits. Build exact latest private source.

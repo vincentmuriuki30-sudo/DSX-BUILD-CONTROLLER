@@ -18,6 +18,7 @@ on:
           - sharyvo
           - stickman-redcrest
           - image-mender
+          - collapse-command
   schedule:
     - cron: "*/10 * * * *"
 
@@ -69,7 +70,7 @@ jobs:
           key: dsx-redcrest-source-${{ steps.source_meta.outputs.sha }}
 
       - name: Set up Java 17
-        if: inputs.project == 'sharyvo' || (github.event_name == 'push' && !contains(github.event.head_commit.message, '[redcrest-build]')) || inputs.project == 'stickman-redcrest' || inputs.project == 'image-mender' || github.event_name == 'schedule' || github.event_name == 'push'
+        if: inputs.project == 'sharyvo' || (github.event_name == 'push' && !contains(github.event.head_commit.message, '[redcrest-build]')) || (inputs.project == 'stickman-redcrest' || inputs.project == 'collapse-command') || inputs.project == 'image-mender' || github.event_name == 'schedule' || github.event_name == 'push'
         uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165
         with:
           distribution: temurin
@@ -124,20 +125,20 @@ jobs:
             > "$GITHUB_WORKSPACE/output/ImageMender-debug.apk.sha256"
 
       - name: Set up Godot 4.3
-        if: (inputs.project == 'stickman-redcrest' || (github.event_name == 'schedule' && steps.source_cache.outputs.cache-hit != 'true') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[redcrest-build]')))
+        if: ((inputs.project == 'stickman-redcrest' || inputs.project == 'collapse-command') || (github.event_name == 'schedule' && steps.source_cache.outputs.cache-hit != 'true') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[redcrest-build]')))
         uses: chickensoft-games/setup-godot@669df51f7f4c210f0b1d58fde5dd0a1b0f031c63
         with:
           version: 4.3.0
           use-dotnet: false
 
       - name: Set up Android SDK
-        if: (inputs.project == 'stickman-redcrest' || (github.event_name == 'schedule' && steps.source_cache.outputs.cache-hit != 'true') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[redcrest-build]')))
+        if: ((inputs.project == 'stickman-redcrest' || inputs.project == 'collapse-command') || (github.event_name == 'schedule' && steps.source_cache.outputs.cache-hit != 'true') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[redcrest-build]')))
         uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407
         with:
           packages: platform-tools
 
       - name: Restore private development signing key
-        if: (inputs.project == 'stickman-redcrest' || (github.event_name == 'schedule' && steps.source_cache.outputs.cache-hit != 'true') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[redcrest-build]')))
+        if: ((inputs.project == 'stickman-redcrest' || inputs.project == 'collapse-command') || (github.event_name == 'schedule' && steps.source_cache.outputs.cache-hit != 'true') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[redcrest-build]')))
         shell: bash
         run: |
           set -euo pipefail
@@ -153,7 +154,7 @@ jobs:
           } >> "$GITHUB_ENV"
 
       - name: Install Android SDK packages for Godot
-        if: (inputs.project == 'stickman-redcrest' || (github.event_name == 'schedule' && steps.source_cache.outputs.cache-hit != 'true') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[redcrest-build]')))
+        if: ((inputs.project == 'stickman-redcrest' || inputs.project == 'collapse-command') || (github.event_name == 'schedule' && steps.source_cache.outputs.cache-hit != 'true') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[redcrest-build]')))
         shell: bash
         run: |
           set -euo pipefail
@@ -165,7 +166,7 @@ jobs:
           echo "$ANDROID_HOME/build-tools/34.0.0" >> "$GITHUB_PATH"
 
       - name: Install Godot 4.3 Android export templates
-        if: (inputs.project == 'stickman-redcrest' || (github.event_name == 'schedule' && steps.source_cache.outputs.cache-hit != 'true') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[redcrest-build]')))
+        if: ((inputs.project == 'stickman-redcrest' || inputs.project == 'collapse-command') || (github.event_name == 'schedule' && steps.source_cache.outputs.cache-hit != 'true') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[redcrest-build]')))
         shell: bash
         run: |
           set -euo pipefail
@@ -178,7 +179,7 @@ jobs:
           echo "4.3.stable" > "$target/version.txt"
 
       - name: Configure Godot Android SDK paths
-        if: (inputs.project == 'stickman-redcrest' || (github.event_name == 'schedule' && steps.source_cache.outputs.cache-hit != 'true') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[redcrest-build]')))
+        if: ((inputs.project == 'stickman-redcrest' || inputs.project == 'collapse-command') || (github.event_name == 'schedule' && steps.source_cache.outputs.cache-hit != 'true') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[redcrest-build]')))
         shell: bash
         run: |
           set -euo pipefail
@@ -203,8 +204,38 @@ jobs:
           test "$(stat -c%s "$models/hero_archer.glb")" -gt 10000
           test "$(stat -c%s "$models/enemy_footman.glb")" -gt 10000
           file "$models/"*.glb
+      - name: Import and export Collapse Command visual foundation APK
+        if: inputs.project == 'collapse-command'
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd private-source/games/Collapse-Command
+          test -s art/app_icon.png
+          test -s art/splash.png
+          test -s art/main_menu.png
+          godot --headless --editor --path . --quit 2>&1 | tee "$RUNNER_TEMP/collapse-import.log"
+          if grep -E "SCRIPT ERROR:|Parse Error:|Failed to load script" "$RUNNER_TEMP/collapse-import.log"; then
+            echo "::error::Collapse Command import contains script errors."
+            exit 1
+          fi
+          timeout 20s godot --headless --path . --quit-after 3 2>&1 | tee "$RUNNER_TEMP/collapse-startup.log"
+          if grep -E "SCRIPT ERROR:|Parse Error:|Failed to load script" "$RUNNER_TEMP/collapse-startup.log"; then
+            echo "::error::Collapse Command startup contains script errors."
+            exit 1
+          fi
+          mkdir -p "$GITHUB_WORKSPACE/output"
+          godot --headless --path . --export-debug "Android" "$GITHUB_WORKSPACE/output/Collapse-Command-visual-foundation.apk" 2>&1 | tee "$RUNNER_TEMP/collapse-export.log"
+          if grep -E "SCRIPT ERROR:|Parse Error:|Failed to load script" "$RUNNER_TEMP/collapse-export.log"; then
+            echo "::error::Collapse Command export contains script errors."
+            exit 1
+          fi
+          test -s "$GITHUB_WORKSPACE/output/Collapse-Command-visual-foundation.apk"
+          unzip -t "$GITHUB_WORKSPACE/output/Collapse-Command-visual-foundation.apk" >/dev/null
+          apksigner verify "$GITHUB_WORKSPACE/output/Collapse-Command-visual-foundation.apk"
+          aapt dump badging "$GITHUB_WORKSPACE/output/Collapse-Command-visual-foundation.apk" | grep -F "package: name='com.dsxdevelopers.collapsecommand'"
+
       - name: Import and export Stickman Redcrest APK
-        if: (inputs.project == 'stickman-redcrest' || (github.event_name == 'schedule' && steps.source_cache.outputs.cache-hit != 'true') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[redcrest-build]')))
+        if: ((inputs.project == 'stickman-redcrest' || inputs.project == 'collapse-command') || (github.event_name == 'schedule' && steps.source_cache.outputs.cache-hit != 'true') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[redcrest-build]')))
         shell: bash
         run: |
           set -euo pipefail

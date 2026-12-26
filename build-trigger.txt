@@ -116,3 +116,18 @@ Sharyvo inline scanner state-order compile repair
 Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
 Latest MainActivity source commit: f0e8c5f0fa19072dca461d3b4222fa618e96971c
 Scope: move the inline scanner state before effects that read it. Rebuild latest private Sharyvo source and validate CameraX embedded QR scanner and selection/file-picker updates. Keep source private; no ads.
+
+
+Sharyvo media browser and profile polish update
+Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO (private)
+Latest source commit: bd46043c66f8370cae7ad0b519d968bfa7cdb297
+Scope:
+- Add search fields for Photos, Videos, Apps, Music, and Files.
+- Add Music/Video sorting: newest first, oldest first, largest, smallest.
+- Group music by Today, Yesterday, and date with per-day select/deselect.
+- Add draggable right-side scroll rails for music and video lists/grids.
+- Add bordered image/video preview; pinch-to-zoom and double-tap reset for images; Select image/video and Add to Send controls while preserving selection.
+- Make QR scanner square (~224dp), portrait, animated rainbow scan beam; force torch off on close and after scan; improve YUV row-stride handling.
+- Advertise display name and optional phone model in NSD metadata; update advertising when profile preferences change.
+- Remove duplicate Sharing Profile controls from Settings; keep profile in its own menu page.
+Keep repository private. Do not add any advertising SDKs or ad placements.

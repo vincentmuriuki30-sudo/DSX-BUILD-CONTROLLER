@@ -34,3 +34,5 @@ jobs:
             gh api --method DELETE "repos/${REPOSITORY}/actions/artifacts/${id}"
             echo "Deleted public source artifact ${id}"
           done <<< "$ids"
+
+# Re-run cleanup after the legacy Sharyvo source-export job finished uploading its artifact.

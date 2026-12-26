@@ -86,8 +86,8 @@ jobs:
           grep -q 'releaseImplementation("com.unity3d.ads-mediation:mediation-sdk:9.8.0")' app/build.gradle.kts
           grep -q 'releaseImplementation("com.unity3d.ads-mediation:unityads-adapter:5.17.0")' app/build.gradle.kts
           grep -q 'APP_KEY = "2ad993c7d"' app/src/release/java/com/imagemender/dsxdevelopers/LevelPlayAds.kt
-          grep -q "versionName = \"1.0.5\"" app/build.gradle.kts
-          grep -q "versionCode = 6" app/build.gradle.kts
+          grep -q "versionName = \"1.0.6\"" app/build.gradle.kts
+          grep -q "versionCode = 7" app/build.gradle.kts
 
       - name: Build production release APK
         working-directory: private-source/apps/image-mender
@@ -103,23 +103,23 @@ jobs:
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs "$apk"
           "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$apk" | grep -F "package: name='com.imagemender.dsxdevelopers'"
           mkdir -p "$GITHUB_WORKSPACE/output"
-          cp "$apk" "$GITHUB_WORKSPACE/output/ImageMender-1.0.5.apk"
+          cp "$apk" "$GITHUB_WORKSPACE/output/ImageMender-1.0.6.apk"
           cd "$GITHUB_WORKSPACE/output"
-          sha256sum ImageMender-1.0.5.apk > ImageMender-1.0.5.apk.sha256
+          sha256sum ImageMender-1.0.6.apk > ImageMender-1.0.6.apk.sha256
 
-      - name: Publish Image Mender 1.0.5 release
+      - name: Publish Image Mender 1.0.6 release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: imagemender-v1.0.5
-          name: Image Mender 1.0.5
+          tag_name: imagemender-v1.0.6
+          name: Image Mender 1.0.6
           body: "Production-signed Image Mender Android release. Package: com.imagemender.dsxdevelopers. Version code: 6."
           draft: false
           prerelease: false
           make_latest: false
           overwrite_files: true
           files: |
-            output/ImageMender-1.0.5.apk
-            output/ImageMender-1.0.5.apk.sha256
+            output/ImageMender-1.0.6.apk
+            output/ImageMender-1.0.6.apk.sha256
 
       - name: Remove production signing material and private source
         if: always()

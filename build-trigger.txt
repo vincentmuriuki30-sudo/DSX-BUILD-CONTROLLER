@@ -136,3 +136,17 @@ Keep repository private. Do not add any advertising SDKs or ad placements.
 Sharyvo scanner callback compile fix
 Latest source commit: 495ddf411fb900c3b05d4247469a22bfd69aad8a
 Fix: inline the scanner torch-off and close operation in the QR result callback to avoid a local-function forward-reference compile error. Rebuild all media search, sorting, timeline, preview, profile, and scanner changes. No ads.
+
+
+Sharyvo immersive media player and splash artwork restoration
+Private source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
+Latest source commit: e483f1092447c554ad2ddcada81c6d72bd8c8b71
+Scope:
+- Full-screen, immersive image viewer with only top-left back and top-right select/deselect controls; preserve visible Android status bar.
+- Full-screen video player with top back/select controls, play/pause, seek slider, elapsed/duration, and +/-10-second controls. Hide app header and bottom navigation.
+- Full-screen music player with large album-disc graphic, title, selection, seek/progress, previous, play/pause, next. Back returns to media list while music continues in compact player.
+- Upgrade compact music bar with visible green progress line, previous/next, play/pause, close; tap opens full-screen player.
+- Stop/release prior video/audio playback when changing media; pause video on exit.
+- Restore existing Sharyvo splash artwork/branding assets in splash_background.xml (sharyvo_splash_art, sharyvo_brand, app icon and wordmark).
+- Keep status/navigation bars visible; no edge-to-edge/fullscreen system flags.
+No ads or unrelated changes.

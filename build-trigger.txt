@@ -19,3 +19,7 @@ Critical fix: Settings and Preview were accidentally enclosed inside the conditi
 Sharyvo final UI/history pass
 Source commit: 40e57e5fec89cecb015aafa55d7f9524a6ef66ed
 Includes date/time stamps on newly recorded sent/received transfer history entries and file-type details in the received-file list. Run the complete Sharyvo Android build through the private-source controller.
+
+Sharyvo final source snapshot
+Source commit: 6fc119aef533b7e3536fde74e517d8cbfff4e964
+Final included change: file manager sorts received files largest-first and displays MIME type beside size. Build this exact private main-branch source using DSX controller.

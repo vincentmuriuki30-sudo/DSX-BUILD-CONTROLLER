@@ -33,3 +33,8 @@ Scope: enforce the single Fresh Green light theme, remove the dark-mode toggle a
 Sharyvo Fresh Green 3D artwork implementation
 Source commit: 13b3cb2f4688427d3ce94ca512402cb7cbb2d5a8
 Scope: replace the flat splash placeholder with native Compose-drawn glossy dual-phone transfer artwork, animated mint/emerald light trails, a matching light Fresh Green home hero, and glossy category icon tiles. This is app UI code, not a separate generated image. Build and verify the latest private main-branch source.
+
+
+Sharyvo Fresh Green launch and launcher art polish
+Source revision: a149f9c232962ffe6c1d3e168726e22d2f32af8b
+Additional resources: Fresh Green Android launch background, mint launcher transfer arrow and matching emerald system bars. Build this latest private source revision with the DSX private-source Android builder.

@@ -19,18 +19,18 @@ jobs:
     steps:
       - name: Delete source-export artifacts from the public controller
         env:
-          GH_TOKEN: \${{ github.token }}
-          REPOSITORY: \${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
         shell: bash
         run: |
           set -euo pipefail
-          ids="$(gh api --paginate "repos/\${REPOSITORY}/actions/artifacts" --jq '.artifacts[] | select(.name == "Sharyvo-source-for-review" or .name == "Sharyvo-Gemini-Source") | .id')"
+          ids="$(gh api --paginate "repos/${REPOSITORY}/actions/artifacts" --jq '.artifacts[] | select(.name == "Sharyvo-source-for-review" or .name == "Sharyvo-Gemini-Source") | .id')"
           if [ -z "$ids" ]; then
             echo "No Sharyvo source-export artifacts remain."
             exit 0
           fi
           while IFS= read -r id; do
             [ -n "$id" ] || continue
-            gh api --method DELETE "repos/\${REPOSITORY}/actions/artifacts/\${id}"
-            echo "Deleted public source artifact \${id}"
+            gh api --method DELETE "repos/${REPOSITORY}/actions/artifacts/${id}"
+            echo "Deleted public source artifact ${id}"
           done <<< "$ids"

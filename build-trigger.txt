@@ -155,3 +155,8 @@ No ads or unrelated changes.
 Sharyvo urgent launch ANR repair
 Source commit: 454aaf235b3e12af9860f3075a3b46b6b3642eab
 Root-cause hardening: move installed-app enumeration and MediaStore APK indexing off the Android main thread so first Compose frame can render without blocking. Preserve app filtering and APK list behaviour. Build exact latest private source via controller; source stays private. No ads or unrelated UI changes.
+
+
+Sharyvo Gemini-reference splash resource cleanup
+Source commit: 8261335eef6d232fabc29b0cde76712b397f57c8
+Apply the previously supplied Gemini startup-crash guidance: remove the extra sharyvo_brand layer-list reference and keep the known sharyvo_splash_art, launcher icon and branding drawable. The current source no longer contains SharyvoIntroScreen or SharyvoAmbientBackdrop references; confirm no stale Kotlin references. Also retain the launch ANR fix moving app enumeration and APK MediaStore scan to Dispatchers.IO (source commit 454aaf235b3e12af9860f3075a3b46b6b3642eab). Keep source private. No ads.

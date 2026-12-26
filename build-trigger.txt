@@ -7,3 +7,7 @@ Use DSX Private Source Android Builder. Keep source private. Build and validate 
 Rebuild Sharyvo after launch splash, system bars, Connect navigation, media tabs and persistent selection repairs.
 
 Rebuild after Sharyvo settings/profile contrast, scrollable settings content, and responsive home-width fixes. Source commit: 048eef95d7269e44ddb5adce979ecfb2ddd9748b.
+
+Sharyvo complete-pass repair build
+Source commit: 11c86a51be72424cba6e17d565845dfc88b3ce55
+Scope: fix Settings scroll-state compile dependency; give Profile its own working screen and route; make Home category content vertically scrollable and fit smaller displays. Keep source private and build only through DSX controller.

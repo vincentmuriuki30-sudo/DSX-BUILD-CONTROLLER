@@ -230,6 +230,6 @@ Source commit: bf1b36778b9066f29114e944f298cedcf6af95ba
 Scope: replace bitmap-dependent hero/splash with layered native Compose 3D-styled dual-phone transfer scene, metallic frames, glowing emerald platform, animated neon trails, floating file tiles, Android mascot, upgraded beveled category icons and branded splash typography. Preserve all existing transfer and navigation behaviour. Build latest private Sharyvo source through this controller only.
 
 
-Sharyvo restore to the last approved pre-3D state
-Source commit: 41370ef89e39e921e2064c406adffbd487d5ed84
-Restore the original flat 2D two-phone artwork for launcher icon, splash and Home banner. Preserve the approved dark neon-green theme, app functionality and persistent navigation. Build Sharyvo only from private DSX-DEV-STUDIO main using the controller workflow.
+Sharyvo restore to the last approved LIGHT Fresh Green debug build
+Source commit: c33e2b1acdc885863403e229dd682b40b39368ac
+Restore this exact pre-dark-theme Sharyvo build, including the existing glossy dual-phone launcher icon, matching splash artwork and Home banner, light Fresh Green palette (#079B62 emerald, pale mint surfaces, light canvas), existing app behavior, navigation, media and transfer features. Do not convert artwork to 2D, do not apply the dark #030803/#081108 theme, and do not redesign or regenerate any artwork. Build this exact private DSX-DEV-STUDIO main source through the DSX private-source Android builder and verify the APK.

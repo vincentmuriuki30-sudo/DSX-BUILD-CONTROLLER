@@ -193,3 +193,7 @@ The duration formatter accepts milliseconds, but compact/full audio and video co
 Sharyvo direct-play player continuity adjustment
 Latest source commit: d5c117ee0410840eb726f11bbcd1e780437e6dd3
 Record the direct-played URI as the loaded audio track so opening the full player or previewing images does not recreate/restart it. Build and verify latest private Sharyvo source.
+
+Sharyvo Music list cleanup
+Source commit: a097b75a8dbe62401cb02b393b0d39bbe23db2f1
+Scope: remove all Music date-group headings and per-day selection headers. Render every song in one continuous flat list while preserving search, sort, selection, direct-play and preview controls. Keep source private. Build and verify latest private source through DSX private-source Android builder. No ads.

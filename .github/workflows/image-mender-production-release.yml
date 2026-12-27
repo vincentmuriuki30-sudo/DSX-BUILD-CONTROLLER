@@ -54,7 +54,7 @@ jobs:
       - name: Install Android 35 build tools
         run: sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
 
-      - name: Restore the new Image Mender signing key
+      - name: Restore the permanent Image Mender signing key
         shell: bash
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -90,6 +90,14 @@ jobs:
             exit 1
           fi
           echo "Keystore password and alias are both correct."
+          echo "Checking original Image Mender release certificate fingerprint..."
+          actual_fingerprint="$(keytool -list -v -keystore "$RUNNER_TEMP/imagemender-production.jks" -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS" | sed -n 's/^[[:space:]]*SHA256: //p' | head -n 1 | tr -d ':' | tr '[:upper:]' '[:lower:]')"
+          expected_fingerprint="24b2811e968889eac3345e34fd9e1f1ab81e7f0f4c47ded4b6f5ecda3b735078"
+          if [ "$actual_fingerprint" != "$expected_fingerprint" ]; then
+            echo "::error::This is not the original Image Mender release certificate. Refusing to sign or publish."
+            exit 1
+          fi
+          echo "Original Image Mender release certificate verified."
           {
             echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/imagemender-production.jks"
             echo "ANDROID_KEYSTORE_PASSWORD=$ANDROID_KEYSTORE_PASSWORD"

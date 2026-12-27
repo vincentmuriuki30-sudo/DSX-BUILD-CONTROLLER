@@ -178,3 +178,8 @@ Build exact latest Sharyvo source via DSX private-source controller and run veri
 Sharyvo splash composable syntax and audio state follow-up
 Latest source commit: 994ca78fb397eb2f4bc664459dcfec6643916750
 Also includes audioLoadedUri guard from 9567a664f4b639a606f66080b9ed7966712666fa so opening the compact player does not restart an already playing track. Build the exact latest private Sharyvo source and run verification. No ads.
+
+ 
+Sharyvo full-width header divider adjustment
+Latest MainActivity commit: 7d9ccedfad467be0d229f1441b0048e375223f67
+Draw the white separator across the complete header width, with breathing room above the Sharyvo title. Build and verify latest private source; no ads.

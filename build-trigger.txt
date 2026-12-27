@@ -228,3 +228,8 @@ Scope: build the latest Sharyvo source with glossy #4DFF1A category glyphs and d
 Sharyvo 3D neon-green artwork rebuild
 Source commit: bf1b36778b9066f29114e944f298cedcf6af95ba
 Scope: replace bitmap-dependent hero/splash with layered native Compose 3D-styled dual-phone transfer scene, metallic frames, glowing emerald platform, animated neon trails, floating file tiles, Android mascot, upgraded beveled category icons and branded splash typography. Preserve all existing transfer and navigation behaviour. Build latest private Sharyvo source through this controller only.
+
+
+Sharyvo restore to the last approved pre-3D state
+Source commit: 41370ef89e39e921e2064c406adffbd487d5ed84
+Restore the original flat 2D two-phone artwork for launcher icon, splash and Home banner. Preserve the approved dark neon-green theme, app functionality and persistent navigation. Build Sharyvo only from private DSX-DEV-STUDIO main using the controller workflow.

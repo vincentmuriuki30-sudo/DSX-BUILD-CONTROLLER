@@ -1,2 +1,3 @@
 OUTBREAK 1 Godot Android build trigger
-Source: DSX-DEV-STUDIO/games/OUTBREAK-1
+Source revision: 30def5da1373ca556c8081ea76ecaf9dd933d2f2
+Build requested after Android export preset was added.

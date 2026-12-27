@@ -212,3 +212,7 @@ Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
 Source branch: main
 Build project: sharyvo
 Scope: build the exact current private main-branch source and run APK verification. Preserve private source. No ads. Do not change other projects.
+
+Sharyvo dark neon-green redesign
+Source commit: 41370ef89e39e921e2064c406adffbd487d5ed84
+Scope: apply dark forest-green #030803/#081108 palette, neon-lime #4DFF1A highlights and glow styling, dark Material 3 theme, dark splash/backdrop, persistent Home/Connect/Profile navigation on every screen, and Connect selected state for Receive. Build Sharyvo APK and run verification on this exact private source revision. Preserve all transfer/media/profile/settings functionality. Do not alter other projects.

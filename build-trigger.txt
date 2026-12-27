@@ -188,3 +188,8 @@ Draw the white separator across the complete header width, with breathing room a
 Sharyvo media timer unit correction
 Latest source commit: 29926e367a30e5a7dde1ed416cda95312fd80b24
 The duration formatter accepts milliseconds, but compact/full audio and video controls were dividing values by 1000 before formatting, causing 00:00 labels. Pass milliseconds directly to formatDuration. Build and verify exact latest private source.
+
+ 
+Sharyvo direct-play player continuity adjustment
+Latest source commit: d5c117ee0410840eb726f11bbcd1e780437e6dd3
+Record the direct-played URI as the loaded audio track so opening the full player or previewing images does not recreate/restart it. Build and verify latest private Sharyvo source.

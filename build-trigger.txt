@@ -201,3 +201,8 @@ Scope: remove all Music date-group headings and per-day selection headers. Rende
 Sharyvo visual refresh
 Source commit: c5e56a8a43b3c30cd8eb91ac8ee1aede7d3aa449
 Scope: remove Music date groups (already committed), Sharyvo S launcher icon, updated two-phone transfer splash/Home illustration, category shortcut icons, green-backed app icon tiles in 4-column app grid, and File Saved confirmation toast. Keep source private. Build Sharyvo debug APK and run verification. No ads.
+
+
+Sharyvo persistent bottom navigation repair
+Source commit: 37a97e739dea6e411e553994b5713179a1fc57ec
+Scope: keep Home, Connect (Send/Receive), and Profile bottom navigation visible during screen changes; retain the existing full-screen media preview and Settings exceptions. Build and run verification on this exact private source revision. Do not alter other projects.

@@ -119,6 +119,7 @@ jobs:
           grep -q "addWatermark: Boolean = true" app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
           grep -q "DsxUpdateGate()" app/src/main/java/com/imagemender/dsxdevelopers/MainActivity.kt
 
+      # Build only after the source-side watermark and export notice checks pass.
       - name: Build production release APK
         working-directory: private-source/apps/image-mender
         run: gradle --no-daemon --stacktrace :app:assembleRelease

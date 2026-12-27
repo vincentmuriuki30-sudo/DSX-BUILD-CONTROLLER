@@ -173,3 +173,8 @@ Scope:
 - Add a thin white divider above the Sharyvo title in the header.
 - Preserve private source, no ads, no unrelated project changes.
 Build exact latest Sharyvo source via DSX private-source controller and run verification.
+
+ 
+Sharyvo splash composable syntax and audio state follow-up
+Latest source commit: 994ca78fb397eb2f4bc664459dcfec6643916750
+Also includes audioLoadedUri guard from 9567a664f4b639a606f66080b9ed7966712666fa so opening the compact player does not restart an already playing track. Build the exact latest private Sharyvo source and run verification. No ads.

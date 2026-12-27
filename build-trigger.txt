@@ -216,3 +216,10 @@ Scope: build the exact current private main-branch source and run APK verificati
 Sharyvo dark neon-green redesign
 Source commit: 41370ef89e39e921e2064c406adffbd487d5ed84
 Scope: apply dark forest-green #030803/#081108 palette, neon-lime #4DFF1A highlights and glow styling, dark Material 3 theme, dark splash/backdrop, persistent Home/Connect/Profile navigation on every screen, and Connect selected state for Receive. Build Sharyvo APK and run verification on this exact private source revision. Preserve all transfer/media/profile/settings functionality. Do not alter other projects.
+
+
+Sharyvo dark neon-green category glyph and installed-app tile finish
+Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO (private)
+Source branch: main
+Exact source commit: 092c9c334ec12d21d7a745cff791a199288c346b
+Scope: build the latest Sharyvo source with glossy #4DFF1A category glyphs and dark-green framed installed-app icons. Preserve existing artwork/assets, functionality, and private source. Build only through DSX-BUILD-CONTROLLER; verify APK output.

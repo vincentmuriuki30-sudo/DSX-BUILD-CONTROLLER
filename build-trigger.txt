@@ -183,3 +183,8 @@ Also includes audioLoadedUri guard from 9567a664f4b639a606f66080b9ed7966712666fa
 Sharyvo full-width header divider adjustment
 Latest MainActivity commit: 7d9ccedfad467be0d229f1441b0048e375223f67
 Draw the white separator across the complete header width, with breathing room above the Sharyvo title. Build and verify latest private source; no ads.
+
+ 
+Sharyvo media timer unit correction
+Latest source commit: 29926e367a30e5a7dde1ed416cda95312fd80b24
+The duration formatter accepts milliseconds, but compact/full audio and video controls were dividing values by 1000 before formatting, causing 00:00 labels. Pass milliseconds directly to formatDuration. Build and verify exact latest private source.

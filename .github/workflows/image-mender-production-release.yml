@@ -131,21 +131,21 @@ jobs:
           mkdir -p "$GITHUB_WORKSPACE/output"
           cp "$apk" "$GITHUB_WORKSPACE/output/ImageMender-1.0.7.apk"
           cd "$GITHUB_WORKSPACE/output"
-          sha256sum ImageMender-1.0.6.apk > ImageMender-1.0.7.apk.sha256
+          sha256sum ImageMender-1.0.7.apk > ImageMender-1.0.7.apk.sha256
 
       - name: Publish Image Mender 1.0.7 release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: imagemender-v1.0.7
-          name: Image Mender 1.0.6
+          name: Image Mender 1.0.7
           body: "Production-signed Image Mender Android release. Package: com.imagemender.dsxdevelopers. Version code: 8. Ads: removed."
           draft: false
           prerelease: false
           make_latest: false
           overwrite_files: true
           files: |
-            output/ImageMender-1.0.6.apk
-            output/ImageMender-1.0.6.apk.sha256
+            output/ImageMender-1.0.7.apk
+            output/ImageMender-1.0.7.apk.sha256
 
       - name: Remove production signing material and private source
         if: always()

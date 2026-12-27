@@ -197,3 +197,7 @@ Record the direct-played URI as the loaded audio track so opening the full playe
 Sharyvo Music list cleanup
 Source commit: a097b75a8dbe62401cb02b393b0d39bbe23db2f1
 Scope: remove all Music date-group headings and per-day selection headers. Render every song in one continuous flat list while preserving search, sort, selection, direct-play and preview controls. Keep source private. Build and verify latest private source through DSX private-source Android builder. No ads.
+
+Sharyvo visual refresh
+Source commit: c5e56a8a43b3c30cd8eb91ac8ee1aede7d3aa449
+Scope: remove Music date groups (already committed), Sharyvo S launcher icon, updated two-phone transfer splash/Home illustration, category shortcut icons, green-backed app icon tiles in 4-column app grid, and File Saved confirmation toast. Keep source private. Build Sharyvo debug APK and run verification. No ads.

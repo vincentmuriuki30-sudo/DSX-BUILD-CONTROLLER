@@ -50,6 +50,12 @@ jobs:
         with:
           packages: platform-tools
 
+      - name: Install Android 35 build packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
+
       - name: Set up Gradle 8.9
         uses: gradle/actions/setup-gradle@v4
         with:

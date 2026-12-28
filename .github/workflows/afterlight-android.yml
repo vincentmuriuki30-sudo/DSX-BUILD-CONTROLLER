@@ -94,3 +94,5 @@ jobs:
           path: output/Afterlight-debug.apk
           if-no-files-found: error
           retention-days: 30
+
+# Rebuild after expanding the playable investigation archive.

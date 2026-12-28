@@ -242,3 +242,10 @@ Build project: sharyvo
 Run through DSX Private Source Android Builder. Keep source private.
 
 Sharyvo 3D polish build source: 802e464ab47c856881d25d917dd808ec010d75c2
+
+
+Sharyvo 3D category screens build
+Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
+Source branch: sharyvo-premium-3d-visual-upgrade
+Source commit: d90b2e2319f1bff80a17c8b6859265a740205381
+Scope: 3D category navigation glyphs, glossy media-category headers, raised app selection cards. Preserve transfer, media, and profile behavior. Build and verify via DSX Private Source Android Builder. Keep source private; no ads.

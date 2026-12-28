@@ -1,6 +1,6 @@
-Sharyvo final icon resource collision cleanup and consolidated debug rebuild.
+Sharyvo UI grid redesign, full-width category tabs, dark-mode contrast, new origami icon and Media3 video preview.
 Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
 Source branch: sharyvo-premium-3d-visual-upgrade
-Source commit: 9941edaf9c4986ed02f6520f896a04cb830decf7
+Source commit: fb75255603948e9773ae7d81195f1b8f00e4d30b
 Build project: sharyvo
 Use DSX Private Source Android Builder. Keep source private. Build and validate Android APK only.

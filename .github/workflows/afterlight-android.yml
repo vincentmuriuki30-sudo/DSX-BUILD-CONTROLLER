@@ -98,3 +98,5 @@ jobs:
 # Rebuild after expanding the playable investigation archive.
 
 # Build the complete Afterlight survival adventure.
+
+# Retry after fixing game screen composition.

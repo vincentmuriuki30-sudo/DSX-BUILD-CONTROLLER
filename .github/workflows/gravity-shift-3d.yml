@@ -1,4 +1,4 @@
-name: Gravity Shift 3D Android Build
+name: The Hidden Key 3D Escape Android Build
 
 on:
   push:
@@ -18,12 +18,12 @@ permissions:
   actions: read
 
 concurrency:
-  group: gravity-shift-3d-android
+  group: hidden-key-3d-escape-android
   cancel-in-progress: false
 
 jobs:
   build:
-    name: Build Gravity Shift 3D Android APK
+    name: Build The Hidden Key 3D Escape Android APK
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -103,26 +103,26 @@ jobs:
         run: |
           set -euo pipefail
           cd private-source/games/Gravity-Shift-3D
-          godot --headless --editor --path . --quit 2>&1 | tee "$RUNNER_TEMP/gravity-import.log"
+          godot --headless --editor --path . --quit 2>&1 | tee "$RUNNER_TEMP/hidden-key-import.log"
           if grep -E "SCRIPT ERROR:|Parse Error:|Failed to load script" "$RUNNER_TEMP/gravity-import.log"; then
-            echo "::error::Gravity Shift 3D project import contains script errors."
+            echo "::error::The Hidden Key project import contains script errors."
             exit 1
           fi
-          timeout 25s godot --headless --path . --quit-after 3 2>&1 | tee "$RUNNER_TEMP/gravity-startup.log"
+          timeout 25s godot --headless --path . --quit-after 3 2>&1 | tee "$RUNNER_TEMP/hidden-key-startup.log"
           if grep -E "SCRIPT ERROR:|Parse Error:|Failed to load script" "$RUNNER_TEMP/gravity-startup.log"; then
-            echo "::error::Gravity Shift 3D startup contains script errors."
+            echo "::error::The Hidden Key startup contains script errors."
             exit 1
           fi
           mkdir -p "$GITHUB_WORKSPACE/output"
-          godot --headless --verbose --path . --export-debug "Android" "$GITHUB_WORKSPACE/output/Gravity-Shift-3D-debug.apk" 2>&1 | tee "$RUNNER_TEMP/gravity-export.log"
+          godot --headless --verbose --path . --export-debug "Android" "$GITHUB_WORKSPACE/output/The-Hidden-Key-3D-Escape-debug.apk" 2>&1 | tee "$RUNNER_TEMP/hidden-key-export.log"
           if grep -E "SCRIPT ERROR:|Parse Error:|Failed to load script|ERROR:" "$RUNNER_TEMP/gravity-export.log"; then
-            echo "::error::Gravity Shift 3D Android export contains errors."
+            echo "::error::The Hidden Key Android export contains errors."
             exit 1
           fi
           test -s "$GITHUB_WORKSPACE/output/Gravity-Shift-3D-debug.apk"
           unzip -t "$GITHUB_WORKSPACE/output/Gravity-Shift-3D-debug.apk" >/dev/null
           apksigner verify "$GITHUB_WORKSPACE/output/Gravity-Shift-3D-debug.apk"
-          aapt dump badging "$GITHUB_WORKSPACE/output/Gravity-Shift-3D-debug.apk" | grep -F "package: name='com.dsxdevelopers.gravityshift3d'"
+          aapt dump badging "$GITHUB_WORKSPACE/output/Gravity-Shift-3D-debug.apk" | grep -F "package: name='com.dsxdevelopers.thehiddenkey3descape'"
           sha256sum "$GITHUB_WORKSPACE/output/Gravity-Shift-3D-debug.apk" > "$GITHUB_WORKSPACE/output/Gravity-Shift-3D-debug.apk.sha256"
 
       - name: Remove private source and temporary signing key
@@ -136,7 +136,7 @@ jobs:
         if: success()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: Gravity-Shift-3D-Android-APK
+          name: The-Hidden-Key-3D-Escape-Android-APK
           path: output/Gravity-Shift-3D-debug.apk
           if-no-files-found: error
           retention-days: 90

@@ -298,3 +298,10 @@ Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
 Source branch: sharyvo-premium-3d-visual-upgrade
 Source commit: f5048d4cfc6110ea65354424fe32bd55bad228e4
 Scope: integrate the actual user-uploaded Sharyvo app launcher icon, portrait splash artwork, and all five original banner images. Add an automatically advancing, manually swipeable/clickable five-banner carousel on Home. Replace the Compose splash artwork and Android launch/launcher icon resources. Preserve Fresh Green styling, visible Android status/navigation bars, existing startup performance protections, and all transfer/media functionality. Build and verify Sharyvo debug APK through the private-source controller only. Keep source private; no ads.
+
+
+Sharyvo resource-name compile correction
+Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
+Source branch: sharyvo-premium-3d-visual-upgrade
+Source commit: a8dcac900b528678002604b964c7f3bfa41f338c
+Fix: remove the original uppercase WhatsApp-named image duplicates after copying the same uploaded image blobs into Android-valid lowercase drawable resource names. Rebuild Sharyvo only through the private-source controller and verify the APK. Keep source private; no ads.

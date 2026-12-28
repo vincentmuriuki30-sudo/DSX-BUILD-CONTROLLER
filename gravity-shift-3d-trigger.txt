@@ -1,1 +1,1 @@
-Rebuild The Hidden Key after fixing Godot splash branding and adaptive portrait layout.
+Rebuild after portrait camera KEEP_WIDTH framing and Godot splash removal.

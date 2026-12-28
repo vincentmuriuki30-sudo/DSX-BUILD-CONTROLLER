@@ -249,3 +249,10 @@ Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
 Source branch: sharyvo-premium-3d-visual-upgrade
 Source commit: d90b2e2319f1bff80a17c8b6859265a740205381
 Scope: 3D category navigation glyphs, glossy media-category headers, raised app selection cards. Preserve transfer, media, and profile behavior. Build and verify via DSX Private Source Android Builder. Keep source private; no ads.
+
+
+Sharyvo premium media and device cards
+Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
+Source branch: sharyvo-premium-3d-visual-upgrade
+Source commit: 0927f79022e9b722248b5edfcd5d7d812f118dce
+Scope: elevate photo/video preview tiles, music track cards, file cards and nearby-device connection cards. Preserve media selection, preview, playback, QR scanning and transfer behavior. Build and verify through the private-source Android controller. No ads.

@@ -1,6 +1,6 @@
-Sharyvo UI grid redesign, full-width category tabs, dark-mode contrast, new origami icon and Media3 video preview.
+Sharyvo final exact-head rebuild after dark-surface contrast audit.
 Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
 Source branch: sharyvo-premium-3d-visual-upgrade
-Source commit: fb75255603948e9773ae7d81195f1b8f00e4d30b
+Source commit: b8a7d729776ff680acacd57bd5f0ba174fccdb5e
 Build project: sharyvo
 Use DSX Private Source Android Builder. Keep source private. Build and validate Android APK only.

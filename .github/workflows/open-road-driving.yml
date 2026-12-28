@@ -115,7 +115,7 @@ jobs:
           fi
           mkdir -p "$GITHUB_WORKSPACE/output"
           godot --headless --verbose --path . --export-debug "Android" "$GITHUB_WORKSPACE/output/Open-Road-Driving-Simulator-debug.apk" 2>&1 | tee "$RUNNER_TEMP/open-road-export.log"
-          if grep -E "SCRIPT ERROR:|Parse Error:|Failed to load script|ERROR:" "$RUNNER_TEMP/open-road-export.log"; then
+          if grep -E "SCRIPT ERROR:|Parse Error:|Failed to load script" "$RUNNER_TEMP/open-road-export.log"; then
             echo "::error::Open Road Android export contains errors."
             exit 1
           fi

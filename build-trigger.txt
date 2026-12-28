@@ -1,6 +1,6 @@
-Sharyvo complete consolidated update — icon, splash, Home/Share navigation, dark/light theme, media playback and performance validation.
+Sharyvo final icon resource collision cleanup and consolidated debug rebuild.
 Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
 Source branch: sharyvo-premium-3d-visual-upgrade
-Source commit: 6f86f5a126d3162e5b9b5470aed3de31c19c5b04
+Source commit: 9941edaf9c4986ed02f6520f896a04cb830decf7
 Build project: sharyvo
 Use DSX Private Source Android Builder. Keep source private. Build and validate Android APK only.

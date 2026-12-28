@@ -24,6 +24,7 @@ on:
           - stickman-redcrest
           - image-mender
           - collapse-command
+          - gravity-shift-3d
   schedule:
     - cron: "*/10 * * * *"
 
@@ -270,12 +271,101 @@ jobs:
           aapt dump badging "$GITHUB_WORKSPACE/output/Stickman-Redcrest-debug.apk" \
             | grep -F "package: name='com.dsxdevelopers.stickmanredcrest'"
 
+
+      - name: Set up Java 17 for Gravity Shift 3D
+        if: inputs.project == 'gravity-shift-3d'
+        uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Godot 4.3 for Gravity Shift 3D
+        if: inputs.project == 'gravity-shift-3d'
+        uses: chickensoft-games/setup-godot@669df51f7f4c210f0b1d58fde5dd0a1b0f031c63
+        with:
+          version: 4.3.0
+          use-dotnet: false
+
+      - name: Set up Android SDK for Gravity Shift 3D
+        if: inputs.project == 'gravity-shift-3d'
+        uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407
+        with:
+          packages: platform-tools
+
+      - name: Install Android export packages for Gravity Shift 3D
+        if: inputs.project == 'gravity-shift-3d'
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdkmanager --install "platforms;android-34" "build-tools;34.0.0"
+          echo "$ANDROID_HOME/build-tools/34.0.0" >> "$GITHUB_PATH"
+
+      - name: Install Godot Android export templates for Gravity Shift 3D
+        if: inputs.project == 'gravity-shift-3d'
+        shell: bash
+        run: |
+          set -euo pipefail
+          target="$HOME/.local/share/godot/export_templates/4.3.stable"
+          mkdir -p "$target" /tmp/godot-gravity-templates
+          curl -fsSL "https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_export_templates.tpz" -o /tmp/godot-gravity-templates.tpz
+          unzip -q /tmp/godot-gravity-templates.tpz -d /tmp/godot-gravity-templates
+          cp -a /tmp/godot-gravity-templates/templates/. "$target/"
+          echo "4.3.stable" > "$target/version.txt"
+
+      - name: Configure Android export and temporary debug signing for Gravity Shift 3D
+        if: inputs.project == 'gravity-shift-3d'
+        shell: bash
+        run: |
+          set -euo pipefail
+          key_file="$RUNNER_TEMP/dsx-gravity-debug.keystore"
+          keytool -genkeypair -v -keystore "$key_file" -storepass android -alias androiddebugkey -keypass android -dname "CN=Android Debug,O=Android,C=US" -keyalg RSA -keysize 2048 -validity 10000
+          {
+            echo "GODOT_ANDROID_KEYSTORE_DEBUG_PATH=$key_file"
+            echo "GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey"
+            echo "GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android"
+          } >> "$GITHUB_ENV"
+          mkdir -p "$HOME/.config/godot"
+          cat > "$HOME/.config/godot/editor_settings-4.tres" <<EOF
+          [gd_resource type="EditorSettings" format=3]
+
+          [resource]
+          export/android/android_sdk_path = "$ANDROID_HOME"
+          export/android/java_sdk_path = "$JAVA_HOME"
+          EOF
+
+      - name: Import, validate and export Gravity Shift 3D Android APK
+        if: inputs.project == 'gravity-shift-3d'
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd private-source/games/Gravity-Shift-3D
+          godot --headless --editor --path . --quit 2>&1 | tee "$RUNNER_TEMP/gravity-import.log"
+          if grep -E "SCRIPT ERROR:|Parse Error:|Failed to load script" "$RUNNER_TEMP/gravity-import.log"; then
+            echo "::error::Gravity Shift 3D project import contains script errors."
+            exit 1
+          fi
+          timeout 25s godot --headless --path . --quit-after 3 2>&1 | tee "$RUNNER_TEMP/gravity-startup.log"
+          if grep -E "SCRIPT ERROR:|Parse Error:|Failed to load script" "$RUNNER_TEMP/gravity-startup.log"; then
+            echo "::error::Gravity Shift 3D startup contains script errors."
+            exit 1
+          fi
+          mkdir -p "$GITHUB_WORKSPACE/output"
+          godot --headless --path . --export-debug "Android" "$GITHUB_WORKSPACE/output/Gravity-Shift-3D-debug.apk" 2>&1 | tee "$RUNNER_TEMP/gravity-export.log"
+          if grep -E "SCRIPT ERROR:|Parse Error:|Failed to load script|ERROR:" "$RUNNER_TEMP/gravity-export.log"; then
+            echo "::error::Gravity Shift 3D Android export contains errors."
+            exit 1
+          fi
+          test -s "$GITHUB_WORKSPACE/output/Gravity-Shift-3D-debug.apk"
+          unzip -t "$GITHUB_WORKSPACE/output/Gravity-Shift-3D-debug.apk" >/dev/null
+          apksigner verify "$GITHUB_WORKSPACE/output/Gravity-Shift-3D-debug.apk"
+          aapt dump badging "$GITHUB_WORKSPACE/output/Gravity-Shift-3D-debug.apk" | grep -F "package: name='com.dsxdevelopers.gravityshift3d'"
+
       - name: Remove private source and signing material before artifact upload
         if: always()
         shell: bash
         run: |
           rm -rf private-source
-          rm -f "$RUNNER_TEMP/dsx-debug.keystore" "$RUNNER_TEMP/imagemender-release.jks"
+          rm -f "$RUNNER_TEMP/dsx-debug.keystore" "$RUNNER_TEMP/imagemender-release.jks" "$RUNNER_TEMP/dsx-gravity-debug.keystore"
 
       - name: Save successful Redcrest source revision
         if: success() && github.event_name == 'schedule' && steps.source_cache.outputs.cache-hit != 'true'

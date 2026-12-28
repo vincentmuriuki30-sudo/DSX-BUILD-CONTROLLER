@@ -1,1 +1,1 @@
-Rebuild Gravity Shift 3D after explicit Android debug keystore configuration.
+Rebuild Gravity Shift 3D with the full Godot Android toolchain (SDK, NDK and CMake).

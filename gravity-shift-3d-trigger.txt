@@ -1,1 +1,1 @@
-Fix level-number ordering after validation; latest source 27d5a20d164c73162e430f911a295f7a3e970525
+Build procedural neon 3D Gravity Shift visuals from DSX-DEV-STUDIO commit 4dc1b4e52e09af03eab6f40510e6ea365c434b7d. Validate Godot startup and export Android debug APK.

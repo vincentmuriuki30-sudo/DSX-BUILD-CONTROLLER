@@ -277,3 +277,10 @@ Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
 Source branch: sharyvo-premium-3d-visual-upgrade
 Source commit: cad98fbf497018e329a918e2d48b3af2b6cf98dd
 Scope: add matching glossy emerald category headers to History, Profile, Settings, Connection, Privacy, Notifications and About. Preserve all screen functionality and keep source private. Build and verify Sharyvo only; no ads.
+
+
+Sharyvo startup crash repair and launcher correction
+Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
+Source branch: sharyvo-premium-3d-visual-upgrade
+Source commit: 002a2412e36ec776b9de6011cbfb80c04b8816dd
+Scope: remove malformed sharyvo_brand.jpg from Android and Compose splash paths; restore Dec 24 static first-home render and null-safe history preferences; point launcher to existing adaptive icon resources. Build and verify Sharyvo only. No unrelated projects.

@@ -1,1 +1,1 @@
-Splash + 3D main menu + perspective 3D campaign upgrade: 1bb73bcd3e3322a67edde5b5f9e8a2dff32f7b4f
+Expanded playable 3D physics: camera follow, rotating gates, moving platforms, boost pads; source 90ed33d805051732c4d0352e608dc28b9f5991dd

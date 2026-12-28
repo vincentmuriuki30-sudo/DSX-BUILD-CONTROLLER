@@ -1,8 +1,6 @@
-Sharyvo consolidated repair and new branding build.
+Sharyvo Compose compile fix and consolidated repair rebuild.
 Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
 Source branch: sharyvo-premium-3d-visual-upgrade
-Source commit: 6446197a7c23d8e59095124e102e5d222c0d408a
+Source commit: 1ee6becb3e4830b02ef5cc94265f2ad9942bf1e7
 Build project: sharyvo
 Use DSX Private Source Android Builder. Keep source private. Build and validate Android APK only.
-Include updated app icon IMG-20261228-WA0039.webp and full-colour splash IMG-20261228-WA0038.webp.
-Verify Kotlin compile, APK assembly, and build verification. Do not publish or change other projects.

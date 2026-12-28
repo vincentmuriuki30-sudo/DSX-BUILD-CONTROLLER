@@ -96,3 +96,5 @@ jobs:
           retention-days: 30
 
 # Rebuild after expanding the playable investigation archive.
+
+# Build the complete Afterlight survival adventure.

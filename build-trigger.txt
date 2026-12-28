@@ -305,3 +305,11 @@ Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
 Source branch: sharyvo-premium-3d-visual-upgrade
 Source commit: a8dcac900b528678002604b964c7f3bfa41f338c
 Fix: remove the original uppercase WhatsApp-named image duplicates after copying the same uploaded image blobs into Android-valid lowercase drawable resource names. Rebuild Sharyvo only through the private-source controller and verify the APK. Keep source private; no ads.
+
+
+Sharyvo requested fix-list and replacement artwork build
+Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
+Source branch: sharyvo-premium-3d-visual-upgrade
+Source commit: 94d71d86c2e5783bd6988f608e3e1fc83702c6ab
+Build project: sharyvo
+Use DSX Private Source Android Builder. Keep source private. Build and validate Android APK.

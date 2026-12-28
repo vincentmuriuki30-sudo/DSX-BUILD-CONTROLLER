@@ -233,3 +233,10 @@ Scope: replace bitmap-dependent hero/splash with layered native Compose 3D-style
 Sharyvo restore to the last approved LIGHT Fresh Green debug build
 Source commit: c33e2b1acdc885863403e229dd682b40b39368ac
 Restore this exact pre-dark-theme Sharyvo build, including the existing glossy dual-phone launcher icon, matching splash artwork and Home banner, light Fresh Green palette (#079B62 emerald, pale mint surfaces, light canvas), existing app behavior, navigation, media and transfer features. Do not convert artwork to 2D, do not apply the dark #030803/#081108 theme, and do not redesign or regenerate any artwork. Build this exact private DSX-DEV-STUDIO main source through the DSX private-source Android builder and verify the APK.
+
+
+Sharyvo 3D visual integration validation
+Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
+Source branch: sharyvo-premium-3d-visual-upgrade
+Build project: sharyvo
+Run through DSX Private Source Android Builder. Keep source private.

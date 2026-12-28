@@ -26,10 +26,15 @@ Available project choices:
 - `sharyvo`
 - `image-mender`
 - `stickman-redcrest`
+- `THE HIDDEN KEY: 3D ESCAPE` (`games/Gravity-Shift-3D` in the private source repository)
 
 ImageMender's controller build produces a **debug validation APK** from the central private source.
 A separate ImageMender validation workflow also compiles the production release variant without
 signing and builds the debug LevelPlay test variant.
+
+## The Hidden Key: 3D Escape
+
+The dedicated **The Hidden Key Android Builder** workflow checks out only `games/Gravity-Shift-3D` from the private `DSX-DEV-STUDIO` source using `DSX_SOURCE_READ_TOKEN`, imports and validates the Godot 4.3 project, exports an Android debug APK, verifies the package ID, and uploads the APK as a short-lived build artifact. It does not publish or upload the private source tree.
 
 ## ImageMender production signing
 

@@ -240,3 +240,5 @@ Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
 Source branch: sharyvo-premium-3d-visual-upgrade
 Build project: sharyvo
 Run through DSX Private Source Android Builder. Keep source private.
+
+Sharyvo 3D polish build source: 802e464ab47c856881d25d917dd808ec010d75c2

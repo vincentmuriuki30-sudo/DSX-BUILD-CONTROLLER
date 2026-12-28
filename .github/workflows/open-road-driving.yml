@@ -76,7 +76,7 @@ jobs:
           curl -fsSL "https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_export_templates.tpz" -o /tmp/open-road-templates.tpz
           unzip -q /tmp/open-road-templates.tpz -d /tmp/open-road-templates
           cp -a /tmp/open-road-templates/templates/. "$target/"
-          echo "4.3.stable" > "$target/version.txt"
+          echo "4.3.stable.official" > "$target/version.txt"
 
       - name: Configure Android export and debug signing
         shell: bash

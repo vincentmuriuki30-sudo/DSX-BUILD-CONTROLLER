@@ -1,1 +1,3 @@
 Build Open Road Driving Simulator from latest private DSX-DEV-STUDIO main. [open-road-build] next gameplay update
+
+3D obstacles and Android export template metadata fix

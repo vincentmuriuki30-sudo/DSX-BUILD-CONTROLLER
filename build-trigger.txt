@@ -337,3 +337,11 @@ Source branch: sharyvo-premium-3d-visual-upgrade
 Source commit: a7927711c8f477626f0d932d897f8cb016df422d
 Build project: sharyvo
 Use DSX Private Source Android Builder. Keep source private. Build and validate Android APK only.
+
+
+Sharyvo final polish: recent document listing, video controls, exact green accents and raised Home actions.
+Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
+Source branch: sharyvo-premium-3d-visual-upgrade
+Source commit: b1b52abb5484485f80f89e2cbbb662fc230f62d0
+Build project: sharyvo
+Use DSX Private Source Android Builder. Keep source private. Build and validate Android APK only.

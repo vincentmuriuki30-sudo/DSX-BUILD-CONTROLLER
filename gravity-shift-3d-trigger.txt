@@ -1,1 +1,1 @@
-Build THE HIDDEN KEY: 3D ESCAPE from DSX-DEV-STUDIO main. Validate Godot startup and export Android debug APK.
+Rebuild The Hidden Key after fixing Godot splash branding and adaptive portrait layout.

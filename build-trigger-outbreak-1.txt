@@ -1,3 +1,2 @@
-OUTBREAK 1 Godot Android build trigger
-Source revision: 30def5da1373ca556c8081ea76ecaf9dd933d2f2
-Build requested after Android export preset was added.
+Build OUTBREAK 1 top-down free-movement milestone from private DSX-DEV-STUDIO main.
+Source head after implementation: 8096ee659a819ce2ecc5614c31bbaba9e4b2b53c

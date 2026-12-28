@@ -1,0 +1,104 @@
+name: The Hidden Key Android Builder
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/build-hidden-key.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hidden-key-android
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build The Hidden Key APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout controller
+        uses: actions/checkout@v4
+
+      - name: Checkout private DSX source
+        uses: actions/checkout@v4
+        with:
+          repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
+          ref: main
+          token: ${{ secrets.DSX_SOURCE_READ_TOKEN }}
+          path: private-source
+          persist-credentials: false
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android build packages
+        run: |
+          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0" "ndk;23.2.8568313" "cmake;3.10.2.4988404"
+
+      - name: Install Godot 4.3 and Android export templates
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/godot" "$HOME/.local/share/godot/export_templates/4.3.stable"
+          curl -fL "https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip" -o "$RUNNER_TEMP/godot/godot.zip"
+          unzip -q "$RUNNER_TEMP/godot/godot.zip" -d "$RUNNER_TEMP/godot"
+          sudo install -m 0755 "$RUNNER_TEMP/godot/Godot_v4.3-stable_linux.x86_64" /usr/local/bin/godot
+          curl -fL "https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_export_templates.tpz" -o "$RUNNER_TEMP/godot/templates.tpz"
+          mkdir -p "$RUNNER_TEMP/godot/templates"
+          unzip -q "$RUNNER_TEMP/godot/templates.tpz" -d "$RUNNER_TEMP/godot/templates"
+          if [ -d "$RUNNER_TEMP/godot/templates/templates" ]; then
+            cp -a "$RUNNER_TEMP/godot/templates/templates/." "$HOME/.local/share/godot/export_templates/4.3.stable/"
+          else
+            cp -a "$RUNNER_TEMP/godot/templates/." "$HOME/.local/share/godot/export_templates/4.3.stable/"
+          fi
+          godot --version
+
+      - name: Configure Android export signing
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.android" "$HOME/.config/godot"
+          keytool -genkeypair -v -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey -keypass android -dname "CN=Android Debug,O=Android,C=US" -keyalg RSA -keysize 2048 -validity 10000
+          cat > "$HOME/.config/godot/editor_settings-4.tres" <<EOF
+          [gd_resource type="EditorSettings" format=3]
+          [resource]
+          export/android/android_sdk_path = "$ANDROID_HOME"
+          export/android/debug_keystore = "$HOME/.android/debug.keystore"
+          export/android/debug_keystore_user = "androiddebugkey"
+          export/android/debug_keystore_pass = "android"
+          EOF
+
+      - name: Import and validate project
+        working-directory: private-source/games/Gravity-Shift-3D
+        run: |
+          set -euo pipefail
+          test -f project.godot
+          test -f export_presets.cfg
+          test -f scenes/main.tscn
+          test -f scripts/game.gd
+          godot --headless --editor --path . --quit
+
+      - name: Export Android debug APK
+        working-directory: private-source/games/Gravity-Shift-3D
+        run: |
+          set -euo pipefail
+          godot --headless --path . --export-debug "Android" "$GITHUB_WORKSPACE/TheHiddenKey-debug.apk"
+          test -s "$GITHUB_WORKSPACE/TheHiddenKey-debug.apk"
+          "$ANDROID_HOME/build-tools/34.0.0/aapt" dump badging "$GITHUB_WORKSPACE/TheHiddenKey-debug.apk" | grep -F "com.dsxdevelopers.thehiddenkey3descape"
+          unzip -t "$GITHUB_WORKSPACE/TheHiddenKey-debug.apk" >/dev/null
+
+      - name: Upload verified debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: The-Hidden-Key-3D-Escape-debug
+          path: TheHiddenKey-debug.apk
+          if-no-files-found: error
+          retention-days: 7

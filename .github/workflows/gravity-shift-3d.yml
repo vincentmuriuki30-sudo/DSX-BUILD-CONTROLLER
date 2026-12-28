@@ -104,26 +104,26 @@ jobs:
           set -euo pipefail
           cd private-source/games/Gravity-Shift-3D
           godot --headless --editor --path . --quit 2>&1 | tee "$RUNNER_TEMP/hidden-key-import.log"
-          if grep -E "SCRIPT ERROR:|Parse Error:|Failed to load script" "$RUNNER_TEMP/gravity-import.log"; then
+          if grep -E "SCRIPT ERROR:|Parse Error:|Failed to load script" "$RUNNER_TEMP/hidden-key-import.log"; then
             echo "::error::The Hidden Key project import contains script errors."
             exit 1
           fi
           timeout 25s godot --headless --path . --quit-after 3 2>&1 | tee "$RUNNER_TEMP/hidden-key-startup.log"
-          if grep -E "SCRIPT ERROR:|Parse Error:|Failed to load script" "$RUNNER_TEMP/gravity-startup.log"; then
+          if grep -E "SCRIPT ERROR:|Parse Error:|Failed to load script" "$RUNNER_TEMP/hidden-key-startup.log"; then
             echo "::error::The Hidden Key startup contains script errors."
             exit 1
           fi
           mkdir -p "$GITHUB_WORKSPACE/output"
           godot --headless --verbose --path . --export-debug "Android" "$GITHUB_WORKSPACE/output/The-Hidden-Key-3D-Escape-debug.apk" 2>&1 | tee "$RUNNER_TEMP/hidden-key-export.log"
-          if grep -E "SCRIPT ERROR:|Parse Error:|Failed to load script|ERROR:" "$RUNNER_TEMP/gravity-export.log"; then
+          if grep -E "SCRIPT ERROR:|Parse Error:|Failed to load script|ERROR:" "$RUNNER_TEMP/hidden-key-export.log"; then
             echo "::error::The Hidden Key Android export contains errors."
             exit 1
           fi
-          test -s "$GITHUB_WORKSPACE/output/Gravity-Shift-3D-debug.apk"
-          unzip -t "$GITHUB_WORKSPACE/output/Gravity-Shift-3D-debug.apk" >/dev/null
-          apksigner verify "$GITHUB_WORKSPACE/output/Gravity-Shift-3D-debug.apk"
-          aapt dump badging "$GITHUB_WORKSPACE/output/Gravity-Shift-3D-debug.apk" | grep -F "package: name='com.dsxdevelopers.thehiddenkey3descape'"
-          sha256sum "$GITHUB_WORKSPACE/output/Gravity-Shift-3D-debug.apk" > "$GITHUB_WORKSPACE/output/Gravity-Shift-3D-debug.apk.sha256"
+          test -s "$GITHUB_WORKSPACE/output/The-Hidden-Key-3D-Escape-debug.apk"
+          unzip -t "$GITHUB_WORKSPACE/output/The-Hidden-Key-3D-Escape-debug.apk" >/dev/null
+          apksigner verify "$GITHUB_WORKSPACE/output/The-Hidden-Key-3D-Escape-debug.apk"
+          aapt dump badging "$GITHUB_WORKSPACE/output/The-Hidden-Key-3D-Escape-debug.apk" | grep -F "package: name='com.dsxdevelopers.thehiddenkey3descape'"
+          sha256sum "$GITHUB_WORKSPACE/output/The-Hidden-Key-3D-Escape-debug.apk" > "$GITHUB_WORKSPACE/output/The-Hidden-Key-3D-Escape-debug.apk.sha256"
 
       - name: Remove private source and temporary signing key
         if: always()
@@ -137,6 +137,6 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: The-Hidden-Key-3D-Escape-Android-APK
-          path: output/Gravity-Shift-3D-debug.apk
+          path: output/The-Hidden-Key-3D-Escape-debug.apk
           if-no-files-found: error
           retention-days: 90

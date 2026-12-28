@@ -1,1 +1,1 @@
-Build Gravity Shift 3D from the latest private DSX-DEV-STUDIO main revision.
+Rebuild Gravity Shift 3D after explicit Android debug keystore configuration.

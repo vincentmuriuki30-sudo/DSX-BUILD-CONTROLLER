@@ -10,6 +10,11 @@ on:
       - "build-trigger-redcrest.txt"
   workflow_dispatch:
     inputs:
+      source_ref:
+        description: Private source branch or commit to build
+        required: false
+        default: main
+        type: string
       project:
         description: Project to build from the private DSX-DEV-STUDIO repository
         required: true
@@ -45,7 +50,7 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
-          ref: main
+          ref: ${{ inputs.source_ref || (github.event_name == 'push' && 'sharyvo-premium-3d-visual-upgrade') || 'main' }}
           token: ${{ secrets.DSX_SOURCE_READ_TOKEN }}
           path: private-source
           persist-credentials: false

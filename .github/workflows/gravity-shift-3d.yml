@@ -1,4 +1,5 @@
 name: The Hidden Key 3D Escape Android Build
+# Rebuild after the startup splash and portrait viewport correction.
 
 on:
   push:

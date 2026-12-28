@@ -321,3 +321,11 @@ Source branch: sharyvo-premium-3d-visual-upgrade
 Source commit: 3b65acb82268075001da3d99d48f7853f064ae9f
 Build project: sharyvo
 Use DSX Private Source Android Builder. Keep source private. Build and validate Android APK only.
+
+
+Sharyvo latest follow-up: exact splash backing color #00A651.
+Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
+Source branch: sharyvo-premium-3d-visual-upgrade
+Source commit: ea806d7206e468d545ea04d278f89598209a2fcb
+Build project: sharyvo
+Use DSX Private Source Android Builder. Keep source private. Build and validate Android APK only.

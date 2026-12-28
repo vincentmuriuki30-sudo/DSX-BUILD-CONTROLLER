@@ -98,7 +98,7 @@ jobs:
           export/android/java_sdk_path = "$JAVA_HOME"
           EOF
 
-      - name: Import, validate and export Gravity Shift 3D
+      - name: Import, validate and export The Hidden Key 3D Escape
         shell: bash
         run: |
           set -euo pipefail

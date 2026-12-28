@@ -270,3 +270,10 @@ Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
 Source branch: sharyvo-premium-3d-visual-upgrade
 Source commit: a1ce66503147fc1ae1697e9df410fd6d315a0d94
 Scope: restore the known-good media screen control-flow structure while retaining the new glossy category header. Build and verify Sharyvo only. Keep source private; no ads.
+
+
+Sharyvo secondary screens 3D polish
+Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
+Source branch: sharyvo-premium-3d-visual-upgrade
+Source commit: cad98fbf497018e329a918e2d48b3af2b6cf98dd
+Scope: add matching glossy emerald category headers to History, Profile, Settings, Connection, Privacy, Notifications and About. Preserve all screen functionality and keep source private. Build and verify Sharyvo only; no ads.

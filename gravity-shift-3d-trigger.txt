@@ -1,1 +1,1 @@
-Rebuild Gravity Shift 3D with the full Godot Android toolchain (SDK, NDK and CMake).
+Rebuild Gravity Shift 3D after enabling Android-required ETC2/ASTC texture compression.

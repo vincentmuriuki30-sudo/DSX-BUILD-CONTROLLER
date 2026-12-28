@@ -100,3 +100,5 @@ jobs:
 # Build the complete Afterlight survival adventure.
 
 # Retry after fixing game screen composition.
+
+# Rebuild after fixing Afterlight composable scope.

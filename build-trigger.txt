@@ -284,3 +284,10 @@ Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
 Source branch: sharyvo-premium-3d-visual-upgrade
 Source commit: 002a2412e36ec776b9de6011cbfb80c04b8816dd
 Scope: remove malformed sharyvo_brand.jpg from Android and Compose splash paths; restore Dec 24 static first-home render and null-safe history preferences; point launcher to existing adaptive icon resources. Build and verify Sharyvo only. No unrelated projects.
+
+
+Remove invalid Sharyvo bitmap resource
+Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
+Source branch: sharyvo-premium-3d-visual-upgrade
+Source commit: 0ad32befe7811771fe85dc01713ecc705bca67b9
+Scope: remove the malformed legacy sharyvo_brand.jpg resource entirely; keep the vector splash and adaptive launcher icon, plus the Dec 24 low-load startup fix. Build and verify Sharyvo only.

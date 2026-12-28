@@ -263,3 +263,10 @@ Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
 Source branch: sharyvo-premium-3d-visual-upgrade
 Source commit: abf7b95ef7ed0b997135932a171eb629de18a37f
 Scope: premium QR pairing frame and receiver hero, raised storage panel, 3D music/photo/video/document cards and nearby device cards. Preserve all existing pairing, scanning, playback, media selection and file transfer logic. Build via private-source controller. No ads.
+
+
+Sharyvo media screen Kotlin structure repair
+Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
+Source branch: sharyvo-premium-3d-visual-upgrade
+Source commit: a1ce66503147fc1ae1697e9df410fd6d315a0d94
+Scope: restore the known-good media screen control-flow structure while retaining the new glossy category header. Build and verify Sharyvo only. Keep source private; no ads.

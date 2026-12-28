@@ -99,7 +99,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$GITHUB_WORKSPACE/output"
-          godot --headless --path . --export-debug "Android" "$GITHUB_WORKSPACE/output/OUTBREAK-1-debug.apk" 2>&1 | tee "$RUNNER_TEMP/outbreak-export.log"
+          godot --headless --verbose --path . --export-debug "Android" "$GITHUB_WORKSPACE/output/OUTBREAK-1-debug.apk" 2>&1 | tee "$RUNNER_TEMP/outbreak-export.log"
           if grep -E "SCRIPT ERROR:|Parse Error:|Failed to load script" "$RUNNER_TEMP/outbreak-export.log"; then
             echo "::error::OUTBREAK 1 export contains script errors."
             exit 1

@@ -1,1 +1,1 @@
-Rebuild Gravity Shift 3D with the new launcher icon configured.
+Splash + 3D main menu + perspective 3D campaign upgrade: 1bb73bcd3e3322a67edde5b5f9e8a2dff32f7b4f

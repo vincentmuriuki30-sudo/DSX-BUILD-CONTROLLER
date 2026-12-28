@@ -1,1 +1,1 @@
-Rebuild after portrait camera KEEP_WIDTH framing and Godot splash removal.
+Rebuild after portrait framing correction, expanded HUD and recognisable interactive 3D objects. Source commit: 8e31daa0fdf1eef90790da7c68bc0e56c58b4d1b.

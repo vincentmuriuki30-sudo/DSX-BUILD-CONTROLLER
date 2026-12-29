@@ -1,6 +1,6 @@
-Sharyvo final navigation, full-screen help, flat menu/history/notification destinations, selection controls and sequential notification permission handling.
+Sharyvo language download lifecycle and low-end startup performance pass.
 Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
 Source branch: sharyvo-premium-3d-visual-upgrade
-Source commit: b9ca6a239dc6f188944c179ad76ef77a0f2da361
+Source commit: 165d984a26dbe084cc92eceb4f31de4e0ff21a5e
 Build project: sharyvo
 Use DSX Private Source Android Builder. Keep source private. Build and validate Android APK only.

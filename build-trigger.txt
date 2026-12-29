@@ -1,7 +1,6 @@
-Rent Manager corrections and feature-completion rebuild.
+Sharyvo correction rebuild: remove duplicate headings from Settings/Profile and all secondary settings pages; restore Connect page with original Send/Receive tabs at top and remove duplicate Send/Receive buttons; preserve one-time Help guidance with Got it acknowledgement; keep notification permission denial switches off.
 Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
-Source branch: main
-Source project: apps/rent-manager
-Build project: rent-manager
-Include the branded launcher icon, splash screen, system-bar fix, contact picker, outstanding-balance details, notification permission-state fix, owner password and recovery flow, security settings and monthly report navigation.
-Build and validate the debug APK through DSX Private Source Android Builder. Keep source private.
+Source branch: sharyvo-premium-3d-visual-upgrade
+Source commit: cff10cb5755c31f89ed60211c2c4dc7e0053d050
+Build project: sharyvo
+Use DSX Private Source Android Builder. Keep source private. Build and validate Android APK only.

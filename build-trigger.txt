@@ -1,6 +1,6 @@
-Sharyvo searchable language selector addition.
+Sharyvo searchable language selector build (compile fix).
 Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
 Source branch: sharyvo-premium-3d-visual-upgrade
-Source commit: f0b20eb01b010bff93205dac5ce958aa554f4c87
+Source commit: f03e021864be5c46c2b27af8429aa3841a7f2a39
 Build project: sharyvo
 Use DSX Private Source Android Builder. Keep source private. Build and validate Android APK only.

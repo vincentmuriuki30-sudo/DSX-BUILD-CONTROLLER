@@ -1,7 +1,7 @@
-Rent Manager final tenant start-date and net-report rebuild.
+Rent Manager scheduled phone notifications integration build.
 Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
 Source branch: main
 Source project: apps/rent-manager
 Build project: rent-manager
-Include all Rent Manager additions: actual payment date/time, selectable tenant joined date, date-based monthly income calendar, due-date reminder settings, property expenses, net monthly rent after expenses, JSON backup/restore, branded launcher and splash, contact picker, password recovery and balance details.
+Build includes daily on-device 9:00 AM rent reminders; Android 13+ notification permission prompt; due-soon, due-today and overdue notifications; outstanding house count and balance summary; reminder enable/disable; automatic rescheduling after reboot and app update; existing app icon, splash and all existing features.
 Build through DSX Private Source Android Builder. Keep source private. Build and validate APK only.

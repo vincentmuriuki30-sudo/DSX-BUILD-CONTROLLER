@@ -1,6 +1,6 @@
-Sharyvo Share/Connect navigation, flat full-screen menu pages, selected-items UI, app/media selection polish, and sequential Android notification permission handling.
+Sharyvo final navigation, full-screen help, flat menu/history/notification destinations, selection controls and sequential notification permission handling.
 Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
 Source branch: sharyvo-premium-3d-visual-upgrade
-Source commit: 78d4f40e4d2327fbdec706dc0c70a5d70aaaa40a
+Source commit: b9ca6a239dc6f188944c179ad76ef77a0f2da361
 Build project: sharyvo
 Use DSX Private Source Android Builder. Keep source private. Build and validate Android APK only.

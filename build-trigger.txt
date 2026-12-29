@@ -1,6 +1,6 @@
-Sharyvo UI and dark-theme correction rebuild.
+Sharyvo final UI and Help menu correction rebuild.
 Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
 Source branch: sharyvo-premium-3d-visual-upgrade
-Source commit: 1938bae8fe483126a98482e3548cfde64c4269b1
+Source commit: 7645a3f30d25e5980b2b596fbef1cc1c2a4af1c5
 Build project: sharyvo
 Use DSX Private Source Android Builder. Keep source private. Build and validate Android APK only.

@@ -5,3 +5,5 @@ Build Open Road Driving Simulator from latest private DSX-DEV-STUDIO main. [open
 1798482594329 cockpit-update
 
 Baked ridged hydraulic heightmap terrain - 1,000,000 droplets - 1798545506518
+
+Android export ETC2 ASTC texture compression setting fixed - 1798545645515

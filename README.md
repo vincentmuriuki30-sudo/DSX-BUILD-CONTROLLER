@@ -27,6 +27,7 @@ Available project choices:
 - `image-mender`
 - `stickman-redcrest`
 - `THE HIDDEN KEY: 3D ESCAPE` (`games/Gravity-Shift-3D` in the private source repository)
+- `rent-manager` (`apps/rent-manager` in the private source repository)
 
 ImageMender's controller build produces a **debug validation APK** from the central private source.
 A separate ImageMender validation workflow also compiles the production release variant without

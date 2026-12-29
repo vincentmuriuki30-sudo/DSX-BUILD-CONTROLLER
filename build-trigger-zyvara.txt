@@ -1,2 +1,1 @@
-Zyvara Launcher first debug validation build. Source: DSX-DEV-STUDIO/apps/zyvara-launcher
-Trigger revision: b4550fccf28e8d0c7a9ea21fb1ec8dd8b0441334
+Zyvara Launcher build trigger after workflow syntax correction.

@@ -1,6 +1,6 @@
-Sharyvo correction rebuild: remove duplicate headings from Settings/Profile and all secondary settings pages; restore Connect page with original Send/Receive tabs at top and remove duplicate Send/Receive buttons; preserve one-time Help guidance with Got it acknowledgement; keep notification permission denial switches off.
+Sharyvo searchable language selector addition.
 Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
 Source branch: sharyvo-premium-3d-visual-upgrade
-Source commit: cff10cb5755c31f89ed60211c2c4dc7e0053d050
+Source commit: f0b20eb01b010bff93205dac5ce958aa554f4c87
 Build project: sharyvo
 Use DSX Private Source Android Builder. Keep source private. Build and validate Android APK only.

@@ -1,6 +1,7 @@
-Sharyvo final language support build with explicit English selection.
+Rent Manager final tenant start-date and net-report rebuild.
 Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
-Source branch: sharyvo-premium-3d-visual-upgrade
-Source commit: 91dcdc9d4e970763b7f8e5614b4ce60d1ee59b75
-Build project: sharyvo
-Use DSX Private Source Android Builder. Keep source private. Build and validate Android APK only.
+Source branch: main
+Source project: apps/rent-manager
+Build project: rent-manager
+Include all Rent Manager additions: actual payment date/time, selectable tenant joined date, date-based monthly income calendar, due-date reminder settings, property expenses, net monthly rent after expenses, JSON backup/restore, branded launcher and splash, contact picker, password recovery and balance details.
+Build through DSX Private Source Android Builder. Keep source private. Build and validate APK only.

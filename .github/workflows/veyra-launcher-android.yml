@@ -1,9 +1,9 @@
-name: Veyra Launcher Android Builder
+name: Zyvara Launcher Android Builder
 
 on:
   push:
     paths:
-      - "build-trigger-veyra.txt"
+      - "build-trigger-zyvara.txt"
   workflow_dispatch:
     inputs:
       source_ref:
@@ -16,12 +16,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: veyra-launcher-android
+  group: zyvara-launcher-android
   cancel-in-progress: false
 
 jobs:
   build:
-    name: Build Veyra Launcher debug APK
+    name: Build Zyvara Launcher debug APK
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
@@ -62,8 +62,8 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Build Veyra Launcher
-        working-directory: private-source/apps/veyra-launcher
+      - name: Build Zyvara Launcher
+        working-directory: private-source/apps/zyvara-launcher
         shell: bash
         run: |
           set -euo pipefail
@@ -71,10 +71,10 @@ jobs:
           apk="app/build/outputs/apk/debug/app-debug.apk"
           test -s "$apk"
           mkdir -p "$GITHUB_WORKSPACE/output"
-          cp "$apk" "$GITHUB_WORKSPACE/output/Veyra-Launcher-debug.apk"
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$GITHUB_WORKSPACE/output/Veyra-Launcher-debug.apk"
-          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$GITHUB_WORKSPACE/output/Veyra-Launcher-debug.apk" | grep -F "package: name='com.dsxdevelopers.veyra.launcher'"
-          sha256sum "$GITHUB_WORKSPACE/output/Veyra-Launcher-debug.apk" > "$GITHUB_WORKSPACE/output/Veyra-Launcher-debug.apk.sha256"
+          cp "$apk" "$GITHUB_WORKSPACE/output/Zyvara-Launcher-debug.apk"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$GITHUB_WORKSPACE/output/Zyvara-Launcher-debug.apk"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$GITHUB_WORKSPACE/output/Zyvara-Launcher-debug.apk" | grep -F "package: name='com.dsxdevelopers.zyvara.launcher'"
+          sha256sum "$GITHUB_WORKSPACE/output/Zyvara-Launcher-debug.apk" > "$GITHUB_WORKSPACE/output/Zyvara-Launcher-debug.apk.sha256"
 
       - name: Remove private source before artifact upload
         if: always()
@@ -85,7 +85,7 @@ jobs:
         if: success()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: Veyra-Launcher-debug-APK
+          name: Zyvara-Launcher-debug-APK
           path: output/*
           if-no-files-found: error
           retention-days: 30

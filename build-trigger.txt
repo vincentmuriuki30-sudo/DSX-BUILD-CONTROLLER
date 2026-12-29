@@ -1,6 +1,6 @@
-Sharyvo complete live on-device language translation rebuild after Compose scope fixes.
+Sharyvo complete live on-device translation rebuild with user content preservation and retryable language downloads.
 Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
 Source branch: sharyvo-premium-3d-visual-upgrade
-Source commit: 20af9323d4d4a9c1d9251dca9ac42d6835cb80e5
+Source commit: 7e8ce200e9235446c1ccd33cce863ef8306c223a
 Build project: sharyvo
 Use DSX Private Source Android Builder. Keep source private. Build and validate Android APK only.

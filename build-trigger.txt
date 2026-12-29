@@ -1,6 +1,7 @@
-Sharyvo final UI and Help menu correction rebuild.
+Rent Manager corrections and feature-completion rebuild.
 Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
-Source branch: sharyvo-premium-3d-visual-upgrade
-Source commit: 7645a3f30d25e5980b2b596fbef1cc1c2a4af1c5
-Build project: sharyvo
-Use DSX Private Source Android Builder. Keep source private. Build and validate Android APK only.
+Source branch: main
+Source project: apps/rent-manager
+Build project: rent-manager
+Include the branded launcher icon, splash screen, system-bar fix, contact picker, outstanding-balance details, notification permission-state fix, owner password and recovery flow, security settings and monthly report navigation.
+Build and validate the debug APK through DSX Private Source Android Builder. Keep source private.

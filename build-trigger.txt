@@ -1,7 +1,6 @@
-Rent Manager scheduled phone notifications integration build.
+Sharyvo navigation, full-screen help, flat menu pages, selection UI and notification permission fixes.
 Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
-Source branch: main
-Source project: apps/rent-manager
-Build project: rent-manager
-Build includes daily on-device 9:00 AM rent reminders; Android 13+ notification permission prompt; due-soon, due-today and overdue notifications; outstanding house count and balance summary; reminder enable/disable; automatic rescheduling after reboot and app update; existing app icon, splash and all existing features.
-Build through DSX Private Source Android Builder. Keep source private. Build and validate APK only.
+Source branch: sharyvo-premium-3d-visual-upgrade
+Source commit: 7c8f5d43cb7d719891a052858c13141da555d806
+Build project: sharyvo
+Use DSX Private Source Android Builder. Keep source private. Build and validate Android APK only.

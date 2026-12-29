@@ -1,7 +1,6 @@
-Rent Manager calendar, payment timestamp, expenses and backup rebuild.
+Sharyvo final language support build with explicit English selection.
 Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
-Source branch: main
-Source project: apps/rent-manager
-Build project: rent-manager
-Changes: preserve actual payment date and time; tenant/house joined date; monthly rent calendar showing income dates; rent due-day and reminder preferences; property expense records; JSON backup and restore; existing branded icon and splash; existing password/security, contact picker and balance details.
-Build through DSX Private Source Android Builder. Keep source private. Build and validate APK only.
+Source branch: sharyvo-premium-3d-visual-upgrade
+Source commit: 91dcdc9d4e970763b7f8e5614b4ce60d1ee59b75
+Build project: sharyvo
+Use DSX Private Source Android Builder. Keep source private. Build and validate Android APK only.

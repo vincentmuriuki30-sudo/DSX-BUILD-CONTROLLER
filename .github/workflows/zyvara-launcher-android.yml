@@ -63,7 +63,7 @@ jobs:
           gradle-version: '8.9'
 
       - name: Build DESHOZIA Launcher
-        working-directory: private-source/apps/deshozia-launcher
+        working-directory: private-source/apps/zyvara-launcher
         shell: bash
         run: |
           set -euo pipefail

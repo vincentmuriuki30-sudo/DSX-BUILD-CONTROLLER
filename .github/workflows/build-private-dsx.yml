@@ -25,6 +25,7 @@ on:
           - image-mender
           - collapse-command
           - gravity-shift-3d
+          - rent-manager
   schedule:
     - cron: "*/10 * * * *"
 
@@ -33,12 +34,12 @@ permissions:
   actions: read
 
 concurrency:
-  group: dsx-build-${{ github.workflow }}-${{ github.ref }}-${{ inputs.project || (github.event_name == 'push' && contains(github.event.head_commit.message, '[redcrest-build]') && 'stickman-redcrest') || (github.event_name == 'push' && 'sharyvo') || 'stickman-redcrest' }}
+  group: dsx-build-${{ github.workflow }}-${{ github.ref }}-${{ inputs.project || (github.event_name == 'push' && contains(github.event.head_commit.message, '[rent-manager-build]') && 'rent-manager') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[redcrest-build]') && 'stickman-redcrest') || (github.event_name == 'push' && 'sharyvo') || 'stickman-redcrest' }}
   cancel-in-progress: false
 
 jobs:
   build:
-    name: Build ${{ inputs.project || (github.event_name == 'push' && contains(github.event.head_commit.message, '[redcrest-build]') && 'stickman-redcrest') || (github.event_name == 'push' && 'sharyvo') || 'stickman-redcrest' }}
+    name: Build ${{ inputs.project || (github.event_name == 'push' && contains(github.event.head_commit.message, '[rent-manager-build]') && 'rent-manager') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[redcrest-build]') && 'stickman-redcrest') || (github.event_name == 'push' && 'sharyvo') || 'stickman-redcrest' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -76,20 +77,20 @@ jobs:
           key: dsx-redcrest-source-${{ steps.source_meta.outputs.sha }}
 
       - name: Set up Java 17
-        if: inputs.project == 'sharyvo' || (github.event_name == 'push' && !contains(github.event.head_commit.message, '[redcrest-build]')) || (inputs.project == 'stickman-redcrest' || inputs.project == 'collapse-command') || inputs.project == 'image-mender' || github.event_name == 'schedule' || github.event_name == 'push'
+        if: inputs.project == 'sharyvo' || (github.event_name == 'push' && !contains(github.event.head_commit.message, '[redcrest-build]')) || (inputs.project == 'stickman-redcrest' || inputs.project == 'collapse-command') || inputs.project == 'image-mender' || inputs.project == 'rent-manager' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[rent-manager-build]')) || github.event_name == 'schedule' || github.event_name == 'push'
         uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165
         with:
           distribution: temurin
           java-version: '17'
 
       - name: Set up Gradle 8.9
-        if: inputs.project == 'sharyvo' || inputs.project == 'image-mender' || (github.event_name == 'push' && !contains(github.event.head_commit.message, '[redcrest-build]'))
+        if: inputs.project == 'sharyvo' || inputs.project == 'image-mender' || inputs.project == 'rent-manager' || (github.event_name == 'push' && !contains(github.event.head_commit.message, '[redcrest-build]'))
         uses: gradle/actions/setup-gradle@48b5f213c81028ace310571dc5ec0fbbca0b2947
         with:
           gradle-version: '8.9'
 
       - name: Build Sharyvo debug APK
-        if: inputs.project == 'sharyvo' || (github.event_name == 'push' && !contains(github.event.head_commit.message, '[redcrest-build]'))
+        if: inputs.project == 'sharyvo' || (github.event_name == 'push' && !contains(github.event.head_commit.message, '[redcrest-build]') && !contains(github.event.head_commit.message, '[rent-manager-build]'))
         working-directory: private-source/apps/nearby-share
         run: |
           set -euo pipefail
@@ -98,6 +99,34 @@ jobs:
           mkdir -p "$GITHUB_WORKSPACE/output"
           cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/output/Sharyvo-debug.apk"
 
+
+      - name: Set up Android SDK for Rent Manager
+        if: inputs.project == 'rent-manager' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[rent-manager-build]'))
+        uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407
+        with:
+          packages: platform-tools
+
+      - name: Install Android 35 build packages for Rent Manager
+        if: inputs.project == 'rent-manager' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[rent-manager-build]'))
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Build Rent Manager debug APK
+        if: inputs.project == 'rent-manager' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[rent-manager-build]'))
+        working-directory: private-source/apps/rent-manager
+        shell: bash
+        run: |
+          set -euo pipefail
+          gradle --no-daemon assembleDebug
+          apk="app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$apk"
+          mkdir -p "$GITHUB_WORKSPACE/output"
+          cp "$apk" "$GITHUB_WORKSPACE/output/Rent-Manager-debug.apk"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$GITHUB_WORKSPACE/output/Rent-Manager-debug.apk"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$GITHUB_WORKSPACE/output/Rent-Manager-debug.apk" | grep -F "package: name='com.dsxdevelopers.rentmanager'"
+          sha256sum "$GITHUB_WORKSPACE/output/Rent-Manager-debug.apk" > "$GITHUB_WORKSPACE/output/Rent-Manager-debug.apk.sha256"
 
       - name: Set up Android SDK for ImageMender
         if: inputs.project == 'image-mender'
@@ -378,7 +407,7 @@ jobs:
         if: success() && (github.event_name != 'schedule' || steps.source_cache.outputs.cache-hit != 'true')
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: DSX-${{ inputs.project || (github.event_name == 'push' && contains(github.event.head_commit.message, '[redcrest-build]') && 'stickman-redcrest') || (github.event_name == 'push' && 'sharyvo') || 'stickman-redcrest' }}-debug-validation-APK
+          name: DSX-${{ inputs.project || (github.event_name == 'push' && contains(github.event.head_commit.message, '[rent-manager-build]') && 'rent-manager') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[redcrest-build]') && 'stickman-redcrest') || (github.event_name == 'push' && 'sharyvo') || 'stickman-redcrest' }}-debug-validation-APK
           path: output/*.apk
           if-no-files-found: error
           retention-days: 90

@@ -65,10 +65,6 @@ jobs:
           echo "APK_BYTES=$(stat -c%s "$APK")" >> "$GITHUB_STEP_SUMMARY"
           sha256sum "$APK" | tee -a "$GITHUB_STEP_SUMMARY"
 
-      - name: Remove checked-out private source
-        if: always()
-        run: rm -rf private-source
-
       - name: Upload DESHOZIA APK
         uses: actions/upload-artifact@v4
         with:
@@ -76,3 +72,7 @@ jobs:
           path: private-source/apps/zyvara-launcher/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
+
+      - name: Remove checked-out private source
+        if: always()
+        run: rm -rf private-source

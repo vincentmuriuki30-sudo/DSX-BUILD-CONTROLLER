@@ -1,0 +1,80 @@
+name: DESHOZIA Launcher Full Build Validation
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/deshozia-launcher-builder.yml"
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: deshozia-launcher-android
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build DESHOZIA Launcher debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:\n      ANDROID_HOME: /usr/local/lib/android/sdk\n      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk\n    steps:
+      - name: Checkout public build controller
+        uses: actions/checkout@v4
+
+      - name: Checkout private DESHOZIA source
+        uses: actions/checkout@v4
+        with:
+          repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
+          ref: main
+          token: ${{ secrets.DSX_SOURCE_READ_TOKEN }}
+          path: private-source
+          sparse-checkout: |
+            apps/zyvara-launcher
+          sparse-checkout-cone-mode: true
+          persist-credentials: false
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Android SDK packages
+        env:
+          ANDROID_HOME: /usr/local/lib/android/sdk
+          ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+        run: |
+          yes | sdkmanager --licenses >/dev/null
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Build DESHOZIA debug APK
+        working-directory: private-source/apps/zyvara-launcher
+        run: gradle --no-daemon --stacktrace assembleDebug
+
+      - name: Verify APK output
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="private-source/apps/zyvara-launcher/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          echo "APK_BYTES=$(stat -c%s "$APK")" >> "$GITHUB_STEP_SUMMARY"
+          sha256sum "$APK" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload DESHOZIA APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: DESHOZIA-Launcher-debug-APK
+          path: private-source/apps/zyvara-launcher/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Remove checked-out private source
+        if: always()
+        run: rm -rf private-source

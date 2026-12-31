@@ -1,4 +1,5 @@
 name: DESHOZIA Launcher Full Build Validation
+# YAML newline repair
 
 on:
   workflow_dispatch:
@@ -19,7 +20,10 @@ jobs:
     name: Build DESHOZIA Launcher debug APK
     runs-on: ubuntu-latest
     timeout-minutes: 35
-    env:\n      ANDROID_HOME: /usr/local/lib/android/sdk\n      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk\n    steps:
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+    steps:
       - name: Checkout public build controller
         uses: actions/checkout@v4
 

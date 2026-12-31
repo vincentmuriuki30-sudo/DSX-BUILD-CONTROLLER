@@ -436,7 +436,7 @@ jobs:
         if: success() && (github.event_name != 'schedule' || steps.source_cache.outputs.cache-hit != 'true')
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: DSX-${{ inputs.project || (github.event_name == 'push' && contains(github.event.head_commit.message, '[rent-manager-build]') && 'rent-manager') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[redcrest-build]') && 'stickman-redcrest') || (github.event_name == 'push' && 'sharyvo') || 'stickman-redcrest' }}-debug-validation-APK
+          name: DSX-${{ inputs.project || (github.event_name == 'push' && contains(github.event.head_commit.message, '[audelune-build]') && 'audelune') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[rent-manager-build]') && 'rent-manager') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[redcrest-build]') && 'stickman-redcrest') || (github.event_name == 'push' && 'sharyvo') || 'stickman-redcrest' }}-debug-validation-APK
           path: output/*.apk
           if-no-files-found: error
           retention-days: 90

@@ -61,3 +61,5 @@ package ID, minimum SDK, and absence of Google Mobile Ads initialization before 
 The dedicated **DSX Lumina Android Builder** workflow checks out only `apps/dsx-lumina` from the private `DSX-DEV-STUDIO` repository using `DSX_SOURCE_READ_TOKEN`, builds a debug APK on a GitHub-hosted runner, verifies the APK exists, and uploads it as a build artifact. The source remains private and is not included in the artifact.
 
 <!-- DSX Lumina build workflow registered -->
+
+DSX Lumina source update: camera mode strip, capture timer, aspect-ratio switching, composition grid, volume-key shutter, and settings menu updated.

@@ -12,3 +12,5 @@ Major visual update: redesigned main menu, level select, pause screen, settings,
 Smoke test correction: set active gameplay state before validating pause/resume.
 
 Fix GDScript Color type inference in world selection and world background.
+
+Version bump: Android 1.1.0 (versionCode 2), with APK metadata validation.

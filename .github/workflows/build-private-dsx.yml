@@ -119,7 +119,7 @@ jobs:
           sha256sum "$GITHUB_WORKSPACE/output/Audelune-Music-Player-debug.apk" > "$GITHUB_WORKSPACE/output/Audelune-Music-Player-debug.apk.sha256"
 
       - name: Build Sharyvo debug APK
-        if: inputs.project == 'sharyvo' || (github.event_name == 'push' && !contains(github.event.head_commit.message, '[redcrest-build]') && !contains(github.event.head_commit.message, '[rent-manager-build]'))
+        if: inputs.project == 'sharyvo' || (github.event_name == 'push' && !contains(github.event.head_commit.message, '[redcrest-build]') && !contains(github.event.head_commit.message, '[rent-manager-build]') && !contains(github.event.head_commit.message, '[audelune-build]'))
         working-directory: private-source/apps/nearby-share
         run: |
           set -euo pipefail

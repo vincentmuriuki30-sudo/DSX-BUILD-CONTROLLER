@@ -1,0 +1,4 @@
+Gravity Rush Android build request
+Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
+Source path: games/Gravity-Rush
+Package: com.dsxdevelopers.gravityrush

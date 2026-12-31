@@ -1,6 +1,6 @@
-Rent Manager complete workflow redesign validation
+Rent Manager full redesign, no popup forms, contact workflow, themes and system locale
 Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
 Source branch: main
-Source commit: 16790de0af47251487038ac1a227e7d61e0fdb91
+Source commit: 03c78df6a22fa1deb4df601419e28fa7f815e3ed
 Build project: rent-manager
 Use DSX Private Source Android Builder. Build and validate Rent Manager APK only.

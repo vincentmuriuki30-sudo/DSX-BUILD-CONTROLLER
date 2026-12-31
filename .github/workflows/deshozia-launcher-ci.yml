@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - ".github/workflows/deshozia-launcher-builder.yml"
+      - ".github/workflows/deshozia-launcher-ci.yml"
 
 permissions:
   contents: read

@@ -2,3 +2,4 @@ Build PocketPilot Android debug APK from latest private DSX-DEV-STUDIO main.
 Source project: apps/pocketpilot
 Package: com.dsx.pocketpilot
 Includes branded adaptive launcher icon, Android splash screen, and preserved system bars.
+Retry after fixing Kotlin string and adding launcher/splash resources.

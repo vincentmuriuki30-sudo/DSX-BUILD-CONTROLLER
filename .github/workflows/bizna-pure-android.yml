@@ -115,3 +115,5 @@ jobs:
 # Bizna Pure compile retry after entity list syntax correction
 
 # Bizna Pure full transactional data layer validation after completing DAO workflows
+
+# Bizna Pure audit entity argument mapping and checkout return-value fix

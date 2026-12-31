@@ -131,3 +131,5 @@ jobs:
 # Verify reports, encrypted backup/restore and refreshed launcher artwork
 
 # Validate receipt history, stock audit and cash-linked payment integrity
+
+# Validate item-level returns, scheduled reminders, reports and encrypted backup

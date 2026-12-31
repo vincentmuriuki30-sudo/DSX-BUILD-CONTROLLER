@@ -4,3 +4,5 @@ Source path: games/Gravity-Rush
 Package: com.dsxdevelopers.gravityrush
 
 Gameplay validation update: 20-level smoke test and new pendulum/moving-bar mechanics.
+
+Fix: bind animated obstacle tweens to their physics nodes and enforce clean smoke-test logs.

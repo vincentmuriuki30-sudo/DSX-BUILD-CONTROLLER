@@ -5,4 +5,3 @@ Build project: audelune
 Use DSX Private Source Android Builder.
 Build and validate Audelune debug APK only.
 Verify package com.dsx.audelune and upload APK artifact.
-[audelune-build]

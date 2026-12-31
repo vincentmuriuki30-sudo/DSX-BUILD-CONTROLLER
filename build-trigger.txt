@@ -1,4 +1,4 @@
-Audelune 2.0 complete player rebuild
+Audelune 2.0 compile fixes rebuild
 Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
 Source branch: main
 Build project: audelune

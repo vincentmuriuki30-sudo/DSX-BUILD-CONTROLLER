@@ -1,0 +1,3 @@
+Build PocketPilot Android debug APK from private DSX-DEV-STUDIO main.
+Source project: apps/pocketpilot
+Package: com.dsx.pocketpilot

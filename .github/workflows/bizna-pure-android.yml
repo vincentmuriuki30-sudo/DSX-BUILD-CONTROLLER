@@ -121,3 +121,5 @@ jobs:
 # Bizna Pure operational modules, supplier ledger and cash reconciliation validation
 
 # Fix coroutine flow collection in cash reconciliation
+
+# Bizna Pure customer collection, purchase receiving and supplier payment UI validation

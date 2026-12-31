@@ -1,5 +1,5 @@
 name: DSX Private Source Android Builder
-# Redcrest campaign integration build trigger
+# Rent Manager refresh build trigger [rent-manager-build]
 # Validate Redcrest combat telegraphs, parries and boss phase
 
 on:

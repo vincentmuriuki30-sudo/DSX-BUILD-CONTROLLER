@@ -2,3 +2,5 @@ Build AirCommand Android debug APK from latest private DSX-DEV-STUDIO main.
 Source project: apps/aircommand
 Package: com.dsxdevelopers.aircommand
 Build includes CameraX pose gestures, motion/proximity foreground service, and branded icon.
+
+Retry after manifest XML correction: 2026-12-31T18:18:07.682Z

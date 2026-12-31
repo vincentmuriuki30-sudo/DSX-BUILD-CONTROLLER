@@ -19,7 +19,7 @@ jobs:
     name: Build DESHOZIA Launcher debug APK
     runs-on: ubuntu-latest
     timeout-minutes: 35
-    steps:
+    env:\n      ANDROID_HOME: /usr/local/lib/android/sdk\n      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk\n    steps:
       - name: Checkout public build controller
         uses: actions/checkout@v4
 

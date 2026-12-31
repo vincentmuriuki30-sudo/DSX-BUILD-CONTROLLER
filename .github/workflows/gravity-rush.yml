@@ -129,6 +129,7 @@ jobs:
           unzip -t "$GITHUB_WORKSPACE/output/Gravity-Rush-debug.apk" >/dev/null
           apksigner verify "$GITHUB_WORKSPACE/output/Gravity-Rush-debug.apk"
           aapt dump badging "$GITHUB_WORKSPACE/output/Gravity-Rush-debug.apk" | grep -F "package: name='com.dsxdevelopers.gravityrush'"
+          aapt dump badging "$GITHUB_WORKSPACE/output/Gravity-Rush-debug.apk" | grep -F "versionCode='3'"
           aapt dump badging "$GITHUB_WORKSPACE/output/Gravity-Rush-debug.apk" | grep -F "versionName='1.2.0'"
           sha256sum "$GITHUB_WORKSPACE/output/Gravity-Rush-debug.apk" > "$GITHUB_WORKSPACE/output/Gravity-Rush-debug.apk.sha256"
 

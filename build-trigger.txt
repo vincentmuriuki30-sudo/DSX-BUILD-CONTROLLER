@@ -1,6 +1,8 @@
-Rent Manager final compile fixes after complete premium redesign and contact flow
+Audelune startup reliability rebuild
 Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
 Source branch: main
-Source commit: 3064648be31d098c75d1daf825b811dadecbaf8c
-Build project: rent-manager
-Use DSX Private Source Android Builder. Build and validate Rent Manager APK only.
+Build project: audelune
+Use DSX Private Source Android Builder.
+Build and validate Audelune debug APK only.
+Verify package com.dsx.audelune and upload APK artifact.
+[audelune-build]

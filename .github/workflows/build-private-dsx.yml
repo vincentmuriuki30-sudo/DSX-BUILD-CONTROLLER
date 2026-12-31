@@ -499,3 +499,5 @@ jobs:
 # Redcrest cover type inference fix validation 2026-12-24
 # Redcrest cover-position and peek visibility validation 2026-12-24
 # Rent Manager offline ledger and owner-confirmed M-PESA notification matching build.
+
+# Bizna Pure offline-first Room database foundation validation [bizna-pure-build]

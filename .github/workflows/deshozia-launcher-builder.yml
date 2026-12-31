@@ -1,6 +1,6 @@
 name: DESHOZIA Launcher Android Builder
 # YAML newline repair
-# Rebuild trigger: premium theme previews, coordinated presets, and photo wallpaper integration
+# Rebuild trigger: include final Compose opt-in fix for new theme layouts
 
 on:
   workflow_dispatch:

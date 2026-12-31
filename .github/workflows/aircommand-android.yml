@@ -1,0 +1,114 @@
+name: AirCommand Private Android Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_ref:
+        description: Private DSX-DEV-STUDIO branch or commit
+        required: false
+        default: main
+        type: string
+  push:
+    paths:
+      - "build-trigger-aircommand.txt"
+      - ".github/workflows/aircommand-android.yml"
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: aircommand-private-android-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build and validate AirCommand APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Check out public build controller
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+
+      - name: Check out private AirCommand source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
+          ref: ${{ inputs.source_ref || 'main' }}
+          token: ${{ secrets.DSX_SOURCE_READ_TOKEN }}
+          path: private-source
+          persist-credentials: false
+          clean: true
+
+      - name: Set up Java 17
+        uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@48b5f213c81028ace310571dc5ec0fbbca0b2947
+        with:
+          gradle-version: '8.9'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407
+        with:
+          packages: platform-tools
+
+      - name: Install Android 35 build packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Verify private source project
+        working-directory: private-source/apps/aircommand
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f settings.gradle.kts
+          test -f build.gradle.kts
+          test -f app/build.gradle.kts
+          test -f app/src/main/AndroidManifest.xml
+          test -f app/src/main/java/com/dsxdevelopers/aircommand/MainActivity.kt
+          test -f app/src/main/java/com/dsxdevelopers/aircommand/GestureSensorService.kt
+
+      - name: Build AirCommand debug APK
+        working-directory: private-source/apps/aircommand
+        shell: bash
+        run: |
+          set -euo pipefail
+          gradle --no-daemon assembleDebug
+          apk="app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$apk"
+          mkdir -p "$GITHUB_WORKSPACE/output"
+          cp "$apk" "$GITHUB_WORKSPACE/output/AirCommand-debug.apk"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$GITHUB_WORKSPACE/output/AirCommand-debug.apk"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$GITHUB_WORKSPACE/output/AirCommand-debug.apk" | grep -F "package: name='com.dsxdevelopers.aircommand'"
+          sha256sum "$GITHUB_WORKSPACE/output/AirCommand-debug.apk" > "$GITHUB_WORKSPACE/output/AirCommand-debug.apk.sha256"
+
+      - name: Remove private source before artifact upload
+        if: always()
+        shell: bash
+        run: rm -rf private-source
+
+      - name: Upload verified APK
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: AirCommand-debug-APK
+          path: output/AirCommand-debug.apk
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Upload APK checksum
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: AirCommand-debug-checksum
+          path: output/AirCommand-debug.apk.sha256
+          if-no-files-found: error
+          retention-days: 90

@@ -127,3 +127,5 @@ jobs:
 # Fix purchase line draft key in receiving workflow
 
 # Validate PDF/CSV reports and encrypted local backup/restore integration
+
+# Verify reports, encrypted backup/restore and refreshed launcher artwork

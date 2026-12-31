@@ -1,6 +1,6 @@
-Rent Manager manual-only payment cleanup and redesign validation
+Rent Manager complete workflow redesign validation
 Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
 Source branch: main
-Source commit: 7fbe216870818e9fefc0702b69a27af30f2cbe6f
+Source commit: 16790de0af47251487038ac1a227e7d61e0fdb91
 Build project: rent-manager
 Use DSX Private Source Android Builder. Build and validate Rent Manager APK only.

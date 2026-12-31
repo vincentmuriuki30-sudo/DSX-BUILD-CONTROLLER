@@ -1,6 +1,6 @@
 name: DESHOZIA Launcher Android Builder
 # YAML newline repair
-# Rebuild trigger: source validation pass 2
+# Rebuild trigger: compile fixes verified in private source main
 
 on:
   workflow_dispatch:

@@ -114,7 +114,7 @@ jobs:
             exit 1
           fi
           godot --headless --path . --script tests/smoke_test.gd 2>&1 | tee "$RUNNER_TEMP/gravity-rush-smoke.log"
-          if grep -E "SCRIPT ERROR:|Parse Error:|Failed to load script|GRAVITY_RUSH_SMOKE_FAILED" "$RUNNER_TEMP/gravity-rush-smoke.log"; then
+          if grep -E "SCRIPT ERROR:|Parse Error:|Failed to load script|GRAVITY_RUSH_SMOKE_FAILED|ERROR:" "$RUNNER_TEMP/gravity-rush-smoke.log"; then
             echo "::error::Gravity Rush gameplay smoke test failed."
             exit 1
           fi

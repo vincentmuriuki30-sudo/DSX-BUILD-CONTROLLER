@@ -139,3 +139,5 @@ jobs:
 # Rebuild after sequential branded receipt numbering source
 
 # Rebuild against latest DSX-DEV-STUDIO main after multi-item POS changes
+
+# Retry after removing duplicate ReminderScheduler declaration in private source

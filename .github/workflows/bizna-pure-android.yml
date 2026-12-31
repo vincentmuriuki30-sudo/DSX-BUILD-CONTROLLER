@@ -136,4 +136,6 @@ jobs:
 
 # Validate cash-aware expenses and supplier purchase payments with schema migration v4
 
-# Rebuild after sequential branded receipt numbering update
+# Rebuild after sequential branded receipt numbering source
+
+# Rebuild against latest DSX-DEV-STUDIO main after multi-item POS changes

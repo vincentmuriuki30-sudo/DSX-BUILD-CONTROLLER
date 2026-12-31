@@ -1,6 +1,5 @@
-Audelune startup ANR follow-up validation build
+Rent Manager premium redesign and payment-integration removal
 Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
 Source branch: main
-Source commit: 29fa16ab24ce7e9f4de906fe663a4eb585e5f629
-Build project: audelune
-Use DSX Private Source Android Builder. Build and validate Audelune APK only.
+Build project: rent-manager
+Use DSX Private Source Android Builder. Build and validate Rent Manager APK only.

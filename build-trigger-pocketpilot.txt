@@ -3,3 +3,4 @@ Source project: apps/pocketpilot
 Package: com.dsx.pocketpilot
 Includes branded adaptive launcher icon, Android splash screen, and preserved system bars.
 Retry after fixing Kotlin string and adding launcher/splash resources.
+Controller retry 2026-12-31: retrigger after zero-job cancellation; source main.

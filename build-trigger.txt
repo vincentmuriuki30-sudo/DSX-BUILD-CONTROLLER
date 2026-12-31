@@ -1,7 +1,6 @@
-Sharyvo full feature update: received-file splash artwork and category summary, Fresh Green receiving animation, separate Connect and Help navigation, functional video Next, music Next/Previous, mini-player controls, Shuffle, Repeat All/One, and automatic next-track playback.
+Rent Manager password-removal validation build
 Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
-Source branch: sharyvo-premium-3d-visual-upgrade
-Source commit: 146e4317366508065e66ea7400ed953f9bb94b35
-Build project: sharyvo
-Use DSX Private Source Android Builder. Keep source private. Build and validate Android APK only.
-rent-manager-password-removal-1798720004750
+Source branch: main
+Source commit: e59eb2ddceb3dd98b1264190126567279ff3777e
+Build project: rent-manager
+Use DSX Private Source Android Builder. Build and validate Rent Manager APK only.

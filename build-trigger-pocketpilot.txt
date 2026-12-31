@@ -1,3 +1,4 @@
-Build PocketPilot Android debug APK from private DSX-DEV-STUDIO main.
+Build PocketPilot Android debug APK from latest private DSX-DEV-STUDIO main.
 Source project: apps/pocketpilot
 Package: com.dsx.pocketpilot
+Includes branded adaptive launcher icon, Android splash screen, and preserved system bars.

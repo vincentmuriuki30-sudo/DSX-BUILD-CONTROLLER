@@ -133,3 +133,5 @@ jobs:
 # Validate receipt history, stock audit and cash-linked payment integrity
 
 # Validate item-level returns, scheduled reminders, reports and encrypted backup
+
+# Validate cash-aware expenses and supplier purchase payments with schema migration v4

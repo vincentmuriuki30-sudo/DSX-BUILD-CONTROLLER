@@ -6,3 +6,5 @@ Package: com.dsxdevelopers.gravityrush
 Gameplay validation update: 20-level smoke test and new pendulum/moving-bar mechanics.
 
 Fix: bind animated obstacle tweens to their physics nodes and enforce clean smoke-test logs.
+
+Major visual update: redesigned main menu, level select, pause screen, settings, world palettes, and 20 unique stage layouts. Added validation for unique layouts and menu/settings/pause interactions.

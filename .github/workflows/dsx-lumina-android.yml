@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/dsx-lumina-android.yml"
+      - "README.md"
   workflow_dispatch:
 
 permissions:

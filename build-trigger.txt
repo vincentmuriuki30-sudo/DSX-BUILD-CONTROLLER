@@ -1,9 +1,5 @@
-Sharyvo nearby pairing and Wi-Fi timeout stability fix.
+Rent Manager tenant details and payment entry fix.
 Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
-Source branch: sharyvo-premium-3d-visual-upgrade
-Source commit: 34b16d7c93019d9b8752e906ed949ceb9805968f
-Build project: sharyvo
+Source branch: main
+Build project: rent-manager
 Use DSX Private Source Android Builder. Keep source private. Build and validate Android APK only.
-
-
-audelune-retry-main-branch

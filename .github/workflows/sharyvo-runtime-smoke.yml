@@ -26,7 +26,7 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
-          ref: main
+          ref: sharyvo-premium-3d-visual-upgrade
           token: ${{ secrets.DSX_SOURCE_READ_TOKEN }}
           path: private-source
           persist-credentials: false
@@ -85,4 +85,4 @@ jobs:
         if: always()
         run: rm -rf private-source
 
-# Build Sharyvo's navigation, selectable app grid, theme, and media preview update at source commit 5c28687e05600467a6cce2b265cb675cb5e5b50a.
+# Build the current Sharyvo feature branch; never silently build the default source branch.

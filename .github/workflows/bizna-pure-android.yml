@@ -125,3 +125,5 @@ jobs:
 # Bizna Pure customer collection, purchase receiving and supplier payment UI validation
 
 # Fix purchase line draft key in receiving workflow
+
+# Validate PDF/CSV reports and encrypted local backup/restore integration

@@ -26,6 +26,7 @@ on:
           - collapse-command
           - gravity-shift-3d
           - rent-manager
+          - audelune
   schedule:
     - cron: "*/10 * * * *"
 
@@ -77,17 +78,45 @@ jobs:
           key: dsx-redcrest-source-${{ steps.source_meta.outputs.sha }}
 
       - name: Set up Java 17
-        if: inputs.project == 'sharyvo' || (github.event_name == 'push' && !contains(github.event.head_commit.message, '[redcrest-build]')) || (inputs.project == 'stickman-redcrest' || inputs.project == 'collapse-command') || inputs.project == 'image-mender' || inputs.project == 'rent-manager' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[rent-manager-build]')) || github.event_name == 'schedule' || github.event_name == 'push'
+        if: inputs.project == 'sharyvo' || (github.event_name == 'push' && !contains(github.event.head_commit.message, '[redcrest-build]')) || (inputs.project == 'stickman-redcrest' || inputs.project == 'collapse-command') || inputs.project == 'image-mender' || inputs.project == 'rent-manager' || inputs.project == 'audelune' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[rent-manager-build]')) || github.event_name == 'schedule' || github.event_name == 'push'
         uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165
         with:
           distribution: temurin
           java-version: '17'
 
       - name: Set up Gradle 8.9
-        if: inputs.project == 'sharyvo' || inputs.project == 'image-mender' || inputs.project == 'rent-manager' || (github.event_name == 'push' && !contains(github.event.head_commit.message, '[redcrest-build]'))
+        if: inputs.project == 'sharyvo' || inputs.project == 'image-mender' || inputs.project == 'rent-manager' || inputs.project == 'audelune' || (github.event_name == 'push' && !contains(github.event.head_commit.message, '[redcrest-build]'))
         uses: gradle/actions/setup-gradle@48b5f213c81028ace310571dc5ec0fbbca0b2947
         with:
           gradle-version: '8.9'
+
+      - name: Set up Android SDK for Audelune
+        if: inputs.project == 'audelune'
+        uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407
+        with:
+          packages: platform-tools
+
+      - name: Install Android 35 build packages for Audelune
+        if: inputs.project == 'audelune'
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Build and validate Audelune debug APK
+        if: inputs.project == 'audelune'
+        working-directory: private-source/apps/audelune
+        shell: bash
+        run: |
+          set -euo pipefail
+          gradle --no-daemon assembleDebug
+          apk="app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$apk"
+          mkdir -p "$GITHUB_WORKSPACE/output"
+          cp "$apk" "$GITHUB_WORKSPACE/output/Audelune-Music-Player-debug.apk"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$GITHUB_WORKSPACE/output/Audelune-Music-Player-debug.apk"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$GITHUB_WORKSPACE/output/Audelune-Music-Player-debug.apk" | grep -F "package: name='com.dsx.audelune'"
+          sha256sum "$GITHUB_WORKSPACE/output/Audelune-Music-Player-debug.apk" > "$GITHUB_WORKSPACE/output/Audelune-Music-Player-debug.apk.sha256"
 
       - name: Build Sharyvo debug APK
         if: inputs.project == 'sharyvo' || (github.event_name == 'push' && !contains(github.event.head_commit.message, '[redcrest-build]') && !contains(github.event.head_commit.message, '[rent-manager-build]'))

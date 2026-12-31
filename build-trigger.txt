@@ -1,5 +1,6 @@
-Rent Manager tenant details and payment entry fix.
+Sharyvo full feature update: received-file splash artwork and category summary, Fresh Green receiving animation, separate Connect and Help navigation, functional video Next, music Next/Previous, mini-player controls, Shuffle, Repeat All/One, and automatic next-track playback.
 Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
-Source branch: main
-Build project: rent-manager
+Source branch: sharyvo-premium-3d-visual-upgrade
+Source commit: cb64d07e42ef59fc700318d318a2b674451e4218
+Build project: sharyvo
 Use DSX Private Source Android Builder. Keep source private. Build and validate Android APK only.

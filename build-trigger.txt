@@ -1,6 +1,6 @@
-Rent Manager full-screen redesign, inline forms, no payment integrations, tenant contacts, dark/light and Swahili locale
+Rent Manager complete redesign: premium branded icon/splash, full-screen forms, no app pop-up forms, manual-only rent ledger, contact phone/call, dark/light and system locale.
 Source repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
 Source branch: main
-Source commit: 245a6279b67dca54aeae0bd4b7ccbb59db79557c
+Source commit: 334fefd88914471927879036d47c20744a5f3b89
 Build project: rent-manager
 Use DSX Private Source Android Builder. Build and validate Rent Manager APK only.

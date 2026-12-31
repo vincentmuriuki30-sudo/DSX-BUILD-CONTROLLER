@@ -10,3 +10,5 @@ Fix: bind animated obstacle tweens to their physics nodes and enforce clean smok
 Major visual update: redesigned main menu, level select, pause screen, settings, world palettes, and 20 unique stage layouts. Added validation for unique layouts and menu/settings/pause interactions.
 
 Smoke test correction: set active gameplay state before validating pause/resume.
+
+Fix GDScript Color type inference in world selection and world background.

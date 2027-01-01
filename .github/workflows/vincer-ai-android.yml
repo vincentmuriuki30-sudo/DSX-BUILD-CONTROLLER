@@ -111,3 +111,5 @@ jobs:
       - name: Remove private checkout
         if: always()
         run: rm -rf private-source
+
+# Rebuild after Kotlin 2.4 compilerOptions migration.

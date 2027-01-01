@@ -20,6 +20,7 @@ run-name: Vincer AI signed release (${{ inputs.source_ref || 'main' }})
 # Verify Inter typography, transparent vector launcher mark, splash scaling and drawer gestures.
 # Rebuild after the final navigation and brand-mark adjustments.
 # Rebuild latest source with explicit TTS voice setters and honest capability instructions.
+# Verify adaptive launcher icon wiring in the Android manifest.
 
 on:
   push:

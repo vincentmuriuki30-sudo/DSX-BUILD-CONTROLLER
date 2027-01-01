@@ -66,3 +66,5 @@ jobs:
       - name: Remove private checkout
         if: always()
         run: rm -rf private-source
+
+# Rebuild after fixing Lumina Kotlin system-bar syntax.

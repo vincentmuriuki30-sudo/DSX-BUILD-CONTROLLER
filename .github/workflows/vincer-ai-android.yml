@@ -11,6 +11,7 @@ run-name: Vincer AI signed release (${{ inputs.source_ref || 'main' }})
 # Rebuild after removing duplicate Live API transcription declarations.
 # Verify project-to-chat grouping and account-deletion state cleanup.
 # Verify full-resolution FileProvider camera capture and pre-read attachment limits.
+# Verify safe image downsampling before multimodal requests.
 
 on:
   push:

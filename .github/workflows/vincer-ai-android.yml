@@ -7,6 +7,7 @@ run-name: Vincer AI signed release (${{ inputs.source_ref || 'main' }})
 # Verify chat context, guest memory migration, Firestore limits and Android 15 system bars.
 # Verify profile, account deletion, personalization, voice settings, exports and pinned chats.
 # Recheck corrected settings syntax and camera/PDF/text attachment integration.
+# Verify voice transcripts, per-account settings sync, read-aloud speed and attachment errors.
 
 on:
   push:

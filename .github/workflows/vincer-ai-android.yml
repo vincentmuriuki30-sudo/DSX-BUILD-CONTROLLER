@@ -1,6 +1,9 @@
 name: Vincer AI Android Builder
 
 on:
+  push:
+    paths:
+      - ".github/workflows/vincer-ai-android.yml"
   workflow_dispatch:
     inputs:
       source_ref:

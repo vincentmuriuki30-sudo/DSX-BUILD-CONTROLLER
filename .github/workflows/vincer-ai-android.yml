@@ -9,6 +9,7 @@ run-name: Vincer AI signed release (${{ inputs.source_ref || 'main' }})
 # Recheck corrected settings syntax and camera/PDF/text attachment integration.
 # Verify voice transcripts, per-account settings sync, read-aloud speed and attachment errors.
 # Rebuild after removing duplicate Live API transcription declarations.
+# Verify project-to-chat grouping and account-deletion state cleanup.
 
 on:
   push:

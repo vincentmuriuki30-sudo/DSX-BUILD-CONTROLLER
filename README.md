@@ -65,3 +65,5 @@ The dedicated **DSX Lumina Android Builder** workflow checks out only `apps/dsx-
 DSX Lumina source update: camera mode strip, capture timer, aspect-ratio switching, composition grid, volume-key shutter, and settings menu updated.
 
 DSX Lumina visual refinement: improved Android system-bar inset handling, raised bottom controls above gesture navigation, refreshed status/navigation bar styling, and redesigned launcher icon.
+
+Lumina build fix: corrected system-bar setup Kotlin newline syntax; rebuild requested.

@@ -57,6 +57,12 @@ jobs:
         with:
           packages: platform-tools
 
+      - name: Install Android 36 build packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdkmanager --install "platforms;android-36" "build-tools;36.0.0"
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
@@ -64,14 +70,20 @@ jobs:
 
       - name: Build debug APK
         working-directory: private-source/apps/vincer-ai
-        run: gradle --no-daemon assembleDebug
+        shell: bash
+        run: |
+          set -euo pipefail
+          gradle --no-daemon :app:assembleDebug
 
       - name: Verify APK
+        shell: bash
         run: |
+          set -euo pipefail
           apk=private-source/apps/vincer-ai/app/build/outputs/apk/debug/app-debug.apk
           test -s "$apk"
-          "$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)/apksigner" verify "$apk"
-          "$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)/aapt" dump badging "$apk" | grep -F "package: name='com.dsxdeveloper.vincer'"
+          unzip -t "$apk" >/dev/null
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify "$apk"
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$apk" | grep -F "package: name='com.dsxdeveloper.vincer'"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4

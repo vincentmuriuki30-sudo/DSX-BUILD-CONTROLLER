@@ -14,6 +14,7 @@ run-name: Vincer AI signed release (${{ inputs.source_ref || 'main' }})
 # Verify consumer-safe settings and remove internal provider/backend details from the UI.
 # Verify safe image downsampling before multimodal requests.
 # Verify active-project live context and complete guest-account data migration.
+# Verify system-following minimal chat design, header actions and keyboard-safe composer.
 
 on:
   push:

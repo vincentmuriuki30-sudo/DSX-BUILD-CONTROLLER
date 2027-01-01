@@ -24,6 +24,8 @@ jobs:
     name: Build and verify signed Vincer AI release
     runs-on: ubuntu-24.04
     timeout-minutes: 51
+    env:
+      FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
     steps:
       - name: Checkout build controller
         uses: actions/checkout@v4
@@ -129,8 +131,6 @@ jobs:
       - name: Deploy Firestore rules when Firebase deployment credentials are available
         if: ${{ env.FIREBASE_TOKEN != '' }}
         working-directory: private-source/apps/vincer-ai
-        env:
-          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
         run: npx --yes firebase-tools deploy --only firestore:rules --project vincer-ai --non-interactive
 
       - name: Publish release artifact

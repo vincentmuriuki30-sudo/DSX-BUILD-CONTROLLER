@@ -17,6 +17,7 @@ run-name: Vincer AI signed release (${{ inputs.source_ref || 'main' }})
 # Verify system-following minimal chat design, header actions and keyboard-safe composer.
 # Verify Vincer AI settings pages, inline dictation, attachments, feedback, HTML preview, profile photo and Live API controls.
 # Rebuild after fixing profile photo callback ordering and isolated WebView settings.
+# Verify Inter typography, transparent vector launcher mark, splash scaling and drawer gestures.
 
 on:
   push:

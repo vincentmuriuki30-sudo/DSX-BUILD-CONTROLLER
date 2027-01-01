@@ -158,3 +158,5 @@ jobs:
 # Rebuild after removing remaining staff-only recent-list UI. Source commit: 72ea48490821dc4ae031a21438b25485e23b75ff
 
 # Rebuild after replacing thumbnail OCR with full-resolution portrait stock-page capture. Source commits: 411ea25, baa49aa, 9cbbb6f.
+
+# Rebuild after adding audited credit-notebook OCR import and correcting customer opening-balance calculations. Source commit: 9be6bbddd24b2ad9d608a55fa18bb0132956e5f9.

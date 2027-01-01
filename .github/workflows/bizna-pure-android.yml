@@ -150,3 +150,5 @@ jobs:
 # Trigger rebuild for Bizna Pure dashboard 3D artwork commit dabd6b4015ee7f2cee9fbc26bf0cbf04e2a16cee
 
 # Rebuild after Bizna Pure settings drawer, dark theme, editable inventory and unit selection changes. Source commit: 0305678ef7ec1e5f62120584e2f2c904237c8396
+
+# Rebuild after offline ML Kit camera stock-list scanner and reviewed import UI. Source commit: e79d0fd63018e3678b853e93ef17787d645ef72e

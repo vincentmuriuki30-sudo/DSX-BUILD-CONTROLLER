@@ -1,4 +1,5 @@
 name: Vincer AI Signed Release
+run-name: Vincer AI signed release (${{ inputs.source_ref || 'main' }})
 
 on:
   push:

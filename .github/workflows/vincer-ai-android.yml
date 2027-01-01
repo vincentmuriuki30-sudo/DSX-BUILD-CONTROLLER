@@ -3,6 +3,7 @@ run-name: Vincer AI signed release (${{ inputs.source_ref || 'main' }})
 # Source is checked out from the private DSX-DEV-STUDIO repository at source_ref.
 # Vincer AI release verification includes Firebase account-scoped memory changes.
 # Verify assistant Markdown rendering and saved-memory prompt context.
+# Verify Gemini Live voice, conversation sharing and user-facing quota errors.
 
 on:
   push:

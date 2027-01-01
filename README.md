@@ -56,6 +56,10 @@ package ID, minimum SDK, and absence of Google Mobile Ads initialization before 
   release-signing key.
 
 
+## Vincer AI
+
+The dedicated **Vincer AI Android Builder** workflow checks out only `apps/vincer-ai` from the private `DSX-DEV-STUDIO` source using `DSX_SOURCE_READ_TOKEN`, installs Android SDK 36, builds the debug APK with Gradle 8.13, verifies its signature and package ID (`com.dsxdeveloper.vincer`), and uploads the APK as a short-lived build artifact. The app source remains private and is not included in the artifact.
+
 ## DSX Lumina
 
 The dedicated **DSX Lumina Android Builder** workflow checks out only `apps/dsx-lumina` from the private `DSX-DEV-STUDIO` repository using `DSX_SOURCE_READ_TOKEN`, builds a debug APK on a GitHub-hosted runner, verifies the APK exists, and uploads it as a build artifact. The source remains private and is not included in the artifact.

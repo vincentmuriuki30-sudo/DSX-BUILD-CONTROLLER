@@ -160,3 +160,5 @@ jobs:
 # Rebuild after replacing thumbnail OCR with full-resolution portrait stock-page capture. Source commits: 411ea25, baa49aa, 9cbbb6f.
 
 # Rebuild after adding audited credit-notebook OCR import and correcting customer opening-balance calculations. Source commit: 9be6bbddd24b2ad9d608a55fa18bb0132956e5f9.
+
+# Rebuild after CameraX portrait 3:4 full-resolution document capture and persistent app preferences. Source commit: e01fc6cd3520928161482695aab7dcd1705dae98.

@@ -4,6 +4,7 @@ run-name: Vincer AI signed release (${{ inputs.source_ref || 'main' }})
 # Vincer AI release verification includes Firebase account-scoped memory changes.
 # Verify assistant Markdown rendering and saved-memory prompt context.
 # Verify Gemini Live voice, conversation sharing and user-facing quota errors.
+# Verify chat context, guest memory migration, Firestore limits and Android 15 system bars.
 
 on:
   push:

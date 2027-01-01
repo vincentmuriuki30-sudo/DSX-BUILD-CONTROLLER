@@ -15,6 +15,7 @@ run-name: Vincer AI signed release (${{ inputs.source_ref || 'main' }})
 # Verify safe image downsampling before multimodal requests.
 # Verify active-project live context and complete guest-account data migration.
 # Verify system-following minimal chat design, header actions and keyboard-safe composer.
+# Verify Vincer AI settings pages, inline dictation, attachments, feedback, HTML preview, profile photo and Live API controls.
 
 on:
   push:

@@ -38,8 +38,6 @@ jobs:
     name: Build and verify signed Vincer AI release
     runs-on: ubuntu-24.04
     timeout-minutes: 51
-    env:
-      FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
     steps:
       - name: Checkout build controller
         uses: actions/checkout@v4
@@ -142,11 +140,6 @@ jobs:
           cp "$apk" output/Vincer-AI-release.apk
           sha256sum output/Vincer-AI-release.apk > output/Vincer-AI-release.apk.sha256
 
-      - name: Deploy Firestore rules when Firebase deployment credentials are available
-        if: ${{ env.FIREBASE_TOKEN != '' }}
-        working-directory: private-source/apps/vincer-ai
-        run: npx --yes firebase-tools deploy --only firestore:rules --project vincer-ai --non-interactive
-
       - name: Publish release artifact
         uses: actions/upload-artifact@v4
         with:
@@ -164,4 +157,5 @@ jobs:
           rm -rf private-source
 
 # Signed release only. Never produce or upload a debug APK from this workflow.
-# Rebuild after strengthening Gemini quota, offline, and temporary-service error guidance.
+# Firestore rules are managed in Firebase Console; the deployed user-scoped rules are verified in source.
+# Do not gate Android releases on optional Firebase CLI deployment credentials.

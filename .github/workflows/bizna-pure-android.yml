@@ -168,3 +168,5 @@ jobs:
 # Rebuild after correcting Kiswahili state initialization and notification permission handling. Source commit: 3600e3aac2c722516ed08cb13516117412a34b27.
 
 # Rebuild after adding the dedicated reminders/notification center page. Source commit: 943adb94fc749f9213ba7fba901a2a59c5d8c7a7.
+
+# Rebuild after fixing theme contrast, dynamic system bars, and moving customer credit scanning into Sales.

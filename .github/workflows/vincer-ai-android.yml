@@ -127,7 +127,7 @@ jobs:
           sha256sum output/Vincer-AI-release.apk > output/Vincer-AI-release.apk.sha256
 
       - name: Deploy Firestore rules when Firebase deployment credentials are available
-        if: ${{ secrets.FIREBASE_TOKEN != '' }}
+        if: ${{ env.FIREBASE_TOKEN != '' }}
         working-directory: private-source/apps/vincer-ai
         env:
           FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}

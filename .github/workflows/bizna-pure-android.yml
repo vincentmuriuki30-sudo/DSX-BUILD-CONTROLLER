@@ -146,3 +146,5 @@ jobs:
 
 # Rebuild after exact dashboard grid, 3D-style illustration, and system status-bar updates
 # Bizna Pure visual redesign verification — rebuild premium header, artwork and tabs after source update.
+
+# Trigger rebuild for Bizna Pure dashboard 3D artwork commit dabd6b4015ee7f2cee9fbc26bf0cbf04e2a16cee

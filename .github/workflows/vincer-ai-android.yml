@@ -1,4 +1,4 @@
-name: Vincer AI Android Builder
+name: Vincer AI Signed Release
 
 on:
   push:
@@ -8,7 +8,7 @@ on:
     inputs:
       source_ref:
         description: Private DSX-DEV-STUDIO branch or commit
-        required: true
+        required: false
         default: main
         type: string
 
@@ -16,25 +16,25 @@ permissions:
   contents: read
 
 concurrency:
-  group: vincer-ai-android
+  group: vincer-ai-release
   cancel-in-progress: false
 
 jobs:
-  build:
-    name: Build Vincer AI debug APK
+  release:
+    name: Build and verify signed Vincer AI release
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 45
     steps:
-      - name: Checkout public build controller
+      - name: Checkout build controller
         uses: actions/checkout@v4
         with:
           persist-credentials: false
 
-      - name: Checkout Vincer AI private source only
+      - name: Checkout Vincer AI source
         uses: actions/checkout@v4
         with:
           repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
-          ref: ${{ inputs.source_ref }}
+          ref: ${{ inputs.source_ref || 'main' }}
           token: ${{ secrets.DSX_SOURCE_READ_TOKEN }}
           path: private-source
           sparse-checkout: |
@@ -47,43 +47,33 @@ jobs:
         run: |
           set -euo pipefail
           config=private-source/apps/vincer-ai/app/google-services.json
-          test -s "$config" || {
-            echo "::error::Missing app/google-services.json."
-            exit 1
-          }
+          test -s "$config"
           python - "$config" <<'PY'
           import json, sys
-          with open(sys.argv[1], encoding="utf-8") as f:
-              config = json.load(f)
-          clients = config.get("client", [])
-          if not any(c.get("client_info", {}).get("android_client_info", {}).get("package_name") == "com.dsxdeveloper.vincer" for c in clients):
-              raise SystemExit("Firebase config does not contain com.dsxdeveloper.vincer")
-          print("Firebase configuration package ID verified.")
+          data=json.load(open(sys.argv[1], encoding="utf-8"))
+          assert any(c.get("client_info",{}).get("android_client_info",{}).get("package_name")=="com.dsxdeveloper.vincer" for c in data.get("client",[])), "Firebase package mismatch"
+          print("Firebase Android package verified.")
           PY
 
-      - name: Set up JDK 17
+      - name: Set up JDK 17 and Android SDK
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: "17"
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - uses: android-actions/setup-android@v3
         with:
           packages: platform-tools
 
-      - name: Install Android 36 build packages
-        shell: bash
-        run: |
-          set -euo pipefail
-          sdkmanager --install "platforms;android-36" "build-tools;36.0.0"
+      - name: Install Android 36 build tools
+        run: sdkmanager --install "platforms;android-36" "build-tools;36.0.0"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.13'
+          gradle-version: "8.13"
 
-      - name: Install Vincer AI image assets
+      - name: Install branded icon and splash assets
         shell: bash
         run: |
           set -euo pipefail
@@ -91,37 +81,72 @@ jobs:
           mkdir -p "$res"
           cp private-source/apps/vincer-ai/vincer_app_icon.png "$res/vincer_app_icon.webp"
           cp private-source/apps/vincer-ai/vincer_splash.png "$res/vincer_splash.webp"
-          file "$res/vincer_app_icon.webp" "$res/vincer_splash.webp"
           grep -a -q 'WEBP' "$res/vincer_app_icon.webp"
           grep -a -q 'WEBP' "$res/vincer_splash.webp"
 
-      - name: Build debug APK
-        working-directory: private-source/apps/vincer-ai
+      - name: Restore and validate permanent release signing key
         shell: bash
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           set -euo pipefail
-          gradle --no-daemon :app:assembleDebug
+          for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
+            if [ -z "${!name:-}" ]; then
+              echo "::error::Missing release signing secret: $name. No debug or temporary signing fallback is allowed."
+              exit 1
+            fi
+          done
+          key="$RUNNER_TEMP/vincer-ai-release.jks"
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$key"
+          test -s "$key"
+          keytool -list -keystore "$key" -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS" >/dev/null
+          echo "ANDROID_KEYSTORE_PATH=$key" >> "$GITHUB_ENV"
+          echo "ANDROID_KEYSTORE_PASSWORD=$ANDROID_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+          echo "ANDROID_KEY_ALIAS=$ANDROID_KEY_ALIAS" >> "$GITHUB_ENV"
+          echo "ANDROID_KEY_PASSWORD=$ANDROID_KEY_PASSWORD" >> "$GITHUB_ENV"
+          keytool -list -v -keystore "$key" -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS" | grep -E 'SHA1:|SHA256:'
 
-      - name: Verify APK
+      - name: Build production release APK
+        working-directory: private-source/apps/vincer-ai
+        run: gradle --no-daemon --stacktrace :app:assembleRelease
+
+      - name: Verify package, signature and release fingerprints
         shell: bash
         run: |
           set -euo pipefail
-          apk=private-source/apps/vincer-ai/app/build/outputs/apk/debug/app-debug.apk
+          apk=private-source/apps/vincer-ai/app/build/outputs/apk/release/app-release.apk
           test -s "$apk"
           unzip -t "$apk" >/dev/null
-          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify "$apk"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs "$apk"
           "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$apk" | grep -F "package: name='com.dsxdeveloper.vincer'"
+          mkdir -p output
+          cp "$apk" output/Vincer-AI-release.apk
+          sha256sum output/Vincer-AI-release.apk > output/Vincer-AI-release.apk.sha256
 
-      - name: Upload APK
+      - name: Deploy Firestore rules when Firebase deployment credentials are available
+        if: ${{ secrets.FIREBASE_TOKEN != '' }}
+        working-directory: private-source/apps/vincer-ai
+        env:
+          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
+        run: npx --yes firebase-tools deploy --only firestore:rules --project vincer-ai --non-interactive
+
+      - name: Publish release artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Vincer-AI-debug-APK
-          path: private-source/apps/vincer-ai/app/build/outputs/apk/debug/app-debug.apk
+          name: Vincer-AI-signed-release
+          path: |
+            output/Vincer-AI-release.apk
+            output/Vincer-AI-release.apk.sha256
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 30
 
-      - name: Remove private checkout
+      - name: Remove signing material and private source
         if: always()
-        run: rm -rf private-source
+        run: |
+          rm -f "$RUNNER_TEMP/vincer-ai-release.jks"
+          rm -rf private-source
 
-# Vincer AI integrated Firebase authentication, per-user Firestore persistence, and account linking build.
+# Signed release only. Never produce or upload a debug APK from this workflow.

@@ -148,3 +148,5 @@ jobs:
 # Bizna Pure visual redesign verification — rebuild premium header, artwork and tabs after source update.
 
 # Trigger rebuild for Bizna Pure dashboard 3D artwork commit dabd6b4015ee7f2cee9fbc26bf0cbf04e2a16cee
+
+# Rebuild after Bizna Pure settings drawer, dark theme, editable inventory and unit selection changes. Source commit: 0305678ef7ec1e5f62120584e2f2c904237c8396

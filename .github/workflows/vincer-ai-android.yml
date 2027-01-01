@@ -124,4 +124,4 @@ jobs:
         if: always()
         run: rm -rf private-source
 
-# Vincer AI full chat, account, local history and fading system-bar build.
+# Vincer AI integrated Firebase authentication and chat build.

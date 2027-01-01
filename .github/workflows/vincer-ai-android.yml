@@ -6,6 +6,7 @@ run-name: Vincer AI signed release (${{ inputs.source_ref || 'main' }})
 # Verify Gemini Live voice, conversation sharing and user-facing quota errors.
 # Verify chat context, guest memory migration, Firestore limits and Android 15 system bars.
 # Verify profile, account deletion, personalization, voice settings, exports and pinned chats.
+# Recheck corrected settings syntax and camera/PDF/text attachment integration.
 
 on:
   push:

@@ -164,4 +164,4 @@ jobs:
           rm -rf private-source
 
 # Signed release only. Never produce or upload a debug APK from this workflow.
-# Theme/system-bars section verification build.
+# Rebuild after strengthening Gemini quota, offline, and temporary-service error guidance.

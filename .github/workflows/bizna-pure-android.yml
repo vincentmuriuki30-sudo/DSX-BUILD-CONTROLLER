@@ -164,3 +164,5 @@ jobs:
 # Rebuild after CameraX portrait 3:4 full-resolution document capture and persistent app preferences. Source commit: e01fc6cd3520928161482695aab7dcd1705dae98.
 
 # Rebuild after finishing Kiswahili core-screen labels, notification pause/resume, custom units and removing residual staff UI. Source commit: 765bd92dbffbde5c4d4b6b51c4885cd995d91a79.
+
+# Rebuild after correcting Kiswahili state initialization and notification permission handling. Source commit: 3600e3aac2c722516ed08cb13516117412a34b27.

@@ -83,6 +83,18 @@ jobs:
         with:
           gradle-version: '8.13'
 
+      - name: Install Vincer AI image assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          res=private-source/apps/vincer-ai/app/src/main/res/drawable-nodpi
+          mkdir -p "$res"
+          cp private-source/apps/vincer-ai/vincer_app_icon.png "$res/vincer_app_icon.webp"
+          cp private-source/apps/vincer-ai/vincer_splash.png "$res/vincer_splash.webp"
+          file "$res/vincer_app_icon.webp" "$res/vincer_splash.webp"
+          grep -a -q 'WEBP' "$res/vincer_app_icon.webp"
+          grep -a -q 'WEBP' "$res/vincer_splash.webp"
+
       - name: Build debug APK
         working-directory: private-source/apps/vincer-ai
         shell: bash

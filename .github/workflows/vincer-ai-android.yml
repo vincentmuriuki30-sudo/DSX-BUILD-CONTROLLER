@@ -22,6 +22,7 @@ run-name: Vincer AI signed release (${{ inputs.source_ref || 'main' }})
 # Rebuild latest source with explicit TTS voice setters and honest capability instructions.
 # Verify adaptive launcher icon wiring in the Android manifest.
 # Verify final neutral palette, Inter composer font, dictation service query and account label.
+# Verify legacy drawable launcher fallback and adaptive round icon compatibility.
 
 on:
   push:

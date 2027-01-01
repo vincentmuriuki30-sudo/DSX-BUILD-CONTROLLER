@@ -170,3 +170,5 @@ jobs:
 # Rebuild after adding the dedicated reminders/notification center page. Source commit: 943adb94fc749f9213ba7fba901a2a59c5d8c7a7.
 
 # Rebuild after fixing theme contrast, dynamic system bars, and moving customer credit scanning into Sales.
+
+# Rebuild after moving all customer and credit actions out of More into the Sales workspace.

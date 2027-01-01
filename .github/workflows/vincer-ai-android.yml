@@ -97,10 +97,9 @@ jobs:
           set -euo pipefail
           res=private-source/apps/vincer-ai/app/src/main/res/drawable-nodpi
           mkdir -p "$res"
-          cp private-source/apps/vincer-ai/vincer_app_icon.png "$res/vincer_app_icon.webp"
           cp private-source/apps/vincer-ai/vincer_splash.png "$res/vincer_splash.webp"
-          grep -a -q 'WEBP' "$res/vincer_app_icon.webp"
           grep -a -q 'WEBP' "$res/vincer_splash.webp"
+          test -s private-source/apps/vincer-ai/app/src/main/res/drawable/vincer_app_icon.xml
 
       - name: Restore and validate permanent release signing key
         shell: bash

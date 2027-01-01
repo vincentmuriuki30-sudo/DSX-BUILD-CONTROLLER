@@ -43,11 +43,23 @@ jobs:
           persist-credentials: false
 
       - name: Verify Firebase app configuration
+        shell: bash
         run: |
-          test -s private-source/apps/vincer-ai/app/google-services.json || {
-            echo "::error::Missing app/google-services.json. Register com.dsxdeveloper.vincer in Firebase and add its config file to the private Vincer AI source."
+          set -euo pipefail
+          config=private-source/apps/vincer-ai/app/google-services.json
+          test -s "$config" || {
+            echo "::error::Missing app/google-services.json."
             exit 1
           }
+          python - "$config" <<'PY'
+          import json, sys
+          with open(sys.argv[1], encoding="utf-8") as f:
+              config = json.load(f)
+          clients = config.get("client", [])
+          if not any(c.get("client_info", {}).get("android_client_info", {}).get("package_name") == "com.dsxdeveloper.vincer" for c in clients):
+              raise SystemExit("Firebase config does not contain com.dsxdeveloper.vincer")
+          print("Firebase configuration package ID verified.")
+          PY
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4

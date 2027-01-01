@@ -1,0 +1,86 @@
+name: Vincer AI Android Builder
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_ref:
+        description: Private DSX-DEV-STUDIO branch or commit
+        required: true
+        default: main
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vincer-ai-android
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build Vincer AI debug APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Checkout public build controller
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Checkout Vincer AI private source only
+        uses: actions/checkout@v4
+        with:
+          repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
+          ref: ${{ inputs.source_ref }}
+          token: ${{ secrets.DSX_SOURCE_READ_TOKEN }}
+          path: private-source
+          sparse-checkout: |
+            apps/vincer-ai
+          sparse-checkout-cone-mode: true
+          persist-credentials: false
+
+      - name: Verify Firebase app configuration
+        run: |
+          test -s private-source/apps/vincer-ai/app/google-services.json || {
+            echo "::error::Missing app/google-services.json. Register com.vincerai.app in Firebase and add its config file to the private Vincer AI source."
+            exit 1
+          }
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build debug APK
+        working-directory: private-source/apps/vincer-ai
+        run: gradle --no-daemon assembleDebug
+
+      - name: Verify APK
+        run: |
+          apk=private-source/apps/vincer-ai/app/build/outputs/apk/debug/app-debug.apk
+          test -s "$apk"
+          "$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)/apksigner" verify "$apk"
+          "$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)/aapt" dump badging "$apk" | grep -F "package: name='com.vincerai.app'"
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Vincer-AI-debug-APK
+          path: private-source/apps/vincer-ai/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Remove private checkout
+        if: always()
+        run: rm -rf private-source

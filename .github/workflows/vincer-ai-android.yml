@@ -42,7 +42,7 @@ jobs:
       - name: Verify Firebase app configuration
         run: |
           test -s private-source/apps/vincer-ai/app/google-services.json || {
-            echo "::error::Missing app/google-services.json. Register com.vincerai.app in Firebase and add its config file to the private Vincer AI source."
+            echo "::error::Missing app/google-services.json. Register com.dsxdeveloper.vincer in Firebase and add its config file to the private Vincer AI source."
             exit 1
           }
 
@@ -60,7 +60,7 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.9'
+          gradle-version: '8.13'
 
       - name: Build debug APK
         working-directory: private-source/apps/vincer-ai
@@ -71,7 +71,7 @@ jobs:
           apk=private-source/apps/vincer-ai/app/build/outputs/apk/debug/app-debug.apk
           test -s "$apk"
           "$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)/apksigner" verify "$apk"
-          "$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)/aapt" dump badging "$apk" | grep -F "package: name='com.vincerai.app'"
+          "$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)/aapt" dump badging "$apk" | grep -F "package: name='com.dsxdeveloper.vincer'"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4

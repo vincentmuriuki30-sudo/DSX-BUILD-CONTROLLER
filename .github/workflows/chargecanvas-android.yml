@@ -174,3 +174,5 @@ jobs:
 # Rebuild after correcting DreamService manifest newline.
 
 # Rebuild after final DreamService manifest formatting correction.
+
+# Rebuild after adding dedicated lightning, orbit and equaliser animation renderers.

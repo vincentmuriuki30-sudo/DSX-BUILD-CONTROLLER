@@ -184,3 +184,5 @@ jobs:
 # Rebuild after Bizna Pure debtor reminders, safe sale-method migration v5, profit returns correction and setup guide.
 
 # Final rebuild: Bizna Pure sale-method migration v5, correct returns in revenue and cost, WhatsApp debtor reminders, and quick setup/demo guide. Source branch: bizna-pure-shop-owner-updates-2027-01-02.
+
+# Verify v5 migration preserves historical Cash, M-Pesa and Credit sale methods from the existing payments ledger.

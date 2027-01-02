@@ -27,6 +27,7 @@ run-name: Vincer AI signed release (${{ inputs.source_ref || 'main' }})
 # Final 1.0.2 pass includes bounded offline HTML preview, splash aspect-ratio wrapper and keyboard-safe composer.
 # Verify final live-voice mute/end controls, truthful memory-save status and complete Android release compilation.
 # Vincer AI 1.0.3 adds authenticated FLUX image generation, local file cards (PDF/TXT/HTML/CSV), Android share intake, and user-approved one-shot screen capture.
+# Rebuild after resolving the first compiler pass's unavailable Material icon aliases.
 # Final candidate uses Gemini Helium with LOW thinking, actual system instructions, and the complete 1.0.2 feature set; verify APK and resources.
 
 on:

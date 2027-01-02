@@ -218,6 +218,7 @@ jobs:
           rm -rf private-source
 
 # Vincer AI 1.0.8: use the latest uploaded swirl icon and require Firebase email verification for email/password account creation.
+# Rebuild after bounded authentication, password keyboard, Plugins navigation and chat action refinements.
 # Verify com.dsxdevelopers.biznapure package visibility, DSX Apps install route and read-only manual snapshot sharing.
 # Signed release only. Never produce or upload a debug APK from this workflow.
 # Firestore rules are managed in Firebase Console; the deployed user-scoped rules are verified in source.

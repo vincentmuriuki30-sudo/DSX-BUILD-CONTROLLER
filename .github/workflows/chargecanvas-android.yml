@@ -119,3 +119,5 @@ jobs:
 # Rebuild after explicit AndroidX splash installer call.
 
 # Rebuild with battery widget, full-charge watcher and animation presets.
+
+# Rebuild with verified splash extension and expanded battery features.

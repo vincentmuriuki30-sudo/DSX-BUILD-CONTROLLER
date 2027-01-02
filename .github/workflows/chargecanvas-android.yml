@@ -130,3 +130,5 @@ jobs:
 # Rebuild after renderer compile fix and free-tier test suite.
 
 # Rebuild after Compose animation spec type correction.
+
+# Rebuild after conditional Compose animation transition fix.

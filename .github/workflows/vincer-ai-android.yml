@@ -167,7 +167,7 @@ jobs:
           echo "PASS: signed APK integrity"
           badging=$("$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$apk")
           printf '%s\n' "$badging" | grep -F "package: name='com.dsxdeveloper.vincer'"
-          printf '%s\n' "$badging" | grep -F "versionCode='7' versionName='1.0.6'"
+          printf '%s\n' "$badging" | grep -F "versionCode='8' versionName='1.0.7'"
           echo "PASS: package and version identity"
           resources=$("$ANDROID_HOME/build-tools/36.0.0/aapt" dump resources "$apk")
           printf '%s\n' "$resources" | grep -F 'vincer_icon_1_ribbon'
@@ -217,7 +217,7 @@ jobs:
           rm -f "$RUNNER_TEMP/vincer-ai-release.jks"
           rm -rf private-source
 
-# Vincer AI 1.0.6: approved creator identity, exact Bizna Pure package detection, DSX Apps install route and read-only access controls.
+# Vincer AI 1.0.7: approved creator identity, exact Bizna Pure package detection, DSX Apps install route and page-style read-only access controls.
 # Verify com.dsxdevelopers.biznapure package visibility, DSX Apps install route and read-only manual snapshot sharing.
 # Signed release only. Never produce or upload a debug APK from this workflow.
 # Firestore rules are managed in Firebase Console; the deployed user-scoped rules are verified in source.

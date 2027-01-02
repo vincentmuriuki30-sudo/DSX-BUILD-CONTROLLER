@@ -111,3 +111,5 @@ jobs:
           path: output/ChargeCanvas-debug.apk
           if-no-files-found: error
           retention-days: 30
+
+# ChargeCanvas build requested after product approval.

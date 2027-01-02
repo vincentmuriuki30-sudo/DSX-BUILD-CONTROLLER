@@ -167,7 +167,7 @@ jobs:
           echo "PASS: signed APK integrity"
           badging=$("$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$apk")
           printf '%s\n' "$badging" | grep -F "package: name='com.dsxdeveloper.vincer'"
-          printf '%s\n' "$badging" | grep -F "versionCode='4' versionName='1.0.3'"
+          printf '%s\n' "$badging" | grep -F "versionCode='5' versionName='1.0.4'"
           echo "PASS: package and version identity"
           resources=$("$ANDROID_HOME/build-tools/36.0.0/aapt" dump resources "$apk")
           printf '%s\n' "$resources" | grep -F 'vincer_icon_1_ribbon'
@@ -175,6 +175,16 @@ jobs:
           echo "PASS: branded icon and splash resources packaged"
           grep -F 'WindowCompat.setDecorFitsSystemWindows(window, true)' private-source/apps/vincer-ai/app/src/main/java/com/vincerai/app/MainActivity.kt
           echo "PASS: system bars remain enabled"
+          grep -F 'android:windowSoftInputMode="adjustResize"' private-source/apps/vincer-ai/app/src/main/AndroidManifest.xml
+          grep -F 'FOREGROUND_SERVICE_MICROPHONE' private-source/apps/vincer-ai/app/src/main/AndroidManifest.xml
+          grep -F 'bestTtsVoiceForLanguage' private-source/apps/vincer-ai/app/src/main/java/com/vincerai/app/MainActivity.kt
+          grep -F 'VincerLatency' private-source/apps/vincer-ai/app/src/main/java/com/vincerai/app/MainActivity.kt
+          grep -F 'requestedFileFormat' private-source/apps/vincer-ai/app/src/main/java/com/vincerai/app/MainActivity.kt
+          grep -F 'listGeneratedImages' private-source/apps/vincer-ai/app/src/main/java/com/vincerai/app/MainActivity.kt
+          grep -F 'sendVideoRealtime(InlineData(jpegBytes, "image/jpeg"))' private-source/apps/vincer-ai/app/src/main/java/com/vincerai/app/LiveVoiceController.kt
+          grep -F 'ACTION_START_LIVE_SHARE' private-source/apps/vincer-ai/app/src/main/java/com/vincerai/app/VincerScreenCaptureService.kt
+          test -s private-source/apps/vincer-ai/app/src/main/res/drawable/vincer_mic.xml
+          echo "PASS: keyboard, microphone FGS, speech, latency, file generation, image gallery, live video and mic icon checks"
           mkdir -p output
           cp "$apk" output/Vincer-AI-release.apk
           sha256sum output/Vincer-AI-release.apk > output/Vincer-AI-release.apk.sha256
@@ -205,3 +215,5 @@ jobs:
 # Rebuild latest Vincer source after final guest-error and back-from-live-voice refinements.
 
 # Rebuild after correcting the Vincer voice-settings branch closure; source revision 251a5d6f.
+
+# Vincer AI 1.0.4: live audio foreground continuity, MediaProjection video frames to Firebase Live API, image studio gallery, direct file commands, language-aware speech, keyboard/back fixes, and user-friendly guest access.

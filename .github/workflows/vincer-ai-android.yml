@@ -23,7 +23,7 @@ run-name: Vincer AI signed release (${{ inputs.source_ref || 'main' }})
 # Verify adaptive launcher icon wiring in the Android manifest.
 # Verify final neutral palette, Inter composer font, dictation service query and account label.
 # Verify legacy drawable launcher fallback and adaptive round icon compatibility.
-# Verify 12 MB inline attachment cap, version 1.0.1 and all final Vincer AI features.
+# Rebuild the complete Vincer AI 1.0.1 release from the latest private source; verify all agreed features, signed APK and package identity.
 
 on:
   push:

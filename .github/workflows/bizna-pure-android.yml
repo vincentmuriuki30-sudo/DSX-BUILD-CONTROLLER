@@ -180,3 +180,5 @@ jobs:
 # Rebuild after applying status-bar inset to the main dashboard and every bottom-navigation tab. Source commit: ca58c344add06b89672e5f047764f2469dd83e1f
 
 # Retry build after fixing missing Compose clickable import. Source commit: dfb3d3323aa1f7ccab2f12644f6d3b226478e466
+
+# Rebuild after Bizna Pure debtor reminders, safe sale-method migration v5, profit returns correction and setup guide.

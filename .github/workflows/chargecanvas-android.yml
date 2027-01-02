@@ -102,52 +102,17 @@ jobs:
           "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging output/ChargeCanvas-debug.apk | grep -F "package: name='com.dsxdevelopers.chargecanvas'"
           sha256sum output/ChargeCanvas-debug.apk > output/ChargeCanvas-debug.apk.sha256
 
-      - name: Create per-build release signing key
-        working-directory: private-source/apps/chargecanvas
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p "$GITHUB_WORKSPACE/output"
-          STORE_PASSWORD="$(openssl rand -hex 24)"
-          KEY_PASSWORD="$(openssl rand -hex 24)"
-          keytool -genkeypair -noprompt -keystore "$GITHUB_WORKSPACE/output/ChargeCanvas-release-key.jks" -storepass "$STORE_PASSWORD" -keypass "$KEY_PASSWORD" -alias chargecanvas -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=ChargeCanvas, OU=Android, O=DSX, L=Embu, ST=Embu, C=KE"
-          printf 'Keystore: ChargeCanvas-release-key.jks\nAlias: chargecanvas\nStore password: %s\nKey password: %s\n' "$STORE_PASSWORD" "$KEY_PASSWORD" > "$GITHUB_WORKSPACE/output/ChargeCanvas-signing-info.txt"
-          echo "CC_KEYSTORE=$GITHUB_WORKSPACE/output/ChargeCanvas-release-key.jks" >> "$GITHUB_ENV"
-          echo "CC_STORE_PASSWORD=$STORE_PASSWORD" >> "$GITHUB_ENV"
-          echo "CC_KEY_PASSWORD=$KEY_PASSWORD" >> "$GITHUB_ENV"
-          echo "CC_KEY_ALIAS=chargecanvas" >> "$GITHUB_ENV"
-
-      - name: Run release tests and assemble signed release APK
-        working-directory: private-source/apps/chargecanvas
-        shell: bash
-        run: |
-          set -euo pipefail
-          gradle --no-daemon testReleaseUnitTest assembleRelease
-          apk="app/build/outputs/apk/release/app-release.apk"
-          test -s "$apk"
-          cp "$apk" "$GITHUB_WORKSPACE/output/ChargeCanvas-release.apk"
-          unzip -t "$GITHUB_WORKSPACE/output/ChargeCanvas-release.apk" >/dev/null
-          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify "$GITHUB_WORKSPACE/output/ChargeCanvas-release.apk"
-          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$GITHUB_WORKSPACE/output/ChargeCanvas-release.apk" | grep -F "package: name='com.dsxdevelopers.chargecanvas'"
-          sha256sum "$GITHUB_WORKSPACE/output/ChargeCanvas-release.apk" > "$GITHUB_WORKSPACE/output/ChargeCanvas-release.apk.sha256"
-
       - name: Remove private source checkout
         if: always()
         shell: bash
         run: rm -rf private-source
 
-      - name: Upload verified debug and signed release outputs
+      - name: Upload verified APK only
         if: success()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: ChargeCanvas-release-and-debug
-          path: |
-            output/ChargeCanvas-debug.apk
-            output/ChargeCanvas-debug.apk.sha256
-            output/ChargeCanvas-release.apk
-            output/ChargeCanvas-release.apk.sha256
-            output/ChargeCanvas-release-key.jks
-            output/ChargeCanvas-signing-info.txt
+          name: ChargeCanvas-debug-APK
+          path: output/ChargeCanvas-debug.apk
           if-no-files-found: error
           retention-days: 30
 
@@ -175,4 +140,4 @@ jobs:
 
 # Rebuild after final DreamService manifest formatting correction.
 
-# Rebuild after adding dedicated lightning, orbit and equaliser animation renderers.
+# Rebuild after the new animation-specific artwork and Photo/Name modes.

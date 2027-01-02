@@ -1,0 +1,113 @@
+name: ChargeCanvas Android Builder
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_ref:
+        description: Private DSX-DEV-STUDIO branch or commit
+        required: false
+        default: main
+        type: string
+  push:
+    paths:
+      - ".github/workflows/chargecanvas-android.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chargecanvas-android-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build and validate ChargeCanvas APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out public build controller
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+
+      - name: Check out private ChargeCanvas source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: vincentmuriuki30-sudo/DSX-DEV-STUDIO
+          ref: ${{ inputs.source_ref || 'main' }}
+          token: ${{ secrets.DSX_SOURCE_READ_TOKEN }}
+          path: private-source
+          persist-credentials: false
+          clean: true
+
+      - name: Set up Java 17
+        uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407
+        with:
+          packages: platform-tools
+
+      - name: Install Android 16 build packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdkmanager --install "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Set up Gradle 8.11.1
+        uses: gradle/actions/setup-gradle@48b5f213c81028ace310571dc5ec0fbbca0b2947
+        with:
+          gradle-version: "8.11.1"
+
+      - name: Verify ChargeCanvas source and Android identity
+        working-directory: private-source/apps/chargecanvas
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s settings.gradle.kts
+          test -s build.gradle.kts
+          test -s app/build.gradle.kts
+          test -s app/src/main/AndroidManifest.xml
+          test -s app/src/main/java/com/dsxdevelopers/chargecanvas/MainActivity.kt
+          test -s app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+          test -s app/src/main/res/drawable/ic_launcher_foreground.xml
+          grep -F 'applicationId = "com.dsxdevelopers.chargecanvas"' app/build.gradle.kts
+          grep -F 'WindowCompat.setDecorFitsSystemWindows(window, true)' app/src/main/java/com/dsxdevelopers/chargecanvas/MainActivity.kt
+
+      - name: Build ChargeCanvas debug APK
+        working-directory: private-source/apps/chargecanvas
+        shell: bash
+        run: |
+          set -euo pipefail
+          gradle --no-daemon assembleDebug
+          apk="app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$apk"
+          mkdir -p "$GITHUB_WORKSPACE/output"
+          cp "$apk" "$GITHUB_WORKSPACE/output/ChargeCanvas-debug.apk"
+
+      - name: Verify APK package, archive and signature
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s output/ChargeCanvas-debug.apk
+          unzip -t output/ChargeCanvas-debug.apk >/dev/null
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify output/ChargeCanvas-debug.apk
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging output/ChargeCanvas-debug.apk | grep -F "package: name='com.dsxdevelopers.chargecanvas'"
+          sha256sum output/ChargeCanvas-debug.apk > output/ChargeCanvas-debug.apk.sha256
+
+      - name: Remove private source checkout
+        if: always()
+        shell: bash
+        run: rm -rf private-source
+
+      - name: Upload verified APK only
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ChargeCanvas-debug-APK
+          path: output/ChargeCanvas-debug.apk
+          if-no-files-found: error
+          retention-days: 30

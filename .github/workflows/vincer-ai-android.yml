@@ -195,6 +195,7 @@ jobs:
           rm -f "$RUNNER_TEMP/vincer-ai-release.jks"
           rm -rf private-source
 
+# Rebuild after adding the user-initiated Bizna Pure read-only snapshot handoff and correcting its connection review text.
 # Signed release only. Never produce or upload a debug APK from this workflow.
 # Firestore rules are managed in Firebase Console; the deployed user-scoped rules are verified in source.
 # Do not gate Android releases on optional Firebase CLI deployment credentials.

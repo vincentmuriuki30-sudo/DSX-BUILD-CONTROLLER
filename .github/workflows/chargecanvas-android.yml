@@ -117,3 +117,5 @@ jobs:
 # Rebuild after Kotlin splash and Back-navigation fix.
 
 # Rebuild after explicit AndroidX splash installer call.
+
+# Rebuild with battery widget, full-charge watcher and animation presets.

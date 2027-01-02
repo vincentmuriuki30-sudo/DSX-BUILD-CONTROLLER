@@ -128,3 +128,5 @@ jobs:
 # Build 12 custom charging themes, per-theme colour controls, live wallpaper and screensaver.
 
 # Rebuild after renderer compile fix and free-tier test suite.
+
+# Rebuild after Compose animation spec type correction.

@@ -176,3 +176,5 @@ jobs:
 # Premium dashboard analytics and profit breakdown rebuild — source commit b7fb3059c16994d63414b09de9daf7c72c568700
 
 # Rebuild after correcting status-bar edge-to-edge handling and Android system Back behaviour. Source commits: 5a66c932ed883735daf04ad584dc891b0a00f5f9, 7be05043046712a570fa33a29ad1bbfe05af6bdf.
+
+# Rebuild after applying status-bar inset to the main dashboard and every bottom-navigation tab. Source commit: ca58c344add06b89672e5f047764f2469dd83e1f

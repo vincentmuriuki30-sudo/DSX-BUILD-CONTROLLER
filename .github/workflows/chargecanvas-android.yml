@@ -141,3 +141,5 @@ jobs:
 # Rebuild after final DreamService manifest formatting correction.
 
 # Rebuild after the new animation-specific artwork and Photo/Name modes.
+
+# Rebuild after the complete Photo/Name and per-theme colour implementation.

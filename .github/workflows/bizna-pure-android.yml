@@ -174,3 +174,5 @@ jobs:
 # Rebuild after moving all customer and credit actions out of More into the Sales workspace.
 
 # Premium dashboard analytics and profit breakdown rebuild — source commit b7fb3059c16994d63414b09de9daf7c72c568700
+
+# Rebuild after correcting status-bar edge-to-edge handling and Android system Back behaviour. Source commits: 5a66c932ed883735daf04ad584dc891b0a00f5f9, 7be05043046712a570fa33a29ad1bbfe05af6bdf.

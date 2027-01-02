@@ -217,3 +217,5 @@ jobs:
 # Rebuild after correcting the Vincer voice-settings branch closure; source revision 251a5d6f.
 
 # Vincer AI 1.0.4: live audio foreground continuity, MediaProjection video frames to Firebase Live API, image studio gallery, direct file commands, language-aware speech, keyboard/back fixes, and user-friendly guest access.
+
+# Final rebuild against latest DSX-DEV-STUDIO main after screen-history, voice-session lifecycle, live-share and latency instrumentation refinements.

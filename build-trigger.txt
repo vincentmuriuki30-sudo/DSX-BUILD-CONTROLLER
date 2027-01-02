@@ -14,3 +14,8 @@ Build project: bizna-pure
 Use DSX Private Source Android Builder.
 Build and validate Bizna Pure debug APK only.
 Verify package com.dsxdevelopers.biznapure and upload APK artifact.
+
+Bizna Pure compile-fix rebuild: replace Vincer handoff ListItem clickable modifier with NavigationDrawerItem onClick.
+Source commit: f2c118364118a165de1dbee91cff521df04958b3
+Build project: bizna-pure
+Use DSX Private Source Android Builder and upload APK only.

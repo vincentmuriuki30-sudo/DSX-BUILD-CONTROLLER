@@ -145,3 +145,5 @@ jobs:
 # Rebuild after the complete Photo/Name and per-theme colour implementation.
 
 # Rebuild after reboot restoration and final receiver/manifest updates.
+
+# Rebuild after fixing the native Photo/Name renderer signature.

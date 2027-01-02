@@ -23,7 +23,7 @@ run-name: Vincer AI signed release (${{ inputs.source_ref || 'main' }})
 # Verify adaptive launcher icon wiring in the Android manifest.
 # Verify final neutral palette, Inter composer font, dictation service query and account label.
 # Verify legacy drawable launcher fallback and adaptive round icon compatibility.
-# Rebuild the complete Vincer AI 1.0.1 release from the latest private source; verify all agreed features, signed APK and package identity.
+# Build Vincer AI 1.0.2 after composer, dictation, memory, branding, HTML preview and model reliability changes; verify icon, splash, system bars and signed APK.
 
 on:
   push:
@@ -156,7 +156,12 @@ jobs:
           test -s "$apk"
           unzip -t "$apk" >/dev/null
           "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs "$apk"
-          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$apk" | grep -F "package: name='com.dsxdeveloper.vincer'"
+          badging=$("$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$apk")
+          printf '%s\n' "$badging" | grep -F "package: name='com.dsxdeveloper.vincer'"
+          printf '%s\n' "$badging" | grep -F "versionCode='3' versionName='1.0.2'"
+          unzip -l "$apk" | grep -F 'res/drawable-nodpi-vincer_icon_1_ribbon.png'
+          unzip -l "$apk" | grep -F 'res/drawable-nodpi-vincer_splash.png'
+          grep -F 'WindowCompat.setDecorFitsSystemWindows(window, true)' private-source/apps/vincer-ai/app/src/main/java/com/vincerai/app/MainActivity.kt
           mkdir -p output
           cp "$apk" output/Vincer-AI-release.apk
           sha256sum output/Vincer-AI-release.apk > output/Vincer-AI-release.apk.sha256

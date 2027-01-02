@@ -186,3 +186,5 @@ jobs:
 # Final rebuild: Bizna Pure sale-method migration v5, correct returns in revenue and cost, WhatsApp debtor reminders, and quick setup/demo guide. Source branch: bizna-pure-shop-owner-updates-2027-01-02.
 
 # Verify v5 migration preserves historical Cash, M-Pesa and Credit sale methods from the existing payments ledger.
+
+# Final UI label pass: show Cash, M-Pesa and Credit in readable title case in sale history and payment selector.

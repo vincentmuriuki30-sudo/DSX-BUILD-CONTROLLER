@@ -167,7 +167,7 @@ jobs:
           echo "PASS: signed APK integrity"
           badging=$("$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$apk")
           printf '%s\n' "$badging" | grep -F "package: name='com.dsxdeveloper.vincer'"
-          printf '%s\n' "$badging" | grep -F "versionCode='5' versionName='1.0.4'"
+          printf '%s\n' "$badging" | grep -F "versionCode='6' versionName='1.0.5'"
           echo "PASS: package and version identity"
           resources=$("$ANDROID_HOME/build-tools/36.0.0/aapt" dump resources "$apk")
           printf '%s\n' "$resources" | grep -F 'vincer_icon_1_ribbon'
@@ -191,6 +191,12 @@ jobs:
           grep -F 'previousThreadId' private-source/apps/vincer-ai/app/src/main/java/com/vincerai/app/MainActivity.kt
           grep -F 'imageCommand' private-source/apps/vincer-ai/app/src/main/java/com/vincerai/app/MainActivity.kt
           echo "PASS: splash fit, system balloon icon, background live audio, navigation history and chat image routing checks"
+          grep -F 'created by DSX Developers' private-source/apps/vincer-ai/app/src/main/java/com/vincerai/app/MainActivity.kt
+          grep -F 'findBiznaPureLaunchIntent' private-source/apps/vincer-ai/app/src/main/java/com/vincerai/app/MainActivity.kt
+          grep -F 'Allow read-only access' private-source/apps/vincer-ai/app/src/main/java/com/vincerai/app/MainActivity.kt
+          grep -F 'Revoke access' private-source/apps/vincer-ai/app/src/main/java/com/vincerai/app/MainActivity.kt
+          grep -F 'android.intent.category.LAUNCHER' private-source/apps/vincer-ai/app/src/main/AndroidManifest.xml
+          echo "PASS: creator identity and Bizna Pure access-control checks"
           mkdir -p output
           cp "$apk" output/Vincer-AI-release.apk
           sha256sum output/Vincer-AI-release.apk > output/Vincer-AI-release.apk.sha256
@@ -211,7 +217,8 @@ jobs:
           rm -f "$RUNNER_TEMP/vincer-ai-release.jks"
           rm -rf private-source
 
-# Rebuild after adding the user-initiated Bizna Pure read-only snapshot handoff and correcting its connection review text.
+# Vincer AI 1.0.5: approved creator identity, installed-app discovery, Bizna Pure access consent and revoke controls.
+# Verify launcher package discovery and preserve read-only manual snapshot sharing.
 # Signed release only. Never produce or upload a debug APK from this workflow.
 # Firestore rules are managed in Firebase Console; the deployed user-scoped rules are verified in source.
 # Do not gate Android releases on optional Firebase CLI deployment credentials.

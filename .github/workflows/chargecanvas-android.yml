@@ -147,3 +147,5 @@ jobs:
 # Rebuild after reboot restoration and final receiver/manifest updates.
 
 # Rebuild after fixing the native Photo/Name renderer signature.
+
+# Rebuild after using Rect for Android Bitmap source cropping.

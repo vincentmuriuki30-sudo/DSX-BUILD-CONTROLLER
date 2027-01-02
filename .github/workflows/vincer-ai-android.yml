@@ -203,3 +203,5 @@ jobs:
 # Rebuild after language-aware speech, back navigation, first-sign-in naming, keyboard insets and streamed response performance fixes.
 
 # Rebuild latest Vincer source after final guest-error and back-from-live-voice refinements.
+
+# Rebuild after correcting the Vincer voice-settings branch closure; source revision 251a5d6f.

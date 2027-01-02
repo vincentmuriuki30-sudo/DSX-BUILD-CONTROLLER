@@ -21,3 +21,4 @@ Build project: bizna-pure
 Use DSX Private Source Android Builder and upload APK only.
 Sharyvo full QR/code-only pairing, hotspot UDP discovery, compact no-scroll Connect/Receive/Help UI — source dbb6e3f2a4464c66bc42757c664474c37baa7310
 Sharyvo final: UDP Find Nearby, code-only QR fallback and small-display fixed layouts — source e945b8d817b935a6f3357374ddad3ef60d0069b2
+Sharyvo Test side-by-side debug package for safe installation alongside existing Sharyvo — source bdcad1174995badf4e0f8d47bb90b5be0a9fbab3

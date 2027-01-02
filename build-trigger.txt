@@ -19,3 +19,4 @@ Bizna Pure compile-fix rebuild: replace Vincer handoff ListItem clickable modifi
 Source commit: f2c118364118a165de1dbee91cff521df04958b3
 Build project: bizna-pure
 Use DSX Private Source Android Builder and upload APK only.
+Sharyvo full QR/code-only pairing, hotspot UDP discovery, compact no-scroll Connect/Receive/Help UI — source dbb6e3f2a4464c66bc42757c664474c37baa7310

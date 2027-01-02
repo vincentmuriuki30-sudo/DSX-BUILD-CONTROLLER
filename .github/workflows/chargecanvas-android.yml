@@ -113,3 +113,5 @@ jobs:
           retention-days: 30
 
 # ChargeCanvas build requested after product approval.
+
+# Rebuild after Kotlin splash and Back-navigation fix.

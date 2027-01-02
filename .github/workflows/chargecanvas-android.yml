@@ -79,7 +79,7 @@ jobs:
           grep -F 'class ChargeCanvasWallpaperService' app/src/main/java/com/dsxdevelopers/chargecanvas/ChargeCanvasWallpaperService.kt
           grep -F 'class ChargeCanvasDreamService' app/src/main/java/com/dsxdevelopers/chargecanvas/ChargeCanvasDreamService.kt
           grep -F 'android.intent.category.DEFAULT' app/src/main/AndroidManifest.xml
-          grep -F 'AnimationPreset("CircuitCity"' app/src/main/java/com/dsxdevelopers/chargecanvas/BatteryModels.kt
+          grep -F 'AnimationPreset("Equaliser"' app/src/main/java/com/dsxdevelopers/chargecanvas/BatteryModels.kt
 
       - name: Build ChargeCanvas debug APK
         working-directory: private-source/apps/chargecanvas

@@ -115,3 +115,5 @@ jobs:
 # ChargeCanvas build requested after product approval.
 
 # Rebuild after Kotlin splash and Back-navigation fix.
+
+# Rebuild after explicit AndroidX splash installer call.

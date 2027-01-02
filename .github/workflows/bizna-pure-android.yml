@@ -172,3 +172,5 @@ jobs:
 # Rebuild after fixing theme contrast, dynamic system bars, and moving customer credit scanning into Sales.
 
 # Rebuild after moving all customer and credit actions out of More into the Sales workspace.
+
+# Premium dashboard analytics and profit breakdown rebuild — source commit b7fb3059c16994d63414b09de9daf7c72c568700

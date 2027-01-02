@@ -30,6 +30,7 @@ run-name: Vincer AI signed release (${{ inputs.source_ref || 'main' }})
 # Rebuild after resolving the first compiler pass's unavailable Material icon aliases.
 # Final pass includes app-connection review, Android ClipData share intake, and notification-triggered one-shot screen capture.
 # Final source also fixes canceled Firestore sync jobs so debounce/account switches never surface false cloud-save failures; Bizna Pure review is prefilled.
+# Rebuild final source after Kotlin catch-brace correction in the cancellation fix.
 # Final candidate uses Gemini Helium with LOW thinking, actual system instructions, and the complete 1.0.2 feature set; verify APK and resources.
 
 on:

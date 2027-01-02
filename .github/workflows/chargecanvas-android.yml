@@ -78,6 +78,7 @@ jobs:
           grep -F 'WindowCompat.setDecorFitsSystemWindows(window, true)' app/src/main/java/com/dsxdevelopers/chargecanvas/MainActivity.kt
           grep -F 'class ChargeCanvasWallpaperService' app/src/main/java/com/dsxdevelopers/chargecanvas/ChargeCanvasWallpaperService.kt
           grep -F 'class ChargeCanvasDreamService' app/src/main/java/com/dsxdevelopers/chargecanvas/ChargeCanvasDreamService.kt
+          grep -F 'android.intent.category.DEFAULT' app/src/main/AndroidManifest.xml
           grep -F 'AnimationPreset("CircuitCity"' app/src/main/java/com/dsxdevelopers/chargecanvas/BatteryModels.kt
 
       - name: Build ChargeCanvas debug APK
@@ -132,3 +133,5 @@ jobs:
 # Rebuild after Compose animation spec type correction.
 
 # Rebuild after conditional Compose animation transition fix.
+
+# Final build includes discoverable charging screensaver declaration and adaptive round icon.

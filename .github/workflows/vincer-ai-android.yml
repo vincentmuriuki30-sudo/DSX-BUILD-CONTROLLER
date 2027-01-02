@@ -158,12 +158,17 @@ jobs:
           test -s "$apk"
           unzip -t "$apk" >/dev/null
           "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs "$apk"
+          echo "PASS: signed APK integrity"
           badging=$("$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$apk")
           printf '%s\n' "$badging" | grep -F "package: name='com.dsxdeveloper.vincer'"
           printf '%s\n' "$badging" | grep -F "versionCode='3' versionName='1.0.2'"
-          unzip -l "$apk" | grep -F 'res/drawable-nodpi-vincer_icon_1_ribbon.png'
-          unzip -l "$apk" | grep -F 'res/drawable-nodpi-vincer_splash.png'
+          echo "PASS: package and version identity"
+          resources=$("$ANDROID_HOME/build-tools/36.0.0/aapt" dump resources "$apk")
+          printf '%s\n' "$resources" | grep -F 'vincer_icon_1_ribbon'
+          printf '%s\n' "$resources" | grep -F 'vincer_splash'
+          echo "PASS: branded icon and splash resources packaged"
           grep -F 'WindowCompat.setDecorFitsSystemWindows(window, true)' private-source/apps/vincer-ai/app/src/main/java/com/vincerai/app/MainActivity.kt
+          echo "PASS: system bars remain enabled"
           mkdir -p output
           cp "$apk" output/Vincer-AI-release.apk
           sha256sum output/Vincer-AI-release.apk > output/Vincer-AI-release.apk.sha256

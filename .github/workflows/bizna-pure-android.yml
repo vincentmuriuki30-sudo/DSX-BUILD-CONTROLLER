@@ -182,3 +182,5 @@ jobs:
 # Retry build after fixing missing Compose clickable import. Source commit: dfb3d3323aa1f7ccab2f12644f6d3b226478e466
 
 # Rebuild after Bizna Pure debtor reminders, safe sale-method migration v5, profit returns correction and setup guide.
+
+# Final rebuild: Bizna Pure sale-method migration v5, correct returns in revenue and cost, WhatsApp debtor reminders, and quick setup/demo guide. Source branch: bizna-pure-shop-owner-updates-2027-01-02.

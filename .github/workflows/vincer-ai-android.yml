@@ -184,7 +184,13 @@ jobs:
           grep -F 'sendVideoRealtime(InlineData(jpegBytes, "image/jpeg"))' private-source/apps/vincer-ai/app/src/main/java/com/vincerai/app/LiveVoiceController.kt
           grep -F 'ACTION_START_LIVE_SHARE' private-source/apps/vincer-ai/app/src/main/java/com/vincerai/app/VincerScreenCaptureService.kt
           test -s private-source/apps/vincer-ai/app/src/main/res/drawable/vincer_mic.xml
-          echo "PASS: keyboard, microphone FGS, speech, latency, file generation, image gallery, live video and mic icon checks"
+          grep -F 'contentScale = ContentScale.Fit' private-source/apps/vincer-ai/app/src/main/java/com/vincerai/app/MainActivity.kt
+          grep -F 'windowSplashScreenAnimatedIcon">@drawable/vincer_icon_1_ribbon' private-source/apps/vincer-ai/app/src/main/res/values/styles.xml
+          grep -F 'windowSplashScreenAnimatedIcon">@drawable/vincer_icon_1_ribbon' private-source/apps/vincer-ai/app/src/main/res/values-v35/styles.xml
+          grep -F 'ACTION_START_LIVE_AUDIO' private-source/apps/vincer-ai/app/src/main/java/com/vincerai/app/MainActivity.kt
+          grep -F 'previousThreadId' private-source/apps/vincer-ai/app/src/main/java/com/vincerai/app/MainActivity.kt
+          grep -F 'imageCommand' private-source/apps/vincer-ai/app/src/main/java/com/vincerai/app/MainActivity.kt
+          echo "PASS: splash fit, system balloon icon, background live audio, navigation history and chat image routing checks"
           mkdir -p output
           cp "$apk" output/Vincer-AI-release.apk
           sha256sum output/Vincer-AI-release.apk > output/Vincer-AI-release.apk.sha256
@@ -219,3 +225,5 @@ jobs:
 # Vincer AI 1.0.4: live audio foreground continuity, MediaProjection video frames to Firebase Live API, image studio gallery, direct file commands, language-aware speech, keyboard/back fixes, and user-friendly guest access.
 
 # Final rebuild against latest DSX-DEV-STUDIO main after screen-history, voice-session lifecycle, live-share and latency instrumentation refinements.
+
+# Final Vincer 1.0.4 verification includes portrait splash fit, square 3D system icon, live microphone and screen-share foreground services, and full navigation history.

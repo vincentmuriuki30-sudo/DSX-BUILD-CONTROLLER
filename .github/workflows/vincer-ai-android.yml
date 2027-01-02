@@ -199,3 +199,5 @@ jobs:
 # Signed release only. Never produce or upload a debug APK from this workflow.
 # Firestore rules are managed in Firebase Console; the deployed user-scoped rules are verified in source.
 # Do not gate Android releases on optional Firebase CLI deployment credentials.
+
+# Rebuild after language-aware speech, back navigation, first-sign-in naming, keyboard insets and streamed response performance fixes.

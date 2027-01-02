@@ -190,3 +190,5 @@ jobs:
 # Final UI label pass: show Cash, M-Pesa and Credit in readable title case in sale history and payment selector.
 
 # Final Bizna Pure 1.0.1: system-following theme, neutral navigation bar and all approved shop-owner workflows.
+
+# Rebuild after SQL parser fix for refund-adjusted daily revenue.

@@ -98,15 +98,26 @@ jobs:
         with:
           gradle-version: "8.13"
 
-      - name: Install branded icon and splash assets
+      - name: Install new Vincer AI icon and splash artwork
         shell: bash
         run: |
           set -euo pipefail
-          res=private-source/apps/vincer-ai/app/src/main/res/drawable-nodpi
+          source=private-source/apps/vincer-ai
+          res="$source/app/src/main/res/drawable-nodpi"
           mkdir -p "$res"
-          cp private-source/apps/vincer-ai/vincer_splash.png "$res/vincer_splash.webp"
-          grep -a -q 'WEBP' "$res/vincer_splash.webp"
-          test -s private-source/apps/vincer-ai/app/src/main/res/drawable/vincer_app_icon.xml
+          cp "$source/vincer_icon_1_ribbon.png" "$res/vincer_icon_1_ribbon.png"
+          cp "$source/vincer_splash.png" "$res/vincer_splash.png"
+          python - "$res/vincer_icon_1_ribbon.png" "$res/vincer_splash.png" <<'PY'
+          import struct, sys
+          for path in sys.argv[1:]:
+              with open(path, "rb") as f: header=f.read(24)
+              assert header[:8] == b"\x89PNG\r\n\x1a\n", f"Not a PNG: {path}"
+              width, height = struct.unpack(">II", header[16:24])
+              assert width > 0 and height > 0, f"Invalid dimensions: {path}"
+              print(f"Verified {path}: {width}x{height}")
+          PY
+          test -s "$res/vincer_icon_1_ribbon.png"
+          test -s "$res/vincer_splash.png"
 
       - name: Restore and validate permanent release signing key
         shell: bash

@@ -26,6 +26,7 @@ run-name: Vincer AI signed release (${{ inputs.source_ref || 'main' }})
 # Build Vincer AI 1.0.2 after composer, dictation, memory, branding, HTML preview and model reliability changes; verify icon, splash, system bars and signed APK.
 # Final 1.0.2 pass includes bounded offline HTML preview, splash aspect-ratio wrapper and keyboard-safe composer.
 # Verify final live-voice mute/end controls, truthful memory-save status and complete Android release compilation.
+# Vincer AI 1.0.3 adds authenticated FLUX image generation, local file cards (PDF/TXT/HTML/CSV), Android share intake, and user-approved one-shot screen capture.
 # Final candidate uses Gemini Helium with LOW thinking, actual system instructions, and the complete 1.0.2 feature set; verify APK and resources.
 
 on:
@@ -162,7 +163,7 @@ jobs:
           echo "PASS: signed APK integrity"
           badging=$("$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$apk")
           printf '%s\n' "$badging" | grep -F "package: name='com.dsxdeveloper.vincer'"
-          printf '%s\n' "$badging" | grep -F "versionCode='3' versionName='1.0.2'"
+          printf '%s\n' "$badging" | grep -F "versionCode='4' versionName='1.0.3'"
           echo "PASS: package and version identity"
           resources=$("$ANDROID_HOME/build-tools/36.0.0/aapt" dump resources "$apk")
           printf '%s\n' "$resources" | grep -F 'vincer_icon_1_ribbon'

@@ -25,6 +25,7 @@ run-name: Vincer AI signed release (${{ inputs.source_ref || 'main' }})
 # Verify legacy drawable launcher fallback and adaptive round icon compatibility.
 # Build Vincer AI 1.0.2 after composer, dictation, memory, branding, HTML preview and model reliability changes; verify icon, splash, system bars and signed APK.
 # Final 1.0.2 pass includes bounded offline HTML preview, splash aspect-ratio wrapper and keyboard-safe composer.
+# Verify final live-voice mute/end controls, truthful memory-save status and complete Android release compilation.
 
 on:
   push:
